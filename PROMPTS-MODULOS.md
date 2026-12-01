@@ -62,9 +62,9 @@ Trabajaremos con la skill `new-proj-modern-web-with-ia` en modo construccion ais
 **Modulo objetivo:** `churro-3d`
 
 **Instruccion:** Implementa el modulo `src/features/churro-3d/` (`ui/`, `logic/`, `data/`, `index.ts`) cumpliendo estrictamente `docs/features/churro-3d.md` y `src/contracts/churro-3d.contract.ts`:
-1. En `logic/churroGeometry.ts`, crea la geometria procedural en Three.js de un churro estriado (seccion transversal en estrella de 8 puntas extruida sobre curva suave) con cobertura superior para salsa, sin depender de archivos `.glb` externos.
-2. En `logic/churroMaterials.ts`, genera materiales procedurales en canvas para masa dorada crocante con brillo de cristales de azucar y salsa brillante intercambiable (`azucar-canela`, `manjar`, `chocolate`), cuidando la liberacion de memoria (`dispose()`).
-3. En `ui/ChurroCanvas.tsx`, crea la isla Preact (`client:visible`) con fondo transparente, rotacion vinculada al scroll del Hero y al arrastre tactil/mouse, selector flotante Neo-brutalista para cambiar el topping emitiendo `churro3d:toppingChanged` en `event-bus.ts`, y fallback estatico `.webp` si WebGL falla o si `prefers-reduced-motion: reduce` esta activo.
+1. En `logic/churroGeometry.ts`, crea la geometria procedural en Three.js de un churro estriado (seccion transversal en estrella de 8 puntas extruida sobre curva suave) con nucleo interior de relleno y chispitas instanciadas sobre la superficie, sin depender de archivos `.glb` externos.
+2. En `logic/churroMaterials.ts`, genera materiales procedurales en canvas para masa dorada crocante con brillo de cristales de azucar flor, relleno interior intercambiable (`azucar-flor`, `manjar`, `nutella`) y chispitas opcionales (`ninguna`, `colores`, `chocolate`), cuidando la liberacion de memoria (`dispose()`).
+3. En `ui/ChurroCanvas.tsx` y `ui/ChurroControls.tsx`, crea la isla Preact (`client:visible`) con fondo transparente, rotacion vinculada al scroll del Hero y al arrastre tactil/mouse, selector flotante Neo-brutalista para cambiar la version y chispitas gratis emitiendo `churro3d:toppingChanged` en `event-bus.ts`, y fallback estatico `.webp` si WebGL falla o si `prefers-reduced-motion: reduce` esta activo.
 4. Exporta la fachada publica en `src/features/churro-3d/index.ts`.
 
 Respeta el limite de 150 lineas por archivo, cero colores hex/rgb hardcodeados en UI (usa tokens de `tokens.css`), y entrega todo en un `.zip` listo para extraer en la raiz del proyecto mas el patch de `docs/00-INDEX.md`.
@@ -129,7 +129,7 @@ Trabajaremos con la skill `new-proj-modern-web-with-ia` en modo construccion ais
 
 **Instruccion:** Implementa el modulo `src/features/vitrina-sabores/` (`ui/`, `logic/`, `data/`, `index.ts`) cumpliendo `docs/features/vitrina-sabores.md` y `src/contracts/vitrina-sabores.contract.ts`:
 1. Carga los productos desde `src/data/sabores.json` mediante el repositorio en `data/`.
-2. Construye la vitrina en grilla Bento Neo-brutalista (`data-theme="crema"`) con filtro por categorias (`Todos`, `Clasicos`, `Rellenos`, `Combos`), tarjetas destacadas con micro-video silencioso via `<SmartVideo>` y precios en CLP formateados con `JetBrains Mono` (`tabular-nums`).
+2. Construye la vitrina en grilla Bento Neo-brutalista (`data-theme="crema"`) con filtro por categorias (`Todos`, `Espanoles`, `Rellenos`), selector de chispitas gratis en los rellenos, tarjetas destacadas con micro-video silencioso via `<SmartVideo>` y precios en CLP formateados con `JetBrains Mono` (`tabular-nums`).
 3. Al pulsar "Agregar al pedido" en cualquier producto, emite `vitrina:productoAgregado` en `src/shared/event-bus.ts` con confirmacion visual tactil en la tarjeta.
 4. Contempla los 5 estados (ideal, vacio si un filtro no tiene resultados, carga, fallback de poster si falla video) y conecta el modulo en `src/pages/index.astro`.
 

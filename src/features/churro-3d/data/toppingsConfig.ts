@@ -1,4 +1,8 @@
-import type { ChurroSceneConfig, ChurroTopping } from '../../../contracts/churro-3d.contract';
+import type {
+  ChurroChispitas,
+  ChurroSceneConfig,
+  ChurroTopping,
+} from '../../../contracts/churro-3d.contract';
 
 export interface ToppingOption {
   id: ChurroTopping;
@@ -7,29 +11,42 @@ export interface ToppingOption {
   badge: string;
 }
 
+export interface ChispitasOption {
+  id: ChurroChispitas;
+  label: string;
+  shortLabel: string;
+}
+
 export const CHURRO_TOPPINGS: readonly ToppingOption[] = [
   {
-    id: 'azucar-canela',
-    label: 'Azúcar y Canela',
-    shortLabel: 'Azúcar',
-    badge: 'Clásico',
+    id: 'azucar-flor',
+    label: 'Español · Azúcar Flor',
+    shortLabel: 'Azúcar Flor',
+    badge: 'Español',
   },
   {
     id: 'manjar',
-    label: 'Manjar Chileno',
+    label: 'Relleno Manjar',
     shortLabel: 'Manjar',
-    badge: 'Favorito',
+    badge: 'Grande',
   },
   {
-    id: 'chocolate',
-    label: 'Chocolate Tibio',
-    shortLabel: 'Choco',
-    badge: 'Intenso',
+    id: 'nutella',
+    label: 'Relleno Nutella',
+    shortLabel: 'Nutella',
+    badge: 'Grande',
   },
 ] as const;
 
+export const CHURRO_CHISPITAS: readonly ChispitasOption[] = [
+  { id: 'ninguna', label: 'Sin chispitas', shortLabel: 'Sin' },
+  { id: 'colores', label: 'Chispitas de colores', shortLabel: 'Colores' },
+  { id: 'chocolate', label: 'Chispitas de chocolate', shortLabel: 'Choco' },
+] as const;
+
 export const DEFAULT_CHURRO_CONFIG: ChurroSceneConfig = {
-  initialTopping: 'azucar-canela',
+  initialTopping: 'azucar-flor',
+  initialChispitas: 'ninguna',
   autoRotate: true,
   scrollIntensity: 1.4,
 };

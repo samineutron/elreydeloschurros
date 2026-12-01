@@ -1,4 +1,4 @@
-import type { ChurroTopping } from '../../../contracts/churro-3d.contract';
+import type { ChurroChispitas, ChurroTopping } from '../../../contracts/churro-3d.contract';
 import type { RitualChapterDTO } from '../../../contracts/hero-scrollytelling.contract';
 
 export interface ToppingPresentation {
@@ -9,22 +9,22 @@ export interface ToppingPresentation {
 }
 
 const TOPPING_MAP: Record<ChurroTopping, ToppingPresentation> = {
-  'azucar-canela': {
-    topping: 'azucar-canela',
-    label: 'Azúcar y Canela',
-    sensoryNote: 'Lluvia fina sobre masa tibia',
+  'azucar-flor': {
+    topping: 'azucar-flor',
+    label: 'Español · Azúcar flor',
+    sensoryNote: 'Espolvoreado tibio con azúcar flor',
     linkedStep: '02',
   },
   manjar: {
     topping: 'manjar',
-    label: 'Manjar Chileno',
-    sensoryNote: 'Relleno repostero cremoso',
+    label: 'Relleno Manjar',
+    sensoryNote: 'Churro grande relleno sólo con manjar',
     linkedStep: '03',
   },
-  chocolate: {
-    topping: 'chocolate',
-    label: 'Chocolate Tibio',
-    sensoryNote: 'Baño brillante de cacao',
+  nutella: {
+    topping: 'nutella',
+    label: 'Relleno Nutella',
+    sensoryNote: 'Churro grande relleno con Nutella',
     linkedStep: '03',
   },
 };
@@ -44,8 +44,18 @@ export function isPanoramicChapter(index: number, total: number): boolean {
   return total === 3 && index === 2;
 }
 
-export function getToppingPresentation(topping: ChurroTopping): ToppingPresentation {
-  return TOPPING_MAP[topping] ?? TOPPING_MAP['azucar-canela'];
+export function getToppingPresentation(
+  topping: ChurroTopping,
+  chispitas: ChurroChispitas = 'ninguna'
+): ToppingPresentation {
+  const base = TOPPING_MAP[topping] ?? TOPPING_MAP['azucar-flor'];
+  if (topping === 'azucar-flor' || chispitas === 'ninguna') return base;
+  const extra = chispitas === 'colores' ? 'Chispitas de colores' : 'Chispitas de chocolate';
+  return {
+    ...base,
+    label: `${base.label} + ${extra}`,
+    sensoryNote: `${base.sensoryNote} con ${extra.toLowerCase()}`,
+  };
 }
 
 export function formatStepLabel(step: string, total: number): string {

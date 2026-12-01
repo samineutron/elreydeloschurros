@@ -39,17 +39,17 @@ export interface HeroPageContent {
 const DEFAULT_HERO: HeroCopyDTO = {
   badge: 'El Rey de los Churros ® Chile',
   headline: 'Crujientes por fuera, tibios por dentro.',
-  description: 'Churros artesanales recién fritos con azúcar, canela y manjar chileno.',
+  description: 'Churros españoles recién fritos con azúcar flor y churros grandes rellenos con manjar o Nutella en nuestros 4 carros.',
   primaryCta: { label: 'Ubicar los 4 carros', href: '#radar-carros' },
   secondaryCta: { label: 'Cotizar evento', href: '#pedidos-eventos' },
   scrollHint: 'Desliza y descubre el ritual',
-  stageLabel: 'Churro 3D interactivo · Gira o cambia el baño',
+  stageLabel: 'Churro 3D interactivo · Gira o elige versión',
 };
 
 const DEFAULT_RITUAL_HEADER: RitualHeaderDTO = {
   eyebrow: 'Scrollytelling en 3 tiempos',
   title: 'El Ritual del Churro',
-  subtitle: 'Tres pasos sensoriales desde la masa fresca hasta el último bocado tibio.',
+  subtitle: 'Tres pasos desde la masa recién frita hasta el azúcar flor o relleno con manjar y Nutella.',
   nextCtaLabel: 'Explorar vitrina de sabores',
   nextCtaHref: '#sabores',
 };
@@ -74,8 +74,8 @@ class JsonHeroContentRepository implements IHeroContentRepository {
   async getPageContent(): Promise<HeroPageContent> {
     const chapters = await this.getChapters();
     const rawVideo = ritualRaw.heroVideo ?? ({} as Partial<HeroVideoDTO>);
-    const rawHero = (ritualRaw as Partial<HeroPageContent>).hero ?? {};
-    const rawHeader = (ritualRaw as Partial<HeroPageContent>).ritualHeader ?? {};
+    const rawHero: Partial<HeroCopyDTO> = (ritualRaw as Partial<HeroPageContent>).hero ?? {};
+    const rawHeader: Partial<RitualHeaderDTO> = (ritualRaw as Partial<HeroPageContent>).ritualHeader ?? {};
 
     return {
       heroVideo: {

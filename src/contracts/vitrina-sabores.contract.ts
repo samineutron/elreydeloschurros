@@ -1,4 +1,5 @@
-export type SaborCategoria = 'todos' | 'clasicos' | 'rellenos' | 'combos';
+export type SaborCategoria = 'todos' | 'espanoles' | 'rellenos';
+export type OpcionChispitas = 'sin-chispitas' | 'colores' | 'chocolate';
 
 export interface ProductoChurroDTO {
   id: string;
@@ -7,6 +8,7 @@ export interface ProductoChurroDTO {
   descripcion: string;
   precio: number;
   destacado: boolean;
+  permiteChispitas?: boolean;
   videoWebm?: string;
   videoMp4?: string;
   posterWebp: string;

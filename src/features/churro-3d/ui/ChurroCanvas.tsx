@@ -1,12 +1,17 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { Sparkles } from 'lucide-preact';
-import type { ChurroTopping, IChurroSceneController } from '../../../contracts/churro-3d.contract';
+import type {
+  ChurroChispitas,
+  ChurroTopping,
+  IChurroSceneController,
+} from '../../../contracts/churro-3d.contract';
 import { eventBus } from '../../../shared/event-bus';
-import { CHURRO_FALLBACK_POSTER, CHURRO_TOPPINGS, DEFAULT_CHURRO_CONFIG } from '../data/toppingsConfig';
+import { CHURRO_FALLBACK_POSTER, DEFAULT_CHURRO_CONFIG } from '../data/toppingsConfig';
 import { createChurroSceneController } from '../logic/churroSceneController';
+import ChurroControls from './ChurroControls';
 
 export interface ChurroCanvasProps {
   initialTopping?: ChurroTopping;
+  initialChispitas?: ChurroChispitas;
   autoRotate?: boolean;
   scrollIntensity?: number;
   posterSrc?: string;
@@ -25,6 +30,7 @@ function shouldUseStaticFallback(): boolean {
 
 export default function ChurroCanvas({
   initialTopping = DEFAULT_CHURRO_CONFIG.initialTopping,
+  initialChispitas = DEFAULT_CHURRO_CONFIG.initialChispitas,
   autoRotate = DEFAULT_CHURRO_CONFIG.autoRotate,
   scrollIntensity = DEFAULT_CHURRO_CONFIG.scrollIntensity,
   posterSrc = CHURRO_FALLBACK_POSTER,
@@ -33,6 +39,7 @@ export default function ChurroCanvas({
   const stageRef = useRef<HTMLDivElement>(null);
   const controllerRef = useRef<IChurroSceneController | null>(null);
   const [topping, setTopping] = useState<ChurroTopping>(initialTopping);
+  const [chispitas, setChispitas] = useState<ChurroChispitas>(initialChispitas);
   const [isReady, setIsReady] = useState(false);
   const [isFallback, setIsFallback] = useState(false);
 
@@ -52,6 +59,7 @@ export default function ChurroCanvas({
 
     const controller = createChurroSceneController(container, {
       initialTopping,
+      initialChispitas,
       autoRotate,
       scrollIntensity,
     });
@@ -81,9 +89,18 @@ export default function ChurroCanvas({
   }, [autoRotate, scrollIntensity]);
 
   const handleSelectTopping = (nextTopping: ChurroTopping) => {
+    const nextChispitas: ChurroChispitas = nextTopping === 'azucar-flor' ? 'ninguna' : chispitas;
     setTopping(nextTopping);
+    if (nextTopping === 'azucar-flor') setChispitas('ninguna');
     controllerRef.current?.setTopping(nextTopping);
-    eventBus.emit('churro3d:toppingChanged', { topping: nextTopping });
+    controllerRef.current?.setChispitas(nextChispitas);
+    eventBus.emit('churro3d:toppingChanged', { topping: nextTopping, chispitas: nextChispitas });
+  };
+
+  const handleSelectChispitas = (nextChispitas: ChurroChispitas) => {
+    setChispitas(nextChispitas);
+    controllerRef.current?.setChispitas(nextChispitas);
+    eventBus.emit('churro3d:toppingChanged', { topping, chispitas: nextChispitas });
   };
 
   return (
@@ -93,11 +110,11 @@ export default function ChurroCanvas({
       <div
         ref={stageRef}
         aria-label="Modelo 3D interactivo de churro estriado, arrastra para girar"
-        class="relative h-[280px] w-full cursor-grab active:cursor-grabbing sm:h-[340px]"
+        class="relative h-[260px] w-full cursor-grab active:cursor-grabbing sm:h-[320px]"
       >
         <img
           src={posterSrc}
-          alt="Churro estriado dorado de El Rey de los Churros"
+          alt="Churro español dorado de El Rey de los Churros"
           loading="eager"
           decoding="async"
           class={`pointer-events-none absolute inset-0 h-full w-full rounded-[var(--surface-radius)] object-cover transition-opacity duration-500 ${
@@ -111,34 +128,12 @@ export default function ChurroCanvas({
         )}
       </div>
 
-      <div
-        role="group"
-        aria-label="Seleccionar cobertura del churro"
-        class="z-10 mt-2 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-[var(--surface-radius)] border-[var(--border-width)] border-border-strong bg-surface p-1.5 shadow-[var(--shadow-offset)_var(--shadow-hard)]"
-      >
-        <span class="hidden items-center gap-1 px-2 font-mono text-xs font-bold text-ink sm:inline-flex">
-          <Sparkles size={14} aria-hidden="true" />
-          Topping
-        </span>
-        {CHURRO_TOPPINGS.map((item) => {
-          const active = topping === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => handleSelectTopping(item.id)}
-              aria-pressed={active}
-              class={`min-h-[44px] min-w-[44px] cursor-pointer rounded-[var(--control-radius)] border-2 px-3 py-1.5 font-display text-xs font-extrabold transition-transform duration-150 ${
-                active
-                  ? 'border-border-strong bg-accent text-on-accent'
-                  : 'border-transparent bg-surface-alt text-ink hover:border-border-strong hover:bg-accent-secondary'
-              }`}
-            >
-              {item.shortLabel}
-            </button>
-          );
-        })}
-      </div>
+      <ChurroControls
+        topping={topping}
+        chispitas={chispitas}
+        onSelectTopping={handleSelectTopping}
+        onSelectChispitas={handleSelectChispitas}
+      />
     </div>
   );
 }

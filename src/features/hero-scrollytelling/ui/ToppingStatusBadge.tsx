@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { Sparkles } from 'lucide-preact';
-import type { ChurroTopping } from '../../../contracts/churro-3d.contract';
+import type { ChurroChispitas, ChurroTopping } from '../../../contracts/churro-3d.contract';
 import { eventBus } from '../../../shared/event-bus';
 import { getToppingPresentation } from '../logic/ritualLogic';
 
@@ -8,17 +8,19 @@ interface Props {
   initialTopping?: ChurroTopping;
 }
 
-export default function ToppingStatusBadge({ initialTopping = 'azucar-canela' }: Props) {
+export default function ToppingStatusBadge({ initialTopping = 'azucar-flor' }: Props) {
   const [topping, setTopping] = useState<ChurroTopping>(initialTopping);
+  const [chispitas, setChispitas] = useState<ChurroChispitas>('ninguna');
 
   useEffect(() => {
     const unsubscribe = eventBus.on('churro3d:toppingChanged', (payload) => {
       setTopping(payload.topping);
+      setChispitas(payload.chispitas ?? 'ninguna');
     });
     return unsubscribe;
   }, []);
 
-  const meta = getToppingPresentation(topping);
+  const meta = getToppingPresentation(topping, chispitas);
 
   return (
     <div

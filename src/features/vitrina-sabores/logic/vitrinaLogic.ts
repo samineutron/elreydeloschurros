@@ -1,5 +1,6 @@
 import type { AppEvents } from '../../../contracts/events.contract';
 import type {
+  OpcionChispitas,
   ProductoChurroDTO,
   SaborCategoria,
 } from '../../../contracts/vitrina-sabores.contract';
@@ -9,11 +10,22 @@ export interface CategoriaOption {
   label: string;
 }
 
+export interface ChispitasChoice {
+  id: OpcionChispitas;
+  label: string;
+  shortLabel: string;
+}
+
 export const CATEGORIAS_VITRINA: readonly CategoriaOption[] = [
   { id: 'todos', label: 'Todos' },
-  { id: 'clasicos', label: 'Clásicos' },
+  { id: 'espanoles', label: 'Españoles' },
   { id: 'rellenos', label: 'Rellenos' },
-  { id: 'combos', label: 'Combos' },
+];
+
+export const CHISPITAS_OPCIONES: readonly ChispitasChoice[] = [
+  { id: 'sin-chispitas', label: 'Sin chispitas', shortLabel: 'Sin chispitas' },
+  { id: 'colores', label: 'Chispitas de colores', shortLabel: 'Colores (gratis)' },
+  { id: 'chocolate', label: 'Chispitas de chocolate', shortLabel: 'Chocolate (gratis)' },
 ];
 
 export const BENTO_SPAN_CLASSES = [
@@ -39,7 +51,7 @@ export function formatClp(amount: number): string {
 
 export function getCategoriaLabel(categoria: SaborCategoria): string {
   const match = CATEGORIAS_VITRINA.find((item) => item.id === categoria);
-  return match ? match.label : 'Clásicos';
+  return match ? match.label : 'Españoles';
 }
 
 export function filterProductosByCategoria(
@@ -55,9 +67,8 @@ export function countByCategoria(
 ): Record<SaborCategoria, number> {
   const counts: Record<SaborCategoria, number> = {
     todos: productos.length,
-    clasicos: 0,
+    espanoles: 0,
     rellenos: 0,
-    combos: 0,
   };
   for (const item of productos) {
     counts[item.categoria] += 1;
@@ -83,6 +94,19 @@ export function getProductoBentoSpan(index: number, totalVisible: number): Bento
   const isFirstInRow = index % 2 === 0;
   if (rowIndex % 2 === 0) return isFirstInRow ? 'lg:col-span-7' : 'lg:col-span-5';
   return isFirstInRow ? 'lg:col-span-5' : 'lg:col-span-7';
+}
+
+export function buildProductoVariant(
+  id: string,
+  nombre: string,
+  permiteChispitas: boolean,
+  chispitas: OpcionChispitas
+): { id: string; nombre: string } {
+  if (!permiteChispitas || chispitas === 'sin-chispitas') {
+    return { id, nombre };
+  }
+  const suffix = chispitas === 'colores' ? 'Chispitas de colores' : 'Chispitas de chocolate';
+  return { id: `${id}--${chispitas}`, nombre: `${nombre} · ${suffix}` };
 }
 
 export function createProductoAgregadoPayload(

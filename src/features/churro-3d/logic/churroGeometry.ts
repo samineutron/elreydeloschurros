@@ -1,21 +1,22 @@
 import * as THREE from 'three';
+import { buildSprinkleMatrices } from './churroSprinkles';
 
 export interface ChurroGeometryBundle {
   body: THREE.BufferGeometry;
-  sauce: THREE.BufferGeometry;
+  filling: THREE.BufferGeometry;
   sugar: THREE.BufferGeometry;
+  sprinkle: THREE.BufferGeometry;
+  sprinkleMatrices: THREE.Matrix4[];
   dispose: () => void;
 }
 
 interface SweptProfileOptions {
-  uStart: number;
-  uEnd: number;
   tubularSegments: number;
   radialSegments: number;
   baseRadius: number;
   ridgeAmplitude: number;
   twistTurns: number;
-  dripSkirt: boolean;
+  endTaper: number;
 }
 
 export function createChurroCurve(): THREE.CatmullRomCurve3 {
@@ -31,28 +32,24 @@ function buildSweptStarGeometry(
   curve: THREE.CatmullRomCurve3,
   opts: SweptProfileOptions
 ): THREE.BufferGeometry {
-  const { tubularSegments, radialSegments, baseRadius, ridgeAmplitude, twistTurns } = opts;
+  const { tubularSegments, radialSegments, baseRadius, ridgeAmplitude, twistTurns, endTaper } = opts;
   const frames = curve.computeFrenetFrames(tubularSegments, false);
   const positions: number[] = [];
   const uvs: number[] = [];
   const indices: number[] = [];
 
   for (let i = 0; i <= tubularSegments; i++) {
-    const tNorm = i / tubularSegments;
-    const baseU = opts.uStart + tNorm * (opts.uEnd - opts.uStart);
-    const point = curve.getPointAt(Math.min(1, Math.max(0, baseU)));
+    const u = i / tubularSegments;
+    const point = curve.getPointAt(u);
     const normal = frames.normals[i];
     const binormal = frames.binormals[i];
-    const twist = baseU * Math.PI * 2 * twistTurns;
+    const twist = u * Math.PI * 2 * twistTurns;
+    const edgeDist = Math.min(u, 1 - u);
+    const capScale = edgeDist < endTaper ? Math.sin((edgeDist / endTaper) * (Math.PI / 2)) : 1;
 
     for (let j = 0; j <= radialSegments; j++) {
       const v = j / radialSegments;
       const theta = v * Math.PI * 2;
-      const drip = opts.dripSkirt ? 0.045 * Math.sin(4 * theta + 0.8) + 0.025 * Math.cos(7 * theta) : 0;
-      const u = Math.min(1, Math.max(0, baseU + (1 - tNorm) * drip));
-      const edgeDist = Math.min(u, 1 - u);
-      const capScale = edgeDist < 0.055 ? Math.sin((edgeDist / 0.055) * (Math.PI / 2)) : 1;
-
       const starWave = Math.cos(8 * (theta + twist));
       const ridge = starWave >= 0 ? Math.pow(starWave, 0.72) : -Math.pow(-starWave, 1.15) * 0.78;
       const radius = (baseRadius + ridgeAmplitude * ridge) * capScale;
@@ -64,7 +61,7 @@ function buildSweptStarGeometry(
         point.y + radius * (cosT * normal.y + sinT * binormal.y),
         point.z + radius * (cosT * normal.z + sinT * binormal.z)
       );
-      uvs.push(v * 2, tNorm * 4);
+      uvs.push(v * 2, u * 4);
     }
   }
 
@@ -87,8 +84,7 @@ function buildSweptStarGeometry(
   return geometry;
 }
 
-function buildSugarCrystalsGeometry(curve: THREE.CatmullRomCurve3): THREE.BufferGeometry {
-  const count = 240;
+function buildSurfacePoints(curve: THREE.CatmullRomCurve3, count: number): THREE.BufferGeometry {
   const frames = curve.computeFrenetFrames(count, false);
   const positions = new Float32Array(count * 3);
 
@@ -117,21 +113,24 @@ function buildSugarCrystalsGeometry(curve: THREE.CatmullRomCurve3): THREE.Buffer
 export function createChurroGeometries(): ChurroGeometryBundle {
   const curve = createChurroCurve();
   const body = buildSweptStarGeometry(curve, {
-    uStart: 0, uEnd: 1, tubularSegments: 96, radialSegments: 64,
-    baseRadius: 0.325, ridgeAmplitude: 0.072, twistTurns: 0.32, dripSkirt: false,
+    tubularSegments: 96, radialSegments: 64, baseRadius: 0.325,
+    ridgeAmplitude: 0.072, twistTurns: 0.32, endTaper: 0.065,
   });
-  const sauce = buildSweptStarGeometry(curve, {
-    uStart: 0.54, uEnd: 1, tubularSegments: 48, radialSegments: 64,
-    baseRadius: 0.345, ridgeAmplitude: 0.064, twistTurns: 0.32, dripSkirt: true,
+  const filling = buildSweptStarGeometry(curve, {
+    tubularSegments: 64, radialSegments: 32, baseRadius: 0.19,
+    ridgeAmplitude: 0, twistTurns: 0, endTaper: 0.018,
   });
-  const sugar = buildSugarCrystalsGeometry(curve);
+  const sugar = buildSurfacePoints(curve, 240);
+  const sprinkle = new THREE.CapsuleGeometry(0.014, 0.036, 3, 6);
+  const sprinkleMatrices = buildSprinkleMatrices(curve, 96);
 
   return {
-    body, sauce, sugar,
+    body, filling, sugar, sprinkle, sprinkleMatrices,
     dispose: () => {
       body.dispose();
-      sauce.dispose();
+      filling.dispose();
       sugar.dispose();
+      sprinkle.dispose();
     },
   };
 }

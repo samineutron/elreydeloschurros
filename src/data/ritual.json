@@ -3,12 +3,12 @@
     "webm": "/videos/hero-churros.webm",
     "mp4": "/videos/hero-churros.mp4",
     "poster": "/posters/hero-churros.webp",
-    "alt": "Lluvia de azúcar sobre churros recién fritos y dorados"
+    "alt": "Lluvia de azúcar flor sobre churros españoles recién fritos y dorados"
   },
   "hero": {
     "badge": "El Rey de los Churros ® Chile",
     "headline": "Crujientes por fuera, tibios por dentro.",
-    "description": "Churros artesanales recién fritos al instante con azúcar flor, canela aromática y manjar chileno en nuestros 4 carros.",
+    "description": "Churros españoles recién fritos con azúcar flor (½ docena y docena) y churros grandes rellenos de manjar o Nutella con chispitas en nuestros 4 carros.",
     "primaryCta": {
       "label": "Ubicar los 4 carros",
       "href": "#radar-carros"
@@ -18,12 +18,12 @@
       "href": "#pedidos-eventos"
     },
     "scrollHint": "Desliza y descubre el ritual",
-    "stageLabel": "Churro 3D interactivo · Gira o cambia el baño"
+    "stageLabel": "Churro 3D interactivo · Gira o elige versión"
   },
   "ritualHeader": {
     "eyebrow": "Scrollytelling en 3 tiempos",
     "title": "El Ritual del Churro",
-    "subtitle": "Cada cono nace al momento: masa fresca, fritura exacta y baños tibios preparados frente a ti.",
+    "subtitle": "Cada tanda nace al momento: masa fresca recién frita, azúcar flor o churros grandes rellenos de manjar o Nutella.",
     "nextCtaLabel": "Explorar vitrina de sabores",
     "nextCtaHref": "#sabores"
   },
@@ -38,19 +38,19 @@
       "posterWebp": "/posters/ritual-01-fritura.webp"
     },
     {
-      "id": "azucar-y-canela",
+      "id": "azucar-flor",
       "step": "02",
-      "title": "Baño de azúcar y canela",
-      "description": "Aún humeantes, los churros pasan por una lluvia fina de azúcar blanca y canela aromática.",
+      "title": "Lluvia de azúcar flor",
+      "description": "Aún humeantes, nuestros churros españoles (6 o 12 unidades) reciben una lluvia fina de azúcar flor.",
       "videoWebm": "/videos/ritual-02-azucar.webm",
       "videoMp4": "/videos/ritual-02-azucar.mp4",
       "posterWebp": "/posters/ritual-02-azucar.webp"
     },
     {
-      "id": "manjar-y-chocolate",
+      "id": "rellenos-y-chispitas",
       "step": "03",
-      "title": "Manjar y chocolate tibio",
-      "description": "Rellenos al instante o acompañados con salsas espesas para untar cada bocado.",
+      "title": "Rellenos con manjar o Nutella",
+      "description": "Churros más grandes y gruesos rellenos sólo con manjar o Nutella, con chispitas de colores o de chocolate gratis a elección.",
       "videoWebm": "/videos/ritual-03-relleno.webm",
       "videoMp4": "/videos/ritual-03-relleno.mp4",
       "posterWebp": "/posters/ritual-03-relleno.webp"

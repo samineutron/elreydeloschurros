@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { ItemPedidoDTO } from '../../../contracts/pedidos-eventos.contract';
 import type { CarroDTO } from '../../../contracts/radar-carros.contract';
-import type { ProductoChurroDTO } from '../../../contracts/vitrina-sabores.contract';
+import type { OpcionChispitas, ProductoChurroDTO } from '../../../contracts/vitrina-sabores.contract';
 import { eventBus } from '../../../shared/event-bus';
 import { prefersReducedMotion } from '../../../shared/motion/motionPrefs';
 import {
@@ -91,9 +91,13 @@ export default function PedidosEventosIsland({
     };
   }, []);
 
-  const handleQuickAdd = (p: ProductoChurroDTO) => {
+  const handleQuickAdd = (p: ProductoChurroDTO, chispitas: OpcionChispitas = 'sin-chispitas') => {
+    const hasExtra = Boolean(p.permiteChispitas) && chispitas !== 'sin-chispitas';
+    const extraLabel = chispitas === 'colores' ? 'Chispitas de colores' : 'Chispitas de chocolate';
+    const productoId = hasExtra ? `${p.id}--${chispitas}` : p.id;
+    const nombre = hasExtra ? `${p.nombre} · ${extraLabel}` : p.nombre;
     setItems((prev) =>
-      addOrIncrementItem(prev, { productoId: p.id, nombre: p.nombre, precioUnitario: p.precio, cantidad: 1 })
+      addOrIncrementItem(prev, { productoId, nombre, precioUnitario: p.precio, cantidad: 1 })
     );
   };
 

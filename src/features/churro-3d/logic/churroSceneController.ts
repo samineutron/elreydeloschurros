@@ -1,7 +1,13 @@
 import * as THREE from 'three';
-import type { ChurroSceneConfig, ChurroTopping, IChurroSceneController } from '../../../contracts/churro-3d.contract';
+import type {
+  ChurroChispitas,
+  ChurroSceneConfig,
+  ChurroTopping,
+  IChurroSceneController,
+} from '../../../contracts/churro-3d.contract';
 import { createChurroGeometries } from './churroGeometry';
 import { createChurroMaterials } from './churroMaterials';
+import { attachSceneInteractions, type DragState } from './churroSceneInput';
 
 function supportsWebGL(): boolean {
   if (typeof document === 'undefined') return false;
@@ -38,7 +44,7 @@ export function createChurroSceneController(
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 100);
-  camera.position.set(0, 0.04, 4.55);
+  camera.position.set(0, 0.04, 4.75);
 
   scene.add(new THREE.HemisphereLight(0xfff7e0, 0x3e1f0d, 1.35));
   const keyLight = new THREE.DirectionalLight(0xffdf9e, 2.25);
@@ -49,78 +55,71 @@ export function createChurroSceneController(
 
   const geometries = createChurroGeometries();
   const materials = createChurroMaterials(config.initialTopping);
+  const sprinklesMesh = new THREE.InstancedMesh(
+    geometries.sprinkle,
+    materials.sprinkle,
+    geometries.sprinkleMatrices.length
+  );
+  geometries.sprinkleMatrices.forEach((matrix, idx) => sprinklesMesh.setMatrixAt(idx, matrix));
+  sprinklesMesh.instanceMatrix.needsUpdate = true;
+
+  let currentTopping = config.initialTopping;
+  let currentChispitas = config.initialChispitas;
+  materials.applyChispitas(sprinklesMesh, currentChispitas, currentTopping);
+
   const churroGroup = new THREE.Group();
   churroGroup.rotation.set(0.18, 0, -0.26);
   churroGroup.add(
     new THREE.Mesh(geometries.body, materials.dough),
-    new THREE.Mesh(geometries.sauce, materials.sauce),
-    new THREE.Points(geometries.sugar, materials.sugar)
+    new THREE.Mesh(geometries.filling, materials.filling),
+    new THREE.Points(geometries.sugar, materials.sugar),
+    sprinklesMesh
   );
   scene.add(churroGroup);
 
-  let autoYaw = 0, dragYaw = 0, dragPitch = 0.18, velYaw = 0, scrollProgress = 0;
-  let isDragging = false, lastX = 0, lastY = 0, rafId = 0;
+  const drag: DragState = { isDragging: false, dragYaw: 0, dragPitch: 0.18, velYaw: 0 };
+  let targetRadialScale = currentTopping === 'azucar-flor' ? 1 : 1.14;
+  let autoYaw = 0, scrollProgress = 0, rafId = 0;
 
-  const onPointerDown = (e: PointerEvent) => {
-    isDragging = true;
-    lastX = e.clientX;
-    lastY = e.clientY;
-    velYaw = 0;
-  };
-  const onPointerMove = (e: PointerEvent) => {
-    if (!isDragging) return;
-    velYaw = (e.clientX - lastX) * 0.012;
-    dragYaw += velYaw;
-    dragPitch = Math.max(-0.55, Math.min(0.65, dragPitch + (e.clientY - lastY) * 0.008));
-    lastX = e.clientX;
-    lastY = e.clientY;
-  };
-  const onPointerUp = () => { isDragging = false; };
-
-  const canvas = renderer.domElement;
-  canvas.addEventListener('pointerdown', onPointerDown);
-  window.addEventListener('pointermove', onPointerMove, { passive: true });
-  window.addEventListener('pointerup', onPointerUp);
-  window.addEventListener('pointercancel', onPointerUp);
-
-  const resizeObserver = new ResizeObserver((entries) => {
-    const rect = entries[0]?.contentRect;
-    if (!rect || rect.width <= 0 || rect.height <= 0) return;
-    camera.aspect = rect.width / rect.height;
-    camera.updateProjectionMatrix();
-    renderer.setSize(rect.width, rect.height);
-  });
-  resizeObserver.observe(container);
+  const detachInput = attachSceneInteractions(container, renderer.domElement, camera, renderer, drag);
 
   const renderLoop = () => {
     rafId = requestAnimationFrame(renderLoop);
-    if (!isDragging) {
+    if (!drag.isDragging) {
       if (config.autoRotate) autoYaw += 0.006;
-      dragYaw += velYaw;
-      velYaw *= 0.92;
+      drag.dragYaw += drag.velYaw;
+      drag.velYaw *= 0.92;
     }
-    const targetY = autoYaw + dragYaw + scrollProgress * Math.PI * 2 * config.scrollIntensity;
+    const targetY = autoYaw + drag.dragYaw + scrollProgress * Math.PI * 2 * config.scrollIntensity;
     churroGroup.rotation.y += (targetY - churroGroup.rotation.y) * 0.12;
-    churroGroup.rotation.x += (dragPitch - churroGroup.rotation.x) * 0.12;
+    churroGroup.rotation.x += (drag.dragPitch - churroGroup.rotation.x) * 0.12;
+    const nextRadial = churroGroup.scale.x + (targetRadialScale - churroGroup.scale.x) * 0.14;
+    churroGroup.scale.set(nextRadial, nextRadial > 1.05 ? 1.05 : 1, nextRadial);
     churroGroup.position.y = Math.sin(autoYaw * 1.5) * 0.05;
     renderer.render(scene, camera);
   };
   renderLoop();
 
   return {
-    setTopping: (topping: ChurroTopping) => materials.applyTopping(topping),
+    setTopping: (topping: ChurroTopping) => {
+      currentTopping = topping;
+      targetRadialScale = topping === 'azucar-flor' ? 1 : 1.14;
+      materials.applyTopping(topping);
+      materials.applyChispitas(sprinklesMesh, currentChispitas, currentTopping);
+    },
+    setChispitas: (chispitas: ChurroChispitas) => {
+      currentChispitas = chispitas;
+      materials.applyChispitas(sprinklesMesh, currentChispitas, currentTopping);
+    },
     setScrollProgress: (progress: number) => { scrollProgress = Math.min(1, Math.max(0, progress)); },
     dispose: () => {
       cancelAnimationFrame(rafId);
-      resizeObserver.disconnect();
-      canvas.removeEventListener('pointerdown', onPointerDown);
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerup', onPointerUp);
-      window.removeEventListener('pointercancel', onPointerUp);
+      detachInput();
+      sprinklesMesh.dispose();
       geometries.dispose();
       materials.dispose();
       renderer.dispose();
-      if (canvas.parentElement === container) container.removeChild(canvas);
+      if (renderer.domElement.parentElement === container) container.removeChild(renderer.domElement);
     },
   };
 }

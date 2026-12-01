@@ -7,7 +7,7 @@ import saboresRaw from '../../../data/sabores.json';
 
 type CategoriaProducto = Exclude<SaborCategoria, 'todos'>;
 
-const VALID_CATEGORIAS = new Set<CategoriaProducto>(['clasicos', 'rellenos', 'combos']);
+const VALID_CATEGORIAS = new Set<CategoriaProducto>(['espanoles', 'rellenos']);
 
 const cleanText = (value: unknown, fallback = ''): string =>
   typeof value === 'string' && value.trim().length > 0 ? value.trim() : fallback;
@@ -19,7 +19,7 @@ const cleanOptionalMedia = (value: unknown): string | undefined => {
 
 const normalizeCategoria = (value: unknown): CategoriaProducto => {
   const cleaned = cleanText(value).toLowerCase() as CategoriaProducto;
-  return VALID_CATEGORIAS.has(cleaned) ? cleaned : 'clasicos';
+  return VALID_CATEGORIAS.has(cleaned) ? cleaned : 'espanoles';
 };
 
 const normalizePrecio = (value: unknown): number => {
@@ -35,9 +35,10 @@ class JsonSaboresRepository implements ISaboresRepository {
       id: cleanText(item?.id, `sabor-${idx + 1}`),
       nombre: cleanText(item?.nombre, `Churro Artesanal ${idx + 1}`),
       categoria: normalizeCategoria(item?.categoria),
-      descripcion: cleanText(item?.descripcion, 'Churros artesanales recién fritos al instante.'),
+      descripcion: cleanText(item?.descripcion, 'Churros españoles recién fritos al instante.'),
       precio: normalizePrecio(item?.precio),
       destacado: Boolean(item?.destacado),
+      permiteChispitas: Boolean((item as { permiteChispitas?: unknown })?.permiteChispitas),
       videoWebm: cleanOptionalMedia(item?.videoWebm),
       videoMp4: cleanOptionalMedia(item?.videoMp4),
       posterWebp: cleanText(item?.posterWebp, '/posters/hero-churros.webp'),

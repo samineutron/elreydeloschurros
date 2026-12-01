@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { Clock, Loader2, Send } from 'lucide-preact';
 import type { ItemPedidoDTO } from '../../../contracts/pedidos-eventos.contract';
 import type { CarroDTO } from '../../../contracts/radar-carros.contract';
-import type { ProductoChurroDTO } from '../../../contracts/vitrina-sabores.contract';
+import type { OpcionChispitas, ProductoChurroDTO } from '../../../contracts/vitrina-sabores.contract';
 import { validatePedidoAnticipado } from '../logic/pedidoCartLogic';
 import {
   buildPedidoWhatsappMessage,
@@ -25,7 +25,7 @@ interface Props {
   onSelectCarro: (carroId: string) => void;
   onChangeNombre: (value: string) => void;
   onChangeHora: (value: string) => void;
-  onQuickAdd: (producto: ProductoChurroDTO) => void;
+  onQuickAdd: (producto: ProductoChurroDTO, chispitas?: OpcionChispitas) => void;
   onAdjustQty: (productoId: string, delta: number) => void;
   onRemoveItem: (productoId: string) => void;
   onClearItems: () => void;
