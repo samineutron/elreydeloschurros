@@ -2,6 +2,7 @@ import type { CarroDTO, ICarrosRepository } from '../../../contracts/radar-carro
 import carrosFallbackRaw from '../../../data/carros.json';
 import { parseSheetsPayload } from '../logic/carrosParsing';
 import { validateCarrosList } from '../logic/carrosValidator';
+import { normalizePublicSheetUrl } from '../logic/sheetsUrlNormalizer';
 
 export type CarrosDataSource = 'sheets' | 'fallback';
 
@@ -56,7 +57,7 @@ class SheetsCarrosRepository implements ICarrosRepository {
 
   private getSheetUrl(): string {
     const rawUrl = import.meta.env.PUBLIC_CARROS_SHEET_URL;
-    return typeof rawUrl === 'string' ? rawUrl.trim() : '';
+    return typeof rawUrl === 'string' ? normalizePublicSheetUrl(rawUrl) : '';
   }
 
   async getCarrosWithMeta(forceRefresh = false): Promise<CarrosLoadResult> {

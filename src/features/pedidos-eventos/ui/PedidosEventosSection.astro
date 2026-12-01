@@ -1,0 +1,75 @@
+---
+import Reveal from '../../../shared/motion/Reveal.astro';
+import SurfaceCard from '../../../shared/ui/SurfaceCard.astro';
+import { pedidosRepository } from '../data/pedidosRepository';
+import { formatWhatsappDisplay } from '../logic/whatsappFormatter';
+import PedidosEventosIsland from './PedidosEventosIsland.tsx';
+
+const bootstrap = pedidosRepository.getBootstrapSync();
+---
+
+<section
+  id="pedidos-eventos"
+  data-theme="cafe"
+  aria-labelledby="pedidos-eventos-heading"
+  class="border-t-[2.5px] border-border-strong bg-primary py-16 text-ink sm:py-20"
+>
+  <div class="mx-auto max-w-6xl space-y-8 px-4">
+    <Reveal direction="up">
+      <div class="max-w-2xl space-y-3">
+        <span class="inline-flex items-center rounded-full border-2 border-border-strong bg-accent px-3 py-1 font-mono text-xs font-bold uppercase text-on-accent">
+          WhatsApp Directo · Retiro o Eventos
+        </span>
+        <h2
+          id="pedidos-eventos-heading"
+          class="font-display text-[clamp(2rem,4.5vw,3.5rem)] leading-none font-extrabold tracking-tight text-ink"
+        >
+          Pide anticipado o cotiza tu evento
+        </h2>
+        <p class="text-base leading-relaxed text-ink/90 sm:text-lg">
+          Tu pedido anticipado viaja directo al WhatsApp del carro que elijas para retirar caliente sin esperas. Para cumpleaños, matrimonios o empresas, cotiza con nuestro equipo de eventos.
+        </p>
+      </div>
+    </Reveal>
+
+    <PedidosEventosIsland
+      client:idle
+      initialCarros={bootstrap.carros}
+      productosRapidos={bootstrap.productosRapidos}
+      whatsappEventos={bootstrap.whatsappEventos}
+    />
+
+    <noscript>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <SurfaceCard as="article" class="space-y-2">
+          <h3 class="font-display text-xl font-extrabold text-ink">Pedidos por WhatsApp</h3>
+          <ul class="space-y-1 font-mono text-xs text-ink">
+            {bootstrap.carros.map((carro) => (
+              <li>
+                <a
+                  href={`https://wa.me/${carro.whatsappPhone}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="underline"
+                >
+                  {carro.nombre}: {formatWhatsappDisplay(carro.whatsappPhone)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </SurfaceCard>
+        <SurfaceCard as="article" class="space-y-2">
+          <h3 class="font-display text-xl font-extrabold text-ink">Eventos y Cumpleaños</h3>
+          <a
+            href={`https://wa.me/${bootstrap.whatsappEventos}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-mono text-xs font-bold text-accent underline"
+          >
+            WhatsApp Eventos: {formatWhatsappDisplay(bootstrap.whatsappEventos)}
+          </a>
+        </SurfaceCard>
+      </div>
+    </noscript>
+  </div>
+</section>

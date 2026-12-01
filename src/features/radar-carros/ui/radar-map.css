@@ -15,7 +15,7 @@
 }
 
 .rey-leaflet-canvas .leaflet-tile-pane {
-  filter: sepia(0.18) saturate(1.08) contrast(1.03);
+  filter: sepia(0.2) saturate(1.06) contrast(1.02);
 }
 
 .rey-leaflet-canvas .leaflet-control-zoom {

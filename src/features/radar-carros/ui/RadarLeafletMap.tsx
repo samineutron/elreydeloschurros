@@ -6,6 +6,7 @@ import './radar-map.css';
 import type { CarroDTO } from '../../../contracts/radar-carros.contract';
 import { prefersReducedMotion } from '../../../shared/motion/motionPrefs';
 import { createBrandPinIcon, createCarroPopupHtml } from './leafletPinFactory';
+import { mountKeylessTileLayer, SANTIAGO_CENTER } from './leafletTiles';
 import MapOfflineFallback from './MapOfflineFallback';
 
 interface Props {
@@ -14,10 +15,6 @@ interface Props {
   focusTrigger: number;
   onSelectCarro: (carro: CarroDTO) => void;
 }
-
-const SANTIAGO_CENTER: [number, number] = [-33.4489, -70.6483];
-const TILE_URL = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
-const TILE_ATTRIBUTION = '&copy; OpenStreetMap &copy; CARTO';
 
 export default function RadarLeafletMap({
   carros,
@@ -37,7 +34,7 @@ export default function RadarLeafletMap({
 
   useEffect(() => {
     let disposed = false;
-    let tileErrors = 0;
+    let unmountTiles: (() => void) | null = null;
 
     async function mountMap() {
       if (!containerRef.current) return;
@@ -53,13 +50,10 @@ export default function RadarLeafletMap({
           zoomControl: true,
         });
 
-        const tiles = L.tileLayer(TILE_URL, { attribution: TILE_ATTRIBUTION, maxZoom: 19 });
-        tiles.on('tileerror', () => {
-          tileErrors += 1;
-          if (tileErrors >= 6) setMapFailed(true);
+        unmountTiles = mountKeylessTileLayer(L, map, () => {
+          if (!disposed) setMapFailed(true);
         });
 
-        tiles.addTo(map);
         mapRef.current = map;
         setMapReady(true);
       } catch {
@@ -73,10 +67,9 @@ export default function RadarLeafletMap({
       disposed = true;
       markersRef.current.forEach((marker) => marker.remove());
       markersRef.current.clear();
-      if (mapRef.current) {
-        mapRef.current.remove();
-        mapRef.current = null;
-      }
+      unmountTiles?.();
+      mapRef.current?.remove();
+      mapRef.current = null;
     };
   }, []);
 
@@ -127,9 +120,7 @@ export default function RadarLeafletMap({
     });
   }, [selectedId, focusTrigger, carros, mapReady]);
 
-  if (mapFailed) {
-    return <MapOfflineFallback carros={carros} />;
-  }
+  if (mapFailed) return <MapOfflineFallback carros={carros} />;
 
   return (
     <div class="rey-leaflet-shell flex h-full min-h-[380px] flex-col lg:min-h-[560px]">
