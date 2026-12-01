@@ -1,0 +1,42 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import negocio from '../../data/negocio.json';
+import carros from '../../data/carros.json';
+---
+
+<footer data-theme="cafe" class="mt-16 border-t-[2.5px] border-border-strong bg-primary text-ink">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="space-y-3">
+      <BrandLogo size="md" />
+      <p class="max-w-xs text-sm opacity-90">{negocio.tagline}</p>
+      <p class="font-mono text-xs opacity-75">{negocio.marcaRegistrada}</p>
+    </div>
+
+    <div class="space-y-2">
+      <h2 class="font-display text-base font-extrabold uppercase tracking-wide text-accent">
+        Nuestros 4 Carros
+      </h2>
+      <ul class="space-y-1.5 text-sm">
+        {carros.map((carro) => (
+          <li>
+            <a href="#radar-carros" class="hover:underline">
+              {carro.nombre} — <span class="font-mono text-xs">{carro.comuna}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="space-y-3">
+      <h2 class="font-display text-base font-extrabold uppercase tracking-wide text-accent">
+        Eventos y Cumpleaños
+      </h2>
+      <p class="text-sm opacity-90">
+        Llevamos nuestro carro gourmet recién frito a tu celebración en Santiago.
+      </p>
+      <a href="#pedidos-eventos" class="nb-btn bg-accent text-on-accent text-sm">
+        Cotizar evento
+      </a>
+    </div>
+  </div>
+</footer>

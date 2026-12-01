@@ -1,0 +1,59 @@
+{
+  "heroVideo": {
+    "webm": "/videos/hero-churros.webm",
+    "mp4": "/videos/hero-churros.mp4",
+    "poster": "/posters/hero-churros.webp",
+    "alt": "Lluvia de azúcar sobre churros recién fritos y dorados"
+  },
+  "hero": {
+    "badge": "El Rey de los Churros ® Chile",
+    "headline": "Crujientes por fuera, tibios por dentro.",
+    "description": "Churros artesanales recién fritos al instante con azúcar flor, canela aromática y manjar chileno en nuestros 4 carros.",
+    "primaryCta": {
+      "label": "Ubicar los 4 carros",
+      "href": "#radar-carros"
+    },
+    "secondaryCta": {
+      "label": "Cotizar evento",
+      "href": "#pedidos-eventos"
+    },
+    "scrollHint": "Desliza y descubre el ritual",
+    "stageLabel": "Churro 3D interactivo · Gira o cambia el baño"
+  },
+  "ritualHeader": {
+    "eyebrow": "Scrollytelling en 3 tiempos",
+    "title": "El Ritual del Churro",
+    "subtitle": "Cada cono nace al momento: masa fresca, fritura exacta y baños tibios preparados frente a ti.",
+    "nextCtaLabel": "Explorar vitrina de sabores",
+    "nextCtaHref": "#sabores"
+  },
+  "chapters": [
+    {
+      "id": "masa-recien-frita",
+      "step": "01",
+      "title": "Masa recién frita",
+      "description": "Preparamos y freímos cada tanda al momento para lograr estrías doradas y crocancia perfecta.",
+      "videoWebm": "/videos/ritual-01-fritura.webm",
+      "videoMp4": "/videos/ritual-01-fritura.mp4",
+      "posterWebp": "/posters/ritual-01-fritura.webp"
+    },
+    {
+      "id": "azucar-y-canela",
+      "step": "02",
+      "title": "Baño de azúcar y canela",
+      "description": "Aún humeantes, los churros pasan por una lluvia fina de azúcar blanca y canela aromática.",
+      "videoWebm": "/videos/ritual-02-azucar.webm",
+      "videoMp4": "/videos/ritual-02-azucar.mp4",
+      "posterWebp": "/posters/ritual-02-azucar.webp"
+    },
+    {
+      "id": "manjar-y-chocolate",
+      "step": "03",
+      "title": "Manjar y chocolate tibio",
+      "description": "Rellenos al instante o acompañados con salsas espesas para untar cada bocado.",
+      "videoWebm": "/videos/ritual-03-relleno.webm",
+      "videoMp4": "/videos/ritual-03-relleno.mp4",
+      "posterWebp": "/posters/ritual-03-relleno.webp"
+    }
+  ]
+}

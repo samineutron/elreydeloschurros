@@ -1,16 +1,32 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SurfaceCard from '../shared/ui/SurfaceCard.astro';
+import Reveal from '../shared/motion/Reveal.astro';
+import { HeroScrollytelling } from '../features/hero-scrollytelling/index';
+import { VitrinaSabores } from '../features/vitrina-sabores/index';
+import { RadarCarros } from '../features/radar-carros/index';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <!-- SLOT 1 & 2: hero-scrollytelling + churro-3d -->
+  <HeroScrollytelling />
+
+  <!-- SLOT 3: vitrina-sabores -->
+  <VitrinaSabores />
+
+  <!-- SLOT 4: radar-carros -->
+  <RadarCarros />
+
+  <!-- SLOT 5: pedidos-eventos -->
+  <section id="pedidos-eventos" data-theme="cafe" class="border-t-[2.5px] border-border-strong bg-primary py-14 text-ink">
+    <div class="mx-auto max-w-6xl px-4">
+      <Reveal>
+        <SurfaceCard>
+          <p class="font-mono text-xs font-bold uppercase text-accent">Módulo: pedidos-eventos</p>
+          <h2 class="mt-1 font-display text-3xl font-extrabold">Pedido Anticipado por Carro y Eventos</h2>
+          <p class="mt-2 text-sm opacity-90">Slot listo para conectar el enrutador de WhatsApp por carro y el cotizador de cumpleaños.</p>
+        </SurfaceCard>
+      </Reveal>
+    </div>
+  </section>
+</BaseLayout>

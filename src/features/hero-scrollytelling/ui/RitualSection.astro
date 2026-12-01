@@ -1,0 +1,95 @@
+---
+import type { RitualChapterDTO } from '../../../contracts/hero-scrollytelling.contract';
+import Reveal from '../../../shared/motion/Reveal.astro';
+import RitualChapterCard from './RitualChapterCard.astro';
+import type { RitualHeaderDTO } from '../data/ritualRepository';
+
+interface Props {
+  header: RitualHeaderDTO;
+  chapters: RitualChapterDTO[];
+}
+
+const { header, chapters } = Astro.props;
+---
+
+<section
+  id="ritual"
+  data-theme="cafe"
+  aria-labelledby="ritual-heading"
+  class="border-b-[2.5px] border-border-strong bg-primary py-16 text-ink sm:py-20"
+>
+  <div class="mx-auto max-w-6xl space-y-10 px-4">
+    <Reveal direction="up">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div class="max-w-2xl space-y-3">
+          <span class="inline-flex items-center rounded-full border-2 border-border-strong bg-accent px-3 py-1 font-mono text-xs font-bold uppercase text-on-accent">
+            {header.eyebrow}
+          </span>
+          <h2
+            id="ritual-heading"
+            class="font-display text-[clamp(2rem,4.5vw,3.5rem)] leading-none font-extrabold tracking-tight text-ink"
+          >
+            {header.title}
+          </h2>
+          <p class="text-base text-ink/90 sm:text-lg">
+            {header.subtitle}
+          </p>
+        </div>
+
+        <nav aria-label="Capítulos del ritual" class="flex flex-wrap gap-2">
+          {chapters.map((chapter) => (
+            <a
+              href={`#ritual-${chapter.id}`}
+              data-ritual-nav-step={chapter.step}
+              class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--control-radius)] border-2 border-border-strong bg-surface px-3.5 font-mono text-xs font-bold text-ink shadow-[2px_2px_0px_var(--shadow-hard)] transition-colors data-[active=true]:bg-accent data-[active=true]:text-on-accent"
+            >
+              {chapter.step}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </Reveal>
+
+    <div class="grid gap-5 lg:grid-cols-12">
+      {chapters.map((chapter, index) => (
+        <RitualChapterCard
+          chapter={chapter}
+          index={index}
+          total={chapters.length}
+          nextCtaLabel={header.nextCtaLabel}
+          nextCtaHref={header.nextCtaHref}
+        />
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const chapters = document.querySelectorAll<HTMLElement>('#ritual [data-scroll-chapter]');
+  const navPills = document.querySelectorAll<HTMLAnchorElement>('[data-ritual-nav-step]');
+
+  const setActiveStep = (step: string) => {
+    navPills.forEach((pill) => {
+      pill.dataset.active = pill.dataset.ritualNavStep === step ? 'true' : 'false';
+    });
+  };
+
+  if (navPills.length > 0) {
+    setActiveStep(navPills[0].dataset.ritualNavStep ?? '01');
+  }
+
+  if (!reduced && chapters.length > 0 && navPills.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const step = (entry.target as HTMLElement).dataset.scrollChapter;
+          if (step) setActiveStep(step);
+        });
+      },
+      { threshold: 0.5 }
+    );
+    chapters.forEach((chapter) => observer.observe(chapter));
+  }
+</script>

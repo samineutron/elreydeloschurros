@@ -1,0 +1,51 @@
+---
+interface Props {
+  delay?: number;
+  direction?: 'up' | 'left' | 'right' | 'none';
+  class?: string;
+}
+
+const { delay = 0, direction = 'up', class: className = '' } = Astro.props;
+
+const offsetMap = {
+  up: 'translate-y-4',
+  left: '-translate-x-4',
+  right: 'translate-x-4',
+  none: '',
+};
+---
+
+<div
+  data-motion-reveal
+  data-offset={offsetMap[direction]}
+  style={`transition-delay: ${delay}ms;`}
+  class:list={[
+    'motion-safe:opacity-0 motion-safe:transition-all motion-safe:duration-500 motion-safe:ease-out',
+    `motion-safe:${offsetMap[direction]}`,
+    className,
+  ]}
+>
+  <slot />
+</div>
+
+<script>
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const items = document.querySelectorAll<HTMLElement>('[data-motion-reveal]');
+
+  if (!reduced && items.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target as HTMLElement;
+          const offset = el.dataset.offset;
+          el.classList.remove('motion-safe:opacity-0');
+          if (offset) el.classList.remove(`motion-safe:${offset}`);
+          observer.unobserve(el);
+        });
+      },
+      { threshold: 0.12 }
+    );
+    items.forEach((item) => observer.observe(item));
+  }
+</script>

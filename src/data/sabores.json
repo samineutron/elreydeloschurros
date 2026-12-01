@@ -1,0 +1,44 @@
+[
+  {
+    "id": "clasico-azucar-canela",
+    "nombre": "Cono Clásico Azúcar y Canela (6 un.)",
+    "categoria": "clasicos",
+    "descripcion": "Seis churros estriados recién fritos, espolvoreados tibios con azúcar fina y canela.",
+    "precio": 2900,
+    "destacado": true,
+    "videoWebm": "/videos/churro-azucar.webm",
+    "videoMp4": "/videos/churro-azucar.mp4",
+    "posterWebp": "/posters/churro-azucar.webp"
+  },
+  {
+    "id": "relleno-manjar-rey",
+    "nombre": "Churros Rellenos de Manjar (4 un.)",
+    "categoria": "rellenos",
+    "descripcion": "Crujientes por fuera y rellenos generosamente con manjar repostero chileno.",
+    "precio": 3800,
+    "destacado": true,
+    "videoWebm": "/videos/churro-manjar.webm",
+    "videoMp4": "/videos/churro-manjar.mp4",
+    "posterWebp": "/posters/churro-manjar.webp"
+  },
+  {
+    "id": "relleno-chocolate-belga",
+    "nombre": "Churros Rellenos de Chocolate (4 un.)",
+    "categoria": "rellenos",
+    "descripcion": "Masa dorada crocante con corazón cremoso de cacao semi-amargo tibio.",
+    "precio": 3900,
+    "destacado": false,
+    "posterWebp": "/posters/churro-chocolate.webp"
+  },
+  {
+    "id": "combo-corona-dip",
+    "nombre": "Combo Corona + 2 Salsas Dip (10 un.)",
+    "categoria": "combos",
+    "descripcion": "Diez churros clásicos para compartir con pocillos de manjar y chocolate derretido.",
+    "precio": 5900,
+    "destacado": true,
+    "videoWebm": "/videos/churro-dip.webm",
+    "videoMp4": "/videos/churro-dip.mp4",
+    "posterWebp": "/posters/churro-dip.webp"
+  }
+]

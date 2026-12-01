@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: var(--bg-primary);
+  --color-surface: var(--bg-surface);
+  --color-surface-alt: var(--bg-surface-alt);
+  --color-accent: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-ink: var(--text-primary);
+  --color-on-accent: var(--text-on-accent);
+  --color-border-strong: var(--border-strong);
+  --color-shadow-hard: var(--shadow-hard);
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --radius-bento: var(--surface-radius);
+  --radius-control: var(--control-radius);
+}
+
+:root,
+[data-theme="mostaza"] {
+  --bg-primary: #F39815;
+  --bg-surface: #FBE8B6;
+  --bg-surface-alt: #FFF7E0;
+  --accent-primary: #2C1508;
+  --accent-secondary: #F5C963;
+  --text-primary: #2C1508;
+  --text-on-accent: #FBE8B6;
+  --border-strong: #2C1508;
+  --shadow-hard: #2C1508;
+  --surface-radius: 18px;
+  --control-radius: 10px;
+  --border-width: 2.5px;
+  --shadow-offset: 4px 4px 0px;
+  --video-overlay: linear-gradient(180deg, rgba(44, 21, 8, 0.25), rgba(44, 21, 8, 0.72));
+  --state-open: #15803D;
+  --state-prep: #B45309;
+  --state-closed: #991B1B;
+  --logo-mostaza-display: block;
+  --logo-cafe-display: none;
+  --logo-crema-display: none;
+}
+
+[data-theme="cafe"] {
+  --bg-primary: #2C1508;
+  --bg-surface: #3E1F0D;
+  --bg-surface-alt: #F5C963;
+  --accent-primary: #F39815;
+  --accent-secondary: #FBE8B6;
+  --text-primary: #FFF7E0;
+  --text-on-accent: #2C1508;
+  --border-strong: #F5C963;
+  --shadow-hard: #140802;
+  --video-overlay: linear-gradient(180deg, rgba(20, 8, 2, 0.45), rgba(44, 21, 8, 0.88));
+  --logo-mostaza-display: none;
+  --logo-cafe-display: block;
+  --logo-crema-display: none;
+}
+
+[data-theme="crema"] {
+  --bg-primary: #FBE8B6;
+  --bg-surface: #F39815;
+  --bg-surface-alt: #FFF9EB;
+  --accent-primary: #2C1508;
+  --accent-secondary: #D97706;
+  --text-primary: #2C1508;
+  --text-on-accent: #F5C963;
+  --border-strong: #2C1508;
+  --shadow-hard: #2C1508;
+  --video-overlay: linear-gradient(180deg, rgba(251, 232, 182, 0.25), rgba(44, 21, 8, 0.68));
+  --logo-mostaza-display: none;
+  --logo-cafe-display: none;
+  --logo-crema-display: block;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.nb-card {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: var(--border-width) solid var(--border-strong);
+  border-radius: var(--surface-radius);
+  box-shadow: var(--shadow-offset) var(--shadow-hard);
+}
+
+.nb-card-alt {
+  background-color: var(--bg-surface-alt);
+  color: var(--accent-primary);
+  border: var(--border-width) solid var(--border-strong);
+  border-radius: var(--surface-radius);
+  box-shadow: var(--shadow-offset) var(--shadow-hard);
+}
+
+.nb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.625rem 1.25rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  border: var(--border-width) solid var(--border-strong);
+  border-radius: var(--control-radius);
+  box-shadow: var(--shadow-offset) var(--shadow-hard);
+  transition: transform 140ms ease, box-shadow 140ms ease;
+  cursor: pointer;
+}
+
+.nb-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--shadow-hard);
+}
+
+.nb-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px var(--shadow-hard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

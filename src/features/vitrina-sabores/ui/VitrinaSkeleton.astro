@@ -1,0 +1,35 @@
+---
+import SurfaceCard from '../../../shared/ui/SurfaceCard.astro';
+
+const SKELETON_SLOTS = [
+  { span: 'lg:col-span-7', variant: 'default' as const },
+  { span: 'lg:col-span-5', variant: 'default' as const },
+  { span: 'lg:col-span-5', variant: 'alt' as const },
+  { span: 'lg:col-span-7', variant: 'default' as const },
+];
+---
+
+<div
+  role="status"
+  aria-label="Cargando vitrina de sabores"
+  class="grid gap-5 lg:grid-cols-12"
+>
+  {SKELETON_SLOTS.map((slot) => (
+    <div class={slot.span}>
+      <SurfaceCard variant={slot.variant} class="flex h-full flex-col justify-between gap-4 p-4 sm:p-5">
+        <div class="space-y-4">
+          <div class="aspect-[16/10] w-full animate-pulse rounded-[var(--control-radius)] border-2 border-border-strong bg-primary/60" />
+          <div class="flex items-center justify-between gap-3">
+            <div class="h-7 w-2/3 animate-pulse rounded-md bg-accent/15" />
+            <div class="h-8 w-20 animate-pulse rounded-md bg-accent/20" />
+          </div>
+          <div class="space-y-2">
+            <div class="h-4 w-full animate-pulse rounded bg-accent/15" />
+            <div class="h-4 w-4/5 animate-pulse rounded bg-accent/15" />
+          </div>
+        </div>
+        <div class="h-11 w-full animate-pulse rounded-[var(--control-radius)] bg-accent/25" />
+      </SurfaceCard>
+    </div>
+  ))}
+</div>

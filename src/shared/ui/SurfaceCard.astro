@@ -1,0 +1,32 @@
+---
+interface Props {
+  as?: 'div' | 'article' | 'section' | 'aside';
+  variant?: 'default' | 'alt';
+  theme?: 'mostaza' | 'cafe' | 'crema';
+  interactive?: boolean;
+  id?: string;
+  class?: string;
+}
+
+const {
+  as: Tag = 'div',
+  variant = 'default',
+  theme,
+  interactive = false,
+  id,
+  class: className = '',
+} = Astro.props;
+
+const surfaceClass = variant === 'alt' ? 'nb-card-alt' : 'nb-card';
+const hoverClass = interactive
+  ? 'transition-transform duration-150 hover:-translate-y-0.5'
+  : '';
+---
+
+<Tag
+  id={id}
+  data-theme={theme}
+  class:list={[surfaceClass, hoverClass, 'p-5 sm:p-6', className]}
+>
+  <slot />
+</Tag>

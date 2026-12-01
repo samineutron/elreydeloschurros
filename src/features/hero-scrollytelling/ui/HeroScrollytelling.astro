@@ -1,0 +1,12 @@
+---
+import { ritualRepository } from '../data/ritualRepository';
+import HeroSection from './HeroSection.astro';
+import RitualSection from './RitualSection.astro';
+
+const content = await ritualRepository.getPageContent();
+---
+
+<div id="hero-slot">
+  <HeroSection heroVideo={content.heroVideo} hero={content.hero} />
+  <RitualSection header={content.ritualHeader} chapters={content.chapters} />
+</div>

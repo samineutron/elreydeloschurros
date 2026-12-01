@@ -1,0 +1,55 @@
+---
+import '../shared/styles/tokens.css';
+import Header from '../shared/ui/Header.astro';
+import Footer from '../shared/ui/Footer.astro';
+import negocio from '../data/negocio.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = negocio.seo.title, description = negocio.seo.description } = Astro.props;
+
+const schemaOrg = {
+  '@context': 'https://schema.org',
+  '@type': 'FoodEstablishment',
+  name: negocio.nombre,
+  description,
+  servesCuisine: 'Churros artesanales',
+  areaServed: 'Santiago, Chile',
+};
+---
+
+<!doctype html>
+<html lang="es" data-theme="mostaza">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      const savedTheme = localStorage.getItem('rey-churros-theme');
+      if (savedTheme === 'mostaza' || savedTheme === 'cafe' || savedTheme === 'crema') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
+  </head>
+  <body class="min-h-screen bg-primary text-ink antialiased selection:bg-accent selection:text-on-accent">
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

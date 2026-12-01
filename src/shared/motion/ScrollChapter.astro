@@ -1,0 +1,35 @@
+---
+interface Props {
+  step: string;
+  id?: string;
+  class?: string;
+}
+
+const { step, id, class: className = '' } = Astro.props;
+---
+
+<article
+  id={id}
+  data-scroll-chapter={step}
+  class:list={['transition-transform duration-300', className]}
+>
+  <slot />
+</article>
+
+<script>
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const chapters = document.querySelectorAll<HTMLElement>('[data-scroll-chapter]');
+
+  if (!reduced && chapters.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const el = entry.target as HTMLElement;
+          el.dataset.chapterActive = entry.isIntersecting ? 'true' : 'false';
+        });
+      },
+      { threshold: 0.45 }
+    );
+    chapters.forEach((chapter) => observer.observe(chapter));
+  }
+</script>

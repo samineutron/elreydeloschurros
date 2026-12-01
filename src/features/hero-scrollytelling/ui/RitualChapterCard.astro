@@ -1,0 +1,111 @@
+---
+import type { RitualChapterDTO } from '../../../contracts/hero-scrollytelling.contract';
+import SmartVideo from '../../../shared/ui/SmartVideo.astro';
+import SurfaceCard from '../../../shared/ui/SurfaceCard.astro';
+import BrandLogo from '../../../shared/ui/BrandLogo.astro';
+import Reveal from '../../../shared/motion/Reveal.astro';
+import ScrollChapter from '../../../shared/motion/ScrollChapter.astro';
+import {
+  formatStepLabel,
+  getChapterBentoSpan,
+  hasChapterVideo,
+  isPanoramicChapter,
+} from '../logic/ritualLogic';
+
+interface Props {
+  chapter: RitualChapterDTO;
+  index: number;
+  total: number;
+  nextCtaLabel?: string;
+  nextCtaHref?: string;
+}
+
+const { chapter, index, total, nextCtaLabel, nextCtaHref } = Astro.props;
+const spanClass = getChapterBentoSpan(index, total);
+const panoramic = isPanoramicChapter(index, total);
+const hasVideo = hasChapterVideo(chapter);
+const stepBadge = formatStepLabel(chapter.step, total);
+---
+
+<ScrollChapter
+  step={chapter.step}
+  id={`ritual-${chapter.id}`}
+  class:list={[
+    spanClass,
+    'data-[chapter-active=true]:-translate-y-1',
+  ]}
+>
+  <Reveal delay={index * 90} class="h-full">
+    <SurfaceCard
+      as="div"
+      interactive={true}
+      class:list={[
+        'h-full overflow-hidden p-4 sm:p-5',
+        panoramic ? 'grid items-center gap-5 lg:grid-cols-12' : 'flex flex-col gap-4',
+      ]}
+    >
+      <div
+        class:list={[
+          'relative overflow-hidden rounded-[var(--control-radius)] border-2 border-border-strong bg-primary',
+          panoramic ? 'aspect-[16/10] lg:col-span-7 lg:aspect-[16/9]' : 'aspect-[16/10]',
+        ]}
+      >
+        {hasVideo ? (
+          <SmartVideo
+            webmSrc={chapter.videoWebm}
+            mp4Src={chapter.videoMp4}
+            poster={chapter.posterWebp}
+            alt={chapter.title}
+            eager={false}
+            overlay={true}
+            class="h-full w-full"
+          />
+        ) : (
+          <div class="relative flex h-full w-full flex-col items-center justify-center bg-primary p-4 text-center">
+            {chapter.posterWebp && (
+              <img
+                src={chapter.posterWebp}
+                alt={chapter.title}
+                loading="lazy"
+                decoding="async"
+                class="absolute inset-0 h-full w-full object-cover opacity-35"
+              />
+            )}
+            <div class="relative z-10 flex flex-col items-center gap-2 rounded-[var(--control-radius)] border-2 border-border-strong bg-surface/90 px-4 py-3">
+              <BrandLogo variant="cafe" size="sm" />
+              <span class="font-mono text-[11px] font-bold uppercase text-ink">
+                Preparación artesanal
+              </span>
+            </div>
+          </div>
+        )}
+
+        <span class="pointer-events-none absolute top-3 left-3 z-10 rounded-[var(--control-radius)] border-2 border-border-strong bg-accent px-2.5 py-1 font-mono text-xs font-bold text-on-accent shadow-[2px_2px_0px_var(--shadow-hard)]">
+          {stepBadge}
+        </span>
+      </div>
+
+      <div class:list={['flex flex-1 flex-col justify-between gap-4', panoramic ? 'lg:col-span-5' : '']}>
+        <div class="space-y-2.5">
+          <p class="font-mono text-xs font-bold uppercase tracking-wider text-accent">
+            Paso {chapter.step}
+          </p>
+          <h3 class="font-display text-2xl leading-tight font-extrabold tracking-tight text-ink sm:text-3xl">
+            {chapter.title}
+          </h3>
+          <p class="text-sm leading-relaxed text-ink/90 sm:text-base">
+            {chapter.description}
+          </p>
+        </div>
+
+        {panoramic && nextCtaLabel && nextCtaHref && (
+          <div class="pt-1">
+            <a href={nextCtaHref} class="nb-btn bg-accent text-on-accent text-sm">
+              {nextCtaLabel}
+            </a>
+          </div>
+        )}
+      </div>
+    </SurfaceCard>
+  </Reveal>
+</ScrollChapter>

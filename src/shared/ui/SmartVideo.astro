@@ -1,0 +1,88 @@
+---
+interface Props {
+  webmSrc?: string;
+  mp4Src?: string;
+  poster: string;
+  alt: string;
+  eager?: boolean;
+  overlay?: boolean;
+  class?: string;
+}
+
+const {
+  webmSrc,
+  mp4Src,
+  poster,
+  alt,
+  eager = false,
+  overlay = false,
+  class: className = '',
+} = Astro.props;
+---
+
+<div class:list={['relative overflow-hidden bg-surface', className]} data-smart-video-wrap>
+  <img
+    src={poster}
+    alt={alt}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    class="h-full w-full object-cover"
+  />
+  {(webmSrc || mp4Src) && (
+    <video
+      data-smart-video
+      data-eager={eager ? 'true' : 'false'}
+      poster={poster}
+      muted
+      loop
+      playsinline
+      autoplay={eager}
+      preload={eager ? 'metadata' : 'none'}
+      aria-label={alt}
+      class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500"
+    >
+      {webmSrc && <source data-src={eager ? undefined : webmSrc} src={eager ? webmSrc : undefined} type="video/webm" />}
+      {mp4Src && <source data-src={eager ? undefined : mp4Src} src={eager ? mp4Src : undefined} type="video/mp4" />}
+    </video>
+  )}
+  {overlay && (
+    <div
+      class="pointer-events-none absolute inset-0"
+      style="background: var(--video-overlay);"
+      aria-hidden="true"
+    />
+  )}
+</div>
+
+<script>
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const videos = document.querySelectorAll<HTMLVideoElement>('video[data-smart-video]');
+
+  const activateVideo = (video: HTMLVideoElement) => {
+    if (video.dataset.loaded !== 'true') {
+      video.querySelectorAll<HTMLSourceElement>('source[data-src]').forEach((src) => {
+        if (src.dataset.src) src.src = src.dataset.src;
+      });
+      video.load();
+      video.dataset.loaded = 'true';
+    }
+    video.play().then(() => video.classList.remove('opacity-0')).catch(() => {});
+  };
+
+  if (!reduced && videos.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const vid = entry.target as HTMLVideoElement;
+          if (entry.isIntersecting) activateVideo(vid);
+          else vid.pause();
+        });
+      },
+      { rootMargin: '120px' }
+    );
+    videos.forEach((v) => {
+      if (v.dataset.eager === 'true') activateVideo(v);
+      observer.observe(v);
+    });
+  }
+</script>
