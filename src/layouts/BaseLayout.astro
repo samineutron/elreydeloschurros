@@ -22,7 +22,7 @@ const schemaOrg = {
 ---
 
 <!doctype html>
-<html lang="es" data-theme="mostaza">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -37,15 +37,9 @@ const schemaOrg = {
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script is:inline>
-      const savedTheme = localStorage.getItem('rey-churros-theme');
-      if (savedTheme === 'mostaza' || savedTheme === 'cafe' || savedTheme === 'crema') {
-        document.documentElement.setAttribute('data-theme', savedTheme);
-      }
-    </script>
     <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
   </head>
-  <body class="min-h-screen bg-primary text-ink antialiased selection:bg-accent selection:text-on-accent">
+  <body class="min-h-screen bg-section text-ink antialiased selection:bg-accent selection:text-on-accent">
     <Header />
     <main>
       <slot />

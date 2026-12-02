@@ -2,47 +2,45 @@
   {
     "id": "espanoles-media-docena",
     "nombre": "Churros Españoles · Media Docena (6 un.)",
+    "nombreCorto": "Españoles 1/2 docena (6un)",
     "categoria": "espanoles",
     "descripcion": "Seis churros españoles recién fritos y crujientes, espolvoreados tibios sólo con azúcar flor.",
     "precio": 3000,
     "destacado": true,
     "permiteChispitas": false,
-    "videoWebm": "/videos/churro-azucar.webm",
-    "videoMp4": "/videos/churro-azucar.mp4",
-    "posterWebp": "/posters/churro-azucar.webp"
+    "posterWebp": "/images/sabores/espanoles-media-docena.webp"
   },
   {
     "id": "espanoles-docena",
     "nombre": "Churros Españoles · Una Docena (12 un.)",
+    "nombreCorto": "Españoles 1 docena (12un)",
     "categoria": "espanoles",
     "descripcion": "Doce churros españoles dorados al momento para compartir, espolvoreados generosamente con azúcar flor.",
     "precio": 5000,
     "destacado": false,
     "permiteChispitas": false,
-    "posterWebp": "/posters/churro-azucar.webp"
+    "posterWebp": "/images/sabores/espanoles-docena.webp"
   },
   {
     "id": "relleno-manjar",
     "nombre": "Churro Grande Relleno con Manjar (1 un.)",
+    "nombreCorto": "Relleno Manjar",
     "categoria": "rellenos",
     "descripcion": "Churro más grande y grueso recién frito, relleno con manjar chileno. Incluye chispitas de colores o de chocolate gratis.",
     "precio": 2000,
     "destacado": true,
     "permiteChispitas": true,
-    "videoWebm": "/videos/churro-manjar.webm",
-    "videoMp4": "/videos/churro-manjar.mp4",
-    "posterWebp": "/posters/churro-manjar.webp"
+    "posterWebp": "/images/sabores/relleno-manjar.webp"
   },
   {
     "id": "relleno-nutella",
     "nombre": "Churro Grande Relleno con Nutella (1 un.)",
+    "nombreCorto": "Relleno Nutella",
     "categoria": "rellenos",
     "descripcion": "Churro más grande y grueso recién frito, relleno con Nutella cremosa. Incluye chispitas de colores o de chocolate gratis.",
     "precio": 2500,
     "destacado": true,
     "permiteChispitas": true,
-    "videoWebm": "/videos/churro-nutella.webm",
-    "videoMp4": "/videos/churro-nutella.mp4",
-    "posterWebp": "/posters/churro-nutella.webp"
+    "posterWebp": "/images/sabores/relleno-nutella.webp"
   }
 ]

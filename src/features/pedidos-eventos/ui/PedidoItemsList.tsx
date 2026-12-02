@@ -60,7 +60,7 @@ export default function PedidoItemsList({ items, onAdjustQty, onRemoveItem }: Pr
         </div>
       ))}
 
-      <div class="flex items-center justify-between rounded-[var(--control-radius)] border-2 border-border-strong bg-surface-alt px-4 py-3 text-on-accent">
+      <div class="flex items-center justify-between rounded-[var(--control-radius)] border-2 border-border-strong bg-surface-alt px-4 py-3 text-ink">
         <span class="font-mono text-xs font-bold uppercase">Total estimado</span>
         <span class="font-mono text-xl font-extrabold tabular-nums">
           {formatClp(totalClp)}

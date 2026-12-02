@@ -16,7 +16,7 @@ export default function FormFeedbackBanner({
       {errors.length > 0 && (
         <div
           role="alert"
-          class="space-y-1 rounded-[var(--control-radius)] border-2 border-border-strong bg-surface-alt p-3 text-xs font-bold text-on-accent"
+          class="space-y-1 rounded-[var(--control-radius)] border-2 border-border-strong bg-accent-secondary/35 p-3 text-xs font-bold text-ink"
         >
           {errors.map((err) => (
             <p key={err} class="flex items-start gap-1.5">

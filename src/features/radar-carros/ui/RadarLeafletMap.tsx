@@ -133,7 +133,7 @@ export default function RadarLeafletMap({
       <div
         ref={containerRef}
         class="rey-leaflet-canvas flex-1"
-        aria-label="Mapa interactivo de los 4 carros de El Rey de los Churros en Santiago"
+        aria-label="Mapa interactivo de ubicaciones de El Rey de los Churros en Santiago"
       />
     </div>
   );

@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
-@theme {
+@theme inline {
+  --color-section: var(--section-bg);
+  --color-section-ink: var(--section-ink);
+  --color-section-muted: var(--section-muted);
   --color-primary: var(--bg-primary);
   --color-surface: var(--bg-surface);
   --color-surface-alt: var(--bg-surface-alt);
@@ -8,6 +11,7 @@
   --color-accent-secondary: var(--accent-secondary);
   --color-ink: var(--text-primary);
   --color-on-accent: var(--text-on-accent);
+  --color-on-secondary: var(--text-on-secondary);
   --color-border-strong: var(--border-strong);
   --color-shadow-hard: var(--shadow-hard);
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
@@ -17,22 +21,40 @@
   --radius-control: var(--control-radius);
 }
 
-:root,
-[data-theme="mostaza"] {
-  --bg-primary: #F39815;
-  --bg-surface: #FBE8B6;
-  --bg-surface-alt: #FFF7E0;
-  --accent-primary: #2C1508;
-  --accent-secondary: #F5C963;
-  --text-primary: #2C1508;
-  --text-on-accent: #FBE8B6;
-  --border-strong: #2C1508;
-  --shadow-hard: #2C1508;
+:root {
+  /* Paleta Maestra Única (edita estos colores para ajustar toda la marca) */
+  --brand-cafe: #2C1508;
+  --brand-cafe-soft: #4A2511;
+  --brand-mostaza: #F39815;
+  --brand-mostaza-soft: #F5C963;
+  --brand-crema: #FBE8B6;
+  --brand-crema-light: #FFF8E7;
+  --brand-shadow-dark: #140802;
+
+  /* Tokens Semánticos de Sección (por defecto: Mostaza) */
+  --section-bg: var(--brand-mostaza);
+  --section-ink: var(--brand-cafe);
+  --section-muted: rgba(44, 21, 8, 0.88);
+  --section-border: var(--brand-cafe);
+  --section-shadow: var(--brand-cafe);
+
+  /* Tokens Semánticos de Tarjetas, Inputs y Controles */
+  --bg-primary: var(--brand-crema-light);
+  --bg-surface: var(--brand-crema);
+  --bg-surface-alt: var(--brand-crema-light);
+  --accent-primary: var(--brand-cafe);
+  --accent-secondary: var(--brand-mostaza);
+  --text-primary: var(--brand-cafe);
+  --text-on-accent: var(--brand-crema-light);
+  --text-on-secondary: var(--brand-cafe);
+  --border-strong: var(--brand-cafe);
+  --shadow-hard: var(--brand-cafe);
+
   --surface-radius: 18px;
   --control-radius: 10px;
   --border-width: 2.5px;
   --shadow-offset: 4px 4px 0px;
-  --video-overlay: linear-gradient(180deg, rgba(44, 21, 8, 0.25), rgba(44, 21, 8, 0.72));
+  --video-overlay: linear-gradient(180deg, rgba(44, 21, 8, 0.2), rgba(44, 21, 8, 0.65));
   --state-open: #15803D;
   --state-prep: #B45309;
   --state-closed: #991B1B;
@@ -41,59 +63,59 @@
   --logo-crema-display: none;
 }
 
-[data-theme="cafe"] {
-  --bg-primary: #2C1508;
-  --bg-surface: #3E1F0D;
-  --bg-surface-alt: #F5C963;
-  --accent-primary: #F39815;
-  --accent-secondary: #FBE8B6;
-  --text-primary: #FFF7E0;
-  --text-on-accent: #2C1508;
-  --border-strong: #F5C963;
-  --shadow-hard: #140802;
-  --video-overlay: linear-gradient(180deg, rgba(20, 8, 2, 0.45), rgba(44, 21, 8, 0.88));
-  --logo-mostaza-display: none;
-  --logo-cafe-display: block;
-  --logo-crema-display: none;
+[data-band="mostaza"] {
+  --section-bg: var(--brand-mostaza);
+  --section-ink: var(--brand-cafe);
+  --section-muted: rgba(44, 21, 8, 0.88);
+  --section-border: var(--brand-cafe);
+  --section-shadow: var(--brand-cafe);
+  --bg-surface: var(--brand-crema);
+  --bg-surface-alt: var(--brand-crema-light);
 }
 
-[data-theme="crema"] {
-  --bg-primary: #FBE8B6;
-  --bg-surface: #F39815;
-  --bg-surface-alt: #FFF9EB;
-  --accent-primary: #2C1508;
-  --accent-secondary: #D97706;
-  --text-primary: #2C1508;
-  --text-on-accent: #F5C963;
-  --border-strong: #2C1508;
-  --shadow-hard: #2C1508;
-  --video-overlay: linear-gradient(180deg, rgba(251, 232, 182, 0.25), rgba(44, 21, 8, 0.68));
+[data-band="cafe"] {
+  --section-bg: var(--brand-cafe);
+  --section-ink: var(--brand-crema-light);
+  --section-muted: rgba(255, 248, 231, 0.88);
+  --section-border: var(--brand-mostaza-soft);
+  --section-shadow: var(--brand-shadow-dark);
+  --bg-surface: var(--brand-crema);
+  --bg-surface-alt: var(--brand-crema-light);
   --logo-mostaza-display: none;
-  --logo-cafe-display: none;
   --logo-crema-display: block;
+}
+
+[data-band="crema"] {
+  --section-bg: var(--brand-crema);
+  --section-ink: var(--brand-cafe);
+  --section-muted: rgba(44, 21, 8, 0.86);
+  --section-border: var(--brand-cafe);
+  --section-shadow: var(--brand-cafe);
+  --bg-surface: var(--brand-crema-light);
+  --bg-surface-alt: var(--brand-crema);
 }
 
 html {
   scroll-behavior: smooth;
   font-family: var(--font-sans);
-  background-color: var(--bg-primary);
+  background-color: var(--brand-cafe);
   color: var(--text-primary);
 }
 
 .nb-card {
   background-color: var(--bg-surface);
   color: var(--text-primary);
-  border: var(--border-width) solid var(--border-strong);
+  border: var(--border-width) solid var(--section-border);
   border-radius: var(--surface-radius);
-  box-shadow: var(--shadow-offset) var(--shadow-hard);
+  box-shadow: var(--shadow-offset) var(--section-shadow);
 }
 
 .nb-card-alt {
   background-color: var(--bg-surface-alt);
-  color: var(--accent-primary);
-  border: var(--border-width) solid var(--border-strong);
+  color: var(--text-primary);
+  border: var(--border-width) solid var(--section-border);
   border-radius: var(--surface-radius);
-  box-shadow: var(--shadow-offset) var(--shadow-hard);
+  box-shadow: var(--shadow-offset) var(--section-shadow);
 }
 
 .nb-btn {
@@ -113,15 +135,8 @@ html {
   cursor: pointer;
 }
 
-.nb-btn:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0px var(--shadow-hard);
-}
-
-.nb-btn:active {
-  transform: translate(4px, 4px);
-  box-shadow: 0px 0px 0px var(--shadow-hard);
-}
+.nb-btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--shadow-hard); }
+.nb-btn:active { transform: translate(4px, 4px); box-shadow: 0px 0px 0px var(--shadow-hard); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

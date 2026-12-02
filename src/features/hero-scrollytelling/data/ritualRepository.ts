@@ -39,8 +39,8 @@ export interface HeroPageContent {
 const DEFAULT_HERO: HeroCopyDTO = {
   badge: 'El Rey de los Churros ® Chile',
   headline: 'Crujientes por fuera, tibios por dentro.',
-  description: 'Churros españoles recién fritos con azúcar flor y churros grandes rellenos con manjar o Nutella en nuestros 4 carros.',
-  primaryCta: { label: 'Ubicar los 4 carros', href: '#radar-carros' },
+  description: 'Churros españoles recién fritos con azúcar flor y churros grandes rellenos con manjar o Nutella en nuestros carros.',
+  primaryCta: { label: 'Ver ubicaciones', href: '#radar-carros' },
   secondaryCta: { label: 'Cotizar evento', href: '#pedidos-eventos' },
   scrollHint: 'Desliza y descubre el ritual',
   stageLabel: 'Churro 3D interactivo · Gira o elige versión',

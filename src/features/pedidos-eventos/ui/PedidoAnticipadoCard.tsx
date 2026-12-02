@@ -68,7 +68,7 @@ export default function PedidoAnticipadoCard(props: Props) {
   return (
     <article
       id="pedido-anticipado"
-      class={`nb-card flex flex-col gap-5 p-5 sm:p-6 ${props.highlighted ? 'ring-4 ring-accent' : ''}`}
+      class={`nb-card flex w-full min-w-0 flex-col gap-5 p-4 sm:p-6 ${props.highlighted ? 'ring-4 ring-accent' : ''}`}
     >
       <div class="flex flex-wrap items-start justify-between gap-2">
         <div class="space-y-1">
@@ -100,11 +100,11 @@ export default function PedidoAnticipadoCard(props: Props) {
         />
       )}
 
-      <form onSubmit={handleSubmit} noValidate class="space-y-4">
+      <form onSubmit={handleSubmit} noValidate class="min-w-0 space-y-4">
         <CarroSelector carros={carros} selectedCarroId={selectedCarroId} onSelectCarro={props.onSelectCarro} />
 
-        <div class="grid gap-3 sm:grid-cols-2">
-          <label class="space-y-1.5 text-xs font-bold text-ink">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <label class="min-w-0 space-y-1.5 text-xs font-bold text-ink">
             <span class="font-mono uppercase text-accent">2. Tu nombre *</span>
             <input
               type="text"
@@ -116,7 +116,7 @@ export default function PedidoAnticipadoCard(props: Props) {
               class="min-h-[44px] w-full rounded-[var(--control-radius)] border-2 border-border-strong bg-primary px-3 text-sm font-medium text-ink placeholder:text-ink/50"
             />
           </label>
-          <label class="space-y-1.5 text-xs font-bold text-ink">
+          <label class="min-w-0 space-y-1.5 text-xs font-bold text-ink">
             <span class="inline-flex items-center gap-1 font-mono uppercase text-accent">
               <Clock size={12} aria-hidden="true" /> 3. Hora estimada retiro *
             </span>

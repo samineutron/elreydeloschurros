@@ -23,9 +23,9 @@ export const CATEGORIAS_VITRINA: readonly CategoriaOption[] = [
 ];
 
 export const CHISPITAS_OPCIONES: readonly ChispitasChoice[] = [
-  { id: 'sin-chispitas', label: 'Sin chispitas', shortLabel: 'Sin chispitas' },
-  { id: 'colores', label: 'Chispitas de colores', shortLabel: 'Colores (gratis)' },
-  { id: 'chocolate', label: 'Chispitas de chocolate', shortLabel: 'Chocolate (gratis)' },
+  { id: 'sin-chispitas', label: 'Sin chispitas', shortLabel: 'Sin' },
+  { id: 'colores', label: 'Chispitas de colores', shortLabel: 'Colores' },
+  { id: 'chocolate', label: 'Chispitas de chocolate', shortLabel: 'Chocolate' },
 ];
 
 export const BENTO_SPAN_CLASSES = [

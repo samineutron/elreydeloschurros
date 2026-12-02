@@ -27,15 +27,14 @@ Trabajaremos con la skill `new-proj-modern-web-with-ia` en modo construccion ais
 **Modulo objetivo:** `esqueleto` (Base compartida del proyecto)
 
 **Instruccion:** Construye unicamente la base compartida del proyecto en Astro ^7.4.14:
-1. Configuracion de Tailwind CSS v4 (`@tailwindcss/vite`) enlazada a `src/shared/styles/tokens.css` con soporte completo para `data-theme="mostaza | cafe | crema"`, tipografias `Bricolage Grotesque`, `Plus Jakarta Sans` y `JetBrains Mono`, y utilidades Neo-brutalistas (borde `2.5px` y sombra dura `4px 4px 0px`).
+1. Configuracion de Tailwind CSS v4 (`@tailwindcss/vite`) enlazada a `src/shared/styles/tokens.css` mediante `@theme inline` con una paleta unificada basada en cafe, mostaza y crema suave (`data-band="mostaza | cafe | crema"`), tipografias `Bricolage Grotesque`, `Plus Jakarta Sans` y `JetBrains Mono`, y utilidades Neo-brutalistas (borde `2.5px` y sombra dura `4px 4px 0px`).
 2. Bus de eventos tipado en `src/shared/event-bus.ts` implementando `src/contracts/events.contract.ts`.
 3. Componentes base reutilizables en `src/shared/ui/`:
    - `SmartVideo.astro` (soporte `.webm` + `.mp4`, `poster` `.webp`, `muted`, `playsinline`, `IntersectionObserver` y fallback para `prefers-reduced-motion`).
    - `SurfaceCard.astro` (tarjeta Bento Neo-brutalista con borde y sombra dura usando tokens).
-   - `BrandLogo.astro` (alterna automaticamente entre `/logos/logo-mostaza.png`, `/logos/logo-cafe.png` y `/logos/logo-crema.png` segun el `data-theme` activo).
-   - `ThemeSwitcher.tsx` (isla Preact discreta para probar las 3 paletas en vivo).
+   - `BrandLogo.astro` (soporta `/logos/logo-mostaza.png`, `/logos/logo-cafe.png` y `/logos/logo-crema.png` segun el fondo).
 4. Wrappers ligeros de animacion en `src/shared/motion/` respetando `prefers-reduced-motion`.
-5. Layout base `src/layouts/BaseLayout.astro` (con Header flotante y Footer tri-cromaticos) y pagina `src/pages/index.astro` con los slots listos para conectar los 5 modulos, mas archivos de respaldo iniciales en `src/data/` (`carros.json`, `sabores.json`, `ritual.json`, `negocio.json`) con datos realistas de Chile (4 carros con `whatsappPhone` individual en formato `569XXXXXXXX`).
+5. Layout base `src/layouts/BaseLayout.astro` (con Header flotante con enlace `Ubicaciones` y Footer oscuro en cafe) y pagina `src/pages/index.astro` con los slots listos para conectar los 5 modulos, mas archivos de respaldo iniciales en `src/data/` (`carros.json`, `sabores.json`, `ritual.json`, `negocio.json`) con datos realistas de Chile (cada carro con `whatsappPhone` individual en formato `569XXXXXXXX`).
 
 Respeta el limite estricto de 150 lineas por archivo, cero colores hex/rgb fuera de `tokens.css`, y entrega todo el codigo nuevo en un archivo `.zip` listo para extraer en la raiz del proyecto, mas un patch de maximo 5 lineas para marcar `esqueleto` como completado en `docs/00-INDEX.md`.
 ```
@@ -96,8 +95,8 @@ Trabajaremos con la skill `new-proj-modern-web-with-ia` en modo construccion ais
 **Modulo objetivo:** `hero-scrollytelling`
 
 **Instruccion:** Implementa el modulo `src/features/hero-scrollytelling/` (`ui/`, `logic/`, `data/`, `index.ts`) cumpliendo `docs/features/hero-scrollytelling.md` y `src/contracts/hero-scrollytelling.contract.ts`:
-1. Crea el Hero a pantalla completa (`100svh`, `data-theme="mostaza"`) con `<SmartVideo>` silencioso de fondo, overlay de contraste legible, titular display en `Bricolage Grotesque`, dos botones Neo-brutalistas (`#radar-carros` y `#pedidos-eventos`) y el contenedor donde se monta `churro-3d` (importando unicamente desde `src/features/churro-3d/index.ts`).
-2. Crea la seccion "El Ritual del Churro" (`data-theme="cafe"`) con 3 capitulos Bento narrativos alimentados desde `src/data/ritual.json`, usando `<SmartVideo>`, `<SurfaceCard>` y los wrappers de `src/shared/motion/`.
+1. Crea el Hero a pantalla completa (`100svh`, `data-band="mostaza"`) con `<SmartVideo>` silencioso de fondo, overlay de contraste legible, titular display en `Bricolage Grotesque`, dos botones Neo-brutalistas (`#radar-carros` y `#pedidos-eventos`) y el contenedor donde se monta `churro-3d` (importando unicamente desde `src/features/churro-3d/index.ts`).
+2. Crea la seccion "El Ritual del Churro" (`data-band="cafe"`) con 3 capitulos Bento narrativos alimentados desde `src/data/ritual.json`, usando `<SmartVideo>`, `<SurfaceCard>` y los wrappers de `src/shared/motion/`.
 3. Conecta el modulo en `src/pages/index.astro` dentro de su slot correspondiente.
 
 Respeta el limite de 150 lineas por archivo, cero colores hardcodeados fuera de `tokens.css`, y entrega el resultado en un `.zip` listo para extraer en la raiz del proyecto mas el patch para `docs/00-INDEX.md`.
@@ -129,7 +128,7 @@ Trabajaremos con la skill `new-proj-modern-web-with-ia` en modo construccion ais
 
 **Instruccion:** Implementa el modulo `src/features/vitrina-sabores/` (`ui/`, `logic/`, `data/`, `index.ts`) cumpliendo `docs/features/vitrina-sabores.md` y `src/contracts/vitrina-sabores.contract.ts`:
 1. Carga los productos desde `src/data/sabores.json` mediante el repositorio en `data/`.
-2. Construye la vitrina en grilla Bento Neo-brutalista (`data-theme="crema"`) con filtro por categorias (`Todos`, `Espanoles`, `Rellenos`), selector de chispitas gratis en los rellenos, tarjetas destacadas con micro-video silencioso via `<SmartVideo>` y precios en CLP formateados con `JetBrains Mono` (`tabular-nums`).
+2. Construye la vitrina en grilla Bento Neo-brutalista (`data-band="crema"`) con filtro por categorias (`Todos`, `Espanoles`, `Rellenos`), selector de chispitas gratis en los rellenos, tarjetas destacadas con micro-video silencioso via `<SmartVideo>` y precios en CLP formateados con `JetBrains Mono` (`tabular-nums`).
 3. Al pulsar "Agregar al pedido" en cualquier producto, emite `vitrina:productoAgregado` en `src/shared/event-bus.ts` con confirmacion visual tactil en la tarjeta.
 4. Contempla los 5 estados (ideal, vacio si un filtro no tiene resultados, carga, fallback de poster si falla video) y conecta el modulo en `src/pages/index.astro`.
 
@@ -138,7 +137,7 @@ Respeta el limite de 150 lineas por archivo, cero colores fijos fuera de `tokens
 
 ---
 
-## Paso 5: `radar-carros` (Mapa Leaflet + Google Sheets de los 4 carros)
+## Paso 5: `radar-carros` (Mapa Leaflet + Google Sheets de ubicaciones)
 
 ### Qué archivos adjuntar en este chat
 - `AGENTS.md`
@@ -161,8 +160,8 @@ Trabajaremos con la skill `new-proj-modern-web-with-ia` en modo construccion ais
 
 **Instruccion:** Implementa el modulo `src/features/radar-carros/` (`ui/`, `logic/`, `data/`, `index.ts`) cumpliendo `docs/features/radar-carros.md` y `src/contracts/radar-carros.contract.ts`:
 1. En `data/sheetsCarrosRepository.ts`, implementa la lectura desde Google Sheets (`import.meta.env.PUBLIC_CARROS_SHEET_URL` en formato CSV/JSON publicado) con timeout de 4 segundos, sanitizacion de campos y fallback automatico a `src/data/carros.json`.
-2. Asegura que cada uno de los 4 carros conserve su propio `whatsappPhone` independiente y validado (`569XXXXXXXX`).
-3. Construye la vista Split Bento (`data-theme="mostaza"`, id `radar-carros`): mapa interactivo Leaflet (`client:visible`) con pines personalizados de marca y limpieza `.remove()` al desmontar, junto a las 4 tarjetas Bento con badge de estado (`abierto`, `preparacion`, `cerrado`), horario, enlaces externos "Como llegar" (Google Maps y Waze) y boton para seleccionar el carro.
+2. Asegura que cada carro conserve su propio `whatsappPhone` independiente y validado (`569XXXXXXXX`).
+3. Construye la vista Split Bento (`data-band="mostaza"`, id `radar-carros`): mapa interactivo Leaflet (`client:visible`) con pines personalizados de marca y limpieza `.remove()` al desmontar, junto a las tarjetas Bento con badge de estado (`abierto`, `preparacion`, `cerrado`), horario, enlaces externos "Como llegar" (Google Maps y Waze) y boton para seleccionar el carro.
 4. Al seleccionar un carro, centra el mapa y emite `carros:carroSeleccionado` con su `whatsappPhone` especifico en `src/shared/event-bus.ts`. Conecta el modulo en `src/pages/index.astro`.
 
 Respeta el limite de 150 lineas por archivo, cero colores fijos fuera de `tokens.css`, y entrega todo en un `.zip` listo para extraer en la raiz del proyecto mas el patch de `docs/00-INDEX.md`.
@@ -196,9 +195,9 @@ Trabajaremos con la skill `new-proj-modern-web-with-ia` en modo construccion ais
 **Modulo objetivo:** `pedidos-eventos`
 
 **Instruccion:** Implementa el modulo `src/features/pedidos-eventos/` (`ui/`, `logic/`, `data/`, `index.ts`) cumpliendo `docs/features/pedidos-eventos.md` y `src/contracts/pedidos-eventos.contract.ts`:
-1. **Flujo A — Pedido anticipado por carro (`data-theme="cafe"`, id `pedidos-eventos`):**
+1. **Flujo A — Pedido anticipado por carro (`data-band="cafe"`, id `pedidos-eventos`):**
    - Escucha `vitrina:productoAgregado` y `carros:carroSeleccionado` desde `event-bus.ts` (y sincroniza estado en `sessionStorage` para no perder el pedido al navegar).
-   - Permite sumar/restar productos, seleccionar obligatoriamente uno de los 4 carros de retiro (mostrando su direccion, estado y numero destino), ingresar nombre y hora estimada de retiro.
+   - Permite sumar/restar productos, seleccionar obligatoriamente un carro de retiro (mostrando su direccion, estado y numero destino), ingresar nombre y hora estimada de retiro.
    - Al confirmar, valida campos y abre `https://wa.me/<carro.whatsappPhone>?text=<mensaje>` enviando el pedido exclusivamente al WhatsApp del carro elegido.
 2. **Flujo B — Cotizador de eventos y cumpleanos:**
    - Formulario Neo-brutalista con tipo de evento (`cumpleanos`, `matrimonio`, `corporativo`, `otro`), fecha, comuna, cantidad estimada de invitados, nombre y telefono, que arma el mensaje y lo dirige al WhatsApp central de eventos definido en `src/data/negocio.json`.

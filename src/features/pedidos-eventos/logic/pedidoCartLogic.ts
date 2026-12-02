@@ -103,7 +103,7 @@ export function validatePedidoAnticipado(input: {
     errors.push('Agrega al menos un producto antes de enviar tu pedido.');
   }
   if (!input.carro) {
-    errors.push('Selecciona obligatoriamente uno de los 4 carros de retiro.');
+    errors.push('Selecciona obligatoriamente un carro de retiro.');
   } else if (input.carro.estado === 'cerrado') {
     errors.push(`${input.carro.nombre} figura cerrado ahora. Elige uno de los carros abiertos para retirar.`);
   } else if (!normalizeChileWhatsapp(input.carro.whatsappPhone)) {

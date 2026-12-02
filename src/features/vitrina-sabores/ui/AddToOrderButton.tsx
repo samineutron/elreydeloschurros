@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { Check, Plus } from 'lucide-preact';
+import { Ban, Check, Plus } from 'lucide-preact';
 import type { OpcionChispitas } from '../../../contracts/vitrina-sabores.contract';
 import { eventBus } from '../../../shared/event-bus';
 import {
@@ -11,6 +11,7 @@ import {
 interface Props {
   id: string;
   nombre: string;
+  nombrePedido?: string;
   precio: number;
   permiteChispitas?: boolean;
 }
@@ -18,6 +19,7 @@ interface Props {
 export default function AddToOrderButton({
   id,
   nombre,
+  nombrePedido,
   precio,
   permiteChispitas = false,
 }: Props) {
@@ -36,7 +38,7 @@ export default function AddToOrderButton({
   }, []);
 
   const handleAdd = () => {
-    const variant = buildProductoVariant(id, nombre, permiteChispitas, chispitas);
+    const variant = buildProductoVariant(id, nombrePedido ?? nombre, permiteChispitas, chispitas);
     eventBus.emit(
       'vitrina:productoAgregado',
       createProductoAgregadoPayload({ id: variant.id, nombre: variant.nombre, precio }, 1)
@@ -72,14 +74,16 @@ export default function AddToOrderButton({
                   key={opt.id}
                   type="button"
                   aria-pressed={active}
+                  aria-label={opt.id === 'sin-chispitas' ? 'Sin chispitas' : undefined}
                   onClick={() => setChispitas(opt.id)}
-                  class={`min-h-[38px] cursor-pointer rounded-[var(--control-radius)] border-2 px-2.5 py-1 font-mono text-[11px] font-bold transition-colors ${
+                  class={`inline-flex min-h-[38px] cursor-pointer items-center gap-1 rounded-[var(--control-radius)] border-2 px-2.5 py-1 font-mono text-[11px] font-bold transition-colors ${
                     active
                       ? 'border-border-strong bg-accent text-on-accent'
                       : 'border-border-strong bg-surface-alt text-ink hover:bg-accent-secondary'
                   }`}
                 >
-                  {opt.shortLabel}
+                  <span>{opt.shortLabel}</span>
+                  {opt.id === 'sin-chispitas' && <Ban size={13} aria-hidden="true" />}
                 </button>
               );
             })}
@@ -94,7 +98,7 @@ export default function AddToOrderButton({
           onClick={handleAdd}
           aria-label={`Agregar ${nombre} al pedido`}
           class={`nb-btn flex-1 text-sm transition-colors ${
-            confirmed ? 'bg-accent-secondary text-ink' : 'bg-accent text-on-accent'
+            confirmed ? 'bg-accent-secondary text-on-secondary' : 'bg-accent text-on-accent'
           }`}
         >
           {confirmed ? <Check size={16} aria-hidden="true" /> : <Plus size={16} aria-hidden="true" />}

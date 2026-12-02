@@ -3,7 +3,7 @@ export default function RadarSkeleton() {
     <div
       role="status"
       aria-live="polite"
-      aria-label="Sincronizando ubicación de los 4 carros"
+      aria-label="Sincronizando ubicaciones de carros"
       class="grid gap-5 lg:grid-cols-12"
     >
       <div class="nb-card flex min-h-[380px] flex-col justify-between p-6 lg:col-span-7 lg:min-h-[560px]">

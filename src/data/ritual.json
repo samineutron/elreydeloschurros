@@ -8,9 +8,9 @@
   "hero": {
     "badge": "El Rey de los Churros ® Chile",
     "headline": "Crujientes por fuera, tibios por dentro.",
-    "description": "Churros españoles recién fritos con azúcar flor (½ docena y docena) y churros grandes rellenos de manjar o Nutella con chispitas en nuestros 4 carros.",
+    "description": "Churros españoles recién fritos con azúcar flor (½ docena y docena) y churros grandes rellenos de manjar o Nutella con chispitas en nuestros carros.",
     "primaryCta": {
-      "label": "Ubicar los 4 carros",
+      "label": "Ver ubicaciones",
       "href": "#radar-carros"
     },
     "secondaryCta": {
@@ -33,27 +33,27 @@
       "step": "01",
       "title": "Masa recién frita",
       "description": "Preparamos y freímos cada tanda al momento para lograr estrías doradas y crocancia perfecta.",
-      "videoWebm": "/videos/ritual-01-fritura.webm",
-      "videoMp4": "/videos/ritual-01-fritura.mp4",
-      "posterWebp": "/posters/ritual-01-fritura.webp"
+      "videoWebm": "",
+      "videoMp4": "",
+      "posterWebp": "/images/ritual/ritual-1.webp"
     },
     {
       "id": "azucar-flor",
       "step": "02",
       "title": "Lluvia de azúcar flor",
       "description": "Aún humeantes, nuestros churros españoles (6 o 12 unidades) reciben una lluvia fina de azúcar flor.",
-      "videoWebm": "/videos/ritual-02-azucar.webm",
-      "videoMp4": "/videos/ritual-02-azucar.mp4",
-      "posterWebp": "/posters/ritual-02-azucar.webp"
+      "videoWebm": "",
+      "videoMp4": "",
+      "posterWebp": "/images/ritual/ritual-2.webp"
     },
     {
       "id": "rellenos-y-chispitas",
       "step": "03",
       "title": "Rellenos con manjar o Nutella",
       "description": "Churros más grandes y gruesos rellenos sólo con manjar o Nutella, con chispitas de colores o de chocolate gratis a elección.",
-      "videoWebm": "/videos/ritual-03-relleno.webm",
-      "videoMp4": "/videos/ritual-03-relleno.mp4",
-      "posterWebp": "/posters/ritual-03-relleno.webp"
+      "videoWebm": "",
+      "videoMp4": "",
+      "posterWebp": "/images/ritual/ritual-3.webp"
     }
   ]
 }

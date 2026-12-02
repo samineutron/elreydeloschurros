@@ -10,23 +10,23 @@ const fallbackCarros = sheetsCarrosRepository.getFallbackSync();
 
 <section
   id="radar-carros"
-  data-theme="mostaza"
+  data-band="mostaza"
   aria-labelledby="radar-carros-heading"
-  class="border-b-[2.5px] border-border-strong bg-primary py-16 text-ink sm:py-20"
+  class="border-b-[2.5px] border-[var(--section-border)] bg-section py-16 text-section-ink sm:py-20"
 >
   <div class="mx-auto max-w-6xl space-y-8 px-4">
     <Reveal direction="up">
       <div class="max-w-2xl space-y-3">
         <span class="inline-flex items-center rounded-full border-2 border-border-strong bg-accent px-3 py-1 font-mono text-xs font-bold uppercase text-on-accent">
-          Radar en vivo · {fallbackCarros.length} Carros en Santiago
+          Radar en vivo · Ubicaciones en Santiago
         </span>
         <h2
           id="radar-carros-heading"
-          class="font-display text-[clamp(2rem,4.5vw,3.5rem)] leading-none font-extrabold tracking-tight text-ink"
+          class="font-display text-[clamp(2rem,4.5vw,3.5rem)] leading-none font-extrabold tracking-tight text-section-ink"
         >
           Encuentra tu carro más cercano
         </h2>
-        <p class="text-base leading-relaxed font-medium text-ink/90 sm:text-lg">
+        <p class="text-base leading-relaxed font-medium text-section-muted sm:text-lg">
           Cada carro tiene su propia ubicación, horario y número directo de WhatsApp. Selecciona uno en el mapa o en las tarjetas para dirigir tu pedido anticipado.
         </p>
       </div>

@@ -19,15 +19,14 @@ export default function FloatingPedidoBar({
 
   return (
     <aside
-      data-theme="cafe"
       aria-label="Resumen rápido del pedido anticipado"
       class="fixed right-4 bottom-4 left-4 z-50 mx-auto max-w-md sm:left-auto sm:w-auto sm:min-w-[340px]"
     >
-      <div class="nb-card flex items-center justify-between gap-3 px-3.5 py-2.5">
+      <div class="nb-card flex items-center justify-between gap-3 border-border-strong px-3.5 py-2.5 shadow-[4px_4px_0px_var(--shadow-hard)]">
         <div class="flex min-w-0 items-center gap-2.5">
           <span class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--control-radius)] border-2 border-border-strong bg-accent text-on-accent shadow-[2px_2px_0px_var(--shadow-hard)]">
             <ShoppingBag size={18} aria-hidden="true" />
-            <span class="absolute -top-2 -right-2 flex h-5 min-w-[20px] items-center justify-center rounded-full border-2 border-border-strong bg-surface-alt px-1 font-mono text-[10px] font-extrabold tabular-nums text-on-accent">
+            <span class="absolute -top-2 -right-2 flex h-5 min-w-[20px] items-center justify-center rounded-full border-2 border-border-strong bg-accent-secondary px-1 font-mono text-[10px] font-extrabold tabular-nums text-on-secondary">
               {itemsCount}
             </span>
           </span>

@@ -1,10 +1,8 @@
 ---
 import Reveal from '../../../shared/motion/Reveal.astro';
 import { saboresRepository } from '../data/saboresRepository';
-import { countByCategoria } from '../logic/vitrinaLogic';
 import ProductoBentoCard from './ProductoBentoCard.astro';
 import VitrinaEmptyState from './VitrinaEmptyState.astro';
-import VitrinaFilterBar from './VitrinaFilterBar.tsx';
 import VitrinaSkeleton from './VitrinaSkeleton.astro';
 
 interface Props {
@@ -13,14 +11,13 @@ interface Props {
 
 const { loading = false } = Astro.props;
 const productos = loading ? [] : await saboresRepository.getAll();
-const counts = countByCategoria(productos);
 ---
 
 <section
   id="sabores"
-  data-theme="crema"
+  data-band="crema"
   aria-labelledby="vitrina-heading"
-  class="border-b-[2.5px] border-border-strong bg-primary py-16 text-ink sm:py-20"
+  class="border-b-[2.5px] border-[var(--section-border)] bg-section py-16 text-section-ink sm:py-20"
 >
   <div class="mx-auto max-w-6xl space-y-8 px-4">
     <Reveal direction="up">
@@ -31,16 +28,14 @@ const counts = countByCategoria(productos);
           </span>
           <h2
             id="vitrina-heading"
-            class="font-display text-[clamp(2rem,4.5vw,3.5rem)] leading-none font-extrabold tracking-tight text-ink"
+            class="font-display text-[clamp(2rem,4.5vw,3.5rem)] leading-none font-extrabold tracking-tight text-section-ink"
           >
             Vitrina Sensorial de Sabores
           </h2>
-          <p class="text-base text-ink/90 sm:text-lg">
+          <p class="text-base text-section-muted sm:text-lg">
             Elige tus churros españoles con azúcar flor (½ docena o docena) o nuestros churros grandes rellenos de manjar o Nutella con chispitas gratis a elección para retirar recién fritos en tu carro más cercano.
           </p>
         </div>
-
-        <VitrinaFilterBar client:visible counts={counts} />
       </header>
     </Reveal>
 

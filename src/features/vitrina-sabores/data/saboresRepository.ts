@@ -31,18 +31,22 @@ class JsonSaboresRepository implements ISaboresRepository {
   async getAll(): Promise<ProductoChurroDTO[]> {
     if (!Array.isArray(saboresRaw)) return [];
 
-    return saboresRaw.map((item, idx) => ({
-      id: cleanText(item?.id, `sabor-${idx + 1}`),
-      nombre: cleanText(item?.nombre, `Churro Artesanal ${idx + 1}`),
-      categoria: normalizeCategoria(item?.categoria),
-      descripcion: cleanText(item?.descripcion, 'Churros españoles recién fritos al instante.'),
-      precio: normalizePrecio(item?.precio),
-      destacado: Boolean(item?.destacado),
-      permiteChispitas: Boolean((item as { permiteChispitas?: unknown })?.permiteChispitas),
-      videoWebm: cleanOptionalMedia(item?.videoWebm),
-      videoMp4: cleanOptionalMedia(item?.videoMp4),
-      posterWebp: cleanText(item?.posterWebp, '/posters/hero-churros.webp'),
-    }));
+    return saboresRaw.map((item, idx) => {
+      const raw = (item ?? {}) as Record<string, unknown>;
+      return {
+        id: cleanText(raw.id, `sabor-${idx + 1}`),
+        nombre: cleanText(raw.nombre, `Churro Artesanal ${idx + 1}`),
+        nombreCorto: cleanOptionalMedia(raw.nombreCorto),
+        categoria: normalizeCategoria(raw.categoria),
+        descripcion: cleanText(raw.descripcion, 'Churros españoles recién fritos al instante.'),
+        precio: normalizePrecio(raw.precio),
+        destacado: Boolean(raw.destacado),
+        permiteChispitas: Boolean(raw.permiteChispitas),
+        videoWebm: cleanOptionalMedia(raw.videoWebm),
+        videoMp4: cleanOptionalMedia(raw.videoMp4),
+        posterWebp: cleanText(raw.posterWebp, '/posters/hero-churros.webp'),
+      };
+    });
   }
 }
 

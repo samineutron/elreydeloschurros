@@ -4,6 +4,7 @@ export type OpcionChispitas = 'sin-chispitas' | 'colores' | 'chocolate';
 export interface ProductoChurroDTO {
   id: string;
   nombre: string;
+  nombreCorto?: string;
   categoria: Exclude<SaborCategoria, 'todos'>;
   descripcion: string;
   precio: number;

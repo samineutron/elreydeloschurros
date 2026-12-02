@@ -107,7 +107,7 @@ export default function RadarCarrosIsland({ fallbackCarros }: Props) {
           )}
         </div>
 
-        <div class="grid gap-3.5 lg:col-span-5" role="list" aria-label="Listado de los 4 carros">
+        <div class="grid gap-3.5 lg:col-span-5" role="list" aria-label="Listado de ubicaciones y carros">
           {carros.map((carro) => (
             <CarroCard
               key={carro.id}

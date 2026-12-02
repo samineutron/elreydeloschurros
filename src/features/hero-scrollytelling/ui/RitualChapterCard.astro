@@ -24,6 +24,7 @@ const { chapter, index, total, nextCtaLabel, nextCtaHref } = Astro.props;
 const spanClass = getChapterBentoSpan(index, total);
 const panoramic = isPanoramicChapter(index, total);
 const hasVideo = hasChapterVideo(chapter);
+const hasPoster = chapter.posterWebp.trim().length > 0;
 const stepBadge = formatStepLabel(chapter.step, total);
 ---
 
@@ -50,29 +51,20 @@ const stepBadge = formatStepLabel(chapter.step, total);
           panoramic ? 'aspect-[16/10] lg:col-span-7 lg:aspect-[16/9]' : 'aspect-[16/10]',
         ]}
       >
-        {hasVideo ? (
+        {hasVideo || hasPoster ? (
           <SmartVideo
-            webmSrc={chapter.videoWebm}
-            mp4Src={chapter.videoMp4}
+            webmSrc={hasVideo ? chapter.videoWebm : undefined}
+            mp4Src={hasVideo ? chapter.videoMp4 : undefined}
             poster={chapter.posterWebp}
             alt={chapter.title}
             eager={false}
-            overlay={true}
+            overlay={hasVideo}
             class="h-full w-full"
           />
         ) : (
           <div class="relative flex h-full w-full flex-col items-center justify-center bg-primary p-4 text-center">
-            {chapter.posterWebp && (
-              <img
-                src={chapter.posterWebp}
-                alt={chapter.title}
-                loading="lazy"
-                decoding="async"
-                class="absolute inset-0 h-full w-full object-cover opacity-35"
-              />
-            )}
             <div class="relative z-10 flex flex-col items-center gap-2 rounded-[var(--control-radius)] border-2 border-border-strong bg-surface/90 px-4 py-3">
-              <BrandLogo variant="cafe" size="sm" />
+              <BrandLogo variant="mostaza" size="sm" />
               <span class="font-mono text-[11px] font-bold uppercase text-ink">
                 Preparación artesanal
               </span>
@@ -87,7 +79,7 @@ const stepBadge = formatStepLabel(chapter.step, total);
 
       <div class:list={['flex flex-1 flex-col justify-between gap-4', panoramic ? 'lg:col-span-5' : '']}>
         <div class="space-y-2.5">
-          <p class="font-mono text-xs font-bold uppercase tracking-wider text-accent">
+          <p class="font-mono text-xs font-bold uppercase tracking-wider text-ink/75">
             Paso {chapter.step}
           </p>
           <h3 class="font-display text-2xl leading-tight font-extrabold tracking-tight text-ink sm:text-3xl">

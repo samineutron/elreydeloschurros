@@ -19,13 +19,13 @@ export default function CarroSelector({ carros, selectedCarroId, onSelectCarro }
   const openCarros = carros.filter((c) => c.estado === 'abierto');
 
   return (
-    <fieldset class="space-y-3">
+    <fieldset class="min-w-0 space-y-3">
       <legend class="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-accent">
         <Store size={14} aria-hidden="true" />
         1. Elige carro de retiro (obligatorio)
       </legend>
 
-      <div class="grid gap-2.5 sm:grid-cols-2" role="radiogroup" aria-label="Carros disponibles para retiro">
+      <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2" role="radiogroup" aria-label="Carros disponibles para retiro">
         {carros.map((carro) => {
           const active = carro.id === selectedCarroId;
           const estado = ESTADO_INFO[carro.estado] ?? ESTADO_INFO.cerrado;
@@ -36,9 +36,9 @@ export default function CarroSelector({ carros, selectedCarroId, onSelectCarro }
               role="radio"
               aria-checked={active}
               onClick={() => onSelectCarro(carro.id)}
-              class={`flex min-h-[44px] flex-col gap-1.5 rounded-[var(--control-radius)] border-2 border-border-strong p-3 text-left transition-transform duration-150 ${
+              class={`flex min-h-[44px] min-w-0 flex-col gap-1.5 rounded-[var(--control-radius)] border-2 border-border-strong p-3 text-left transition-transform duration-150 ${
                 active
-                  ? 'bg-surface-alt text-on-accent shadow-[3px_3px_0px_var(--shadow-hard)]'
+                  ? 'bg-accent text-on-accent shadow-[3px_3px_0px_var(--shadow-hard)]'
                   : 'bg-primary text-ink hover:-translate-y-0.5'
               }`}
             >
@@ -81,7 +81,7 @@ export default function CarroSelector({ carros, selectedCarroId, onSelectCarro }
           {selected.estado === 'cerrado' && (
             <div
               role="alert"
-              class="space-y-2 rounded-[var(--control-radius)] border-2 border-border-strong bg-surface-alt p-2.5 text-on-accent"
+              class="space-y-2 rounded-[var(--control-radius)] border-2 border-border-strong bg-surface-alt p-2.5 text-ink"
             >
               <p class="flex items-center gap-1.5 font-bold">
                 <AlertTriangle size={15} aria-hidden="true" />

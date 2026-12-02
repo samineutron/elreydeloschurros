@@ -94,8 +94,9 @@ export default function PedidosEventosIsland({
   const handleQuickAdd = (p: ProductoChurroDTO, chispitas: OpcionChispitas = 'sin-chispitas') => {
     const hasExtra = Boolean(p.permiteChispitas) && chispitas !== 'sin-chispitas';
     const extraLabel = chispitas === 'colores' ? 'Chispitas de colores' : 'Chispitas de chocolate';
+    const baseName = p.nombreCorto?.trim() || p.nombre;
     const productoId = hasExtra ? `${p.id}--${chispitas}` : p.id;
-    const nombre = hasExtra ? `${p.nombre} · ${extraLabel}` : p.nombre;
+    const nombre = hasExtra ? `${baseName} · ${extraLabel}` : baseName;
     setItems((prev) =>
       addOrIncrementItem(prev, { productoId, nombre, precioUnitario: p.precio, cantidad: 1 })
     );
@@ -110,8 +111,8 @@ export default function PedidosEventosIsland({
 
   return (
     <>
-      <div class="grid items-start gap-6 lg:grid-cols-12">
-        <div class="lg:col-span-7">
+      <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+        <div class="min-w-0 lg:col-span-7">
           <PedidoAnticipadoCard
             items={items}
             carros={carros}
@@ -130,7 +131,7 @@ export default function PedidosEventosIsland({
           />
         </div>
 
-        <div class="lg:col-span-5">
+        <div class="min-w-0 lg:col-span-5">
           <CotizadorEventosCard whatsappEventos={whatsappEventos} />
         </div>
       </div>

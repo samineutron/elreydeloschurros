@@ -64,9 +64,9 @@ export default function CotizadorEventosCard({ whatsappEventos }: Props) {
   };
 
   return (
-    <article id="cotizador-eventos" class="nb-card flex flex-col gap-5 p-5 sm:p-6">
+    <article id="cotizador-eventos" class="nb-card flex w-full min-w-0 flex-col gap-5 p-4 sm:p-6">
       <div class="space-y-1">
-        <span class="inline-flex items-center gap-1.5 rounded-full border-2 border-border-strong bg-surface-alt px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase text-on-accent">
+        <span class="inline-flex items-center gap-1.5 rounded-full border-2 border-border-strong bg-accent-secondary px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase text-on-secondary">
           <PartyPopper size={12} aria-hidden="true" />
           Flujo B · Carros y catering en vivo
         </span>
@@ -84,8 +84,8 @@ export default function CotizadorEventosCard({ whatsappEventos }: Props) {
           onChange={(tipo) => updateField('tipoEvento', tipo)}
         />
 
-        <div class="grid gap-3 sm:grid-cols-2">
-          <label class="space-y-1.5 text-xs font-bold text-ink">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <label class="min-w-0 space-y-1.5 text-xs font-bold text-ink">
             <span class="inline-flex items-center gap-1 font-mono uppercase text-accent">
               <Calendar size={12} aria-hidden="true" /> Fecha estimada *
             </span>
@@ -104,8 +104,8 @@ export default function CotizadorEventosCard({ whatsappEventos }: Props) {
           <input type="text" required maxLength={60} value={draft.comuna} onInput={(e) => updateField('comuna', (e.target as HTMLInputElement).value)} placeholder="Ej: Ñuñoa, Maipú, Las Condes..." class={INPUT_CLASS} />
         </label>
 
-        <div class="grid gap-3 sm:grid-cols-2">
-          <label class="space-y-1.5 text-xs font-bold text-ink">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <label class="min-w-0 space-y-1.5 text-xs font-bold text-ink">
             <span class="font-mono uppercase text-accent">Nombre de contacto *</span>
             <input type="text" required maxLength={80} value={draft.contactoNombre} onInput={(e) => updateField('contactoNombre', (e.target as HTMLInputElement).value)} placeholder="Tu nombre" class={INPUT_CLASS} />
           </label>
@@ -117,7 +117,7 @@ export default function CotizadorEventosCard({ whatsappEventos }: Props) {
 
         <FormFeedbackBanner errors={errors} successUrl={lastUrl} successMessage="Cotización lista para enviar." />
 
-        <button type="submit" disabled={sending} class="nb-btn w-full bg-surface-alt text-sm text-on-accent">
+        <button type="submit" disabled={sending} class="nb-btn w-full bg-accent-secondary text-sm text-on-secondary">
           {sending ? <Loader2 size={16} class="animate-spin" aria-hidden="true" /> : <Send size={16} aria-hidden="true" />}
           {sending ? 'Preparando cotización...' : 'Cotizar evento por WhatsApp'}
         </button>
