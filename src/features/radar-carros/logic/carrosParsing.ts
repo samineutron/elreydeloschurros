@@ -10,21 +10,15 @@ function normalizeHeader(header: string): string {
     .replace(/\s+/g, '_');
 }
 
-function mapCanonicalKey(normalized: string): string {
-  const map: Record<string, string> = {
-    whatsappphone: 'whatsappPhone',
-    whatsapp_phone: 'whatsappPhone',
-    whatsapp: 'whatsappPhone',
-    telefono: 'whatsappPhone',
-    latitud: 'lat',
-    latitude: 'lat',
-    longitud: 'lng',
-    longitude: 'lng',
-    lon: 'lng',
-    status: 'estado',
-  };
-  return map[normalized] ?? normalized;
-}
+const KEY_ALIASES: Record<string, string> = {
+  id_carro: 'id', nombre_carro: 'nombre', ubicacion: 'direccion', horarios: 'horario',
+  whatsappphone: 'whatsappPhone', whatsapp_phone: 'whatsappPhone', whatsapp_carro: 'whatsappPhone',
+  numero_whatsapp: 'whatsappPhone', nro_whatsapp: 'whatsappPhone', whatsapp: 'whatsappPhone',
+  telefono: 'whatsappPhone', celular: 'whatsappPhone', fono: 'whatsappPhone',
+  numero: 'whatsappPhone', tel: 'whatsappPhone',
+  latitud: 'lat', latitude: 'lat', longitud: 'lng', longitude: 'lng', lon: 'lng', status: 'estado',
+};
+const mapCanonicalKey = (normalized: string): string => KEY_ALIASES[normalized] ?? normalized;
 
 export function parseCsvMatrix(csvText: string): string[][] {
   const rows: string[][] = [];
@@ -96,10 +90,7 @@ function parseGvizJson(rawText: string): RawRow[] {
   const end = rawText.lastIndexOf(')');
   if (start === -1 || end <= start) return [];
   const parsed = JSON.parse(rawText.slice(start + 1, end)) as {
-    table?: {
-      cols?: { label?: string; id?: string }[];
-      rows?: { c?: ({ v?: unknown; f?: string } | null)[] }[];
-    };
+    table?: { cols?: { label?: string; id?: string }[]; rows?: { c?: ({ v?: unknown; f?: string } | null)[] }[] };
   };
   const cols = parsed.table?.cols ?? [];
   const rows = parsed.table?.rows ?? [];

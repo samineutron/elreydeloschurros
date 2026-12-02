@@ -19,7 +19,7 @@ import carros from '../../data/carros.json';
       <h2 class="font-display text-base font-extrabold uppercase tracking-wide text-accent-secondary">
         Nuestras Ubicaciones
       </h2>
-      <ul class="space-y-1.5 text-sm text-section-ink">
+      <ul id="footer-carros-list" class="space-y-1.5 text-sm text-section-ink">
         {carros.map((carro) => (
           <li>
             <a href="#radar-carros" class="hover:text-accent-secondary hover:underline">
@@ -43,3 +43,29 @@ import carros from '../../data/carros.json';
     </div>
   </div>
 </footer>
+
+<script>
+  import { eventBus } from '../event-bus';
+
+  const list = document.getElementById('footer-carros-list');
+  if (list) {
+    eventBus.on('carros:listaActualizada', ({ carros }) => {
+      if (carros.length === 0) return;
+      list.replaceChildren(
+        ...carros.map((carro) => {
+          const li = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = '#radar-carros';
+          link.className = 'hover:text-accent-secondary hover:underline';
+          link.append(`${carro.nombre} — `);
+          const span = document.createElement('span');
+          span.className = 'font-mono text-xs text-section-muted';
+          span.textContent = carro.comuna;
+          link.append(span);
+          li.append(link);
+          return li;
+        })
+      );
+    });
+  }
+</script>

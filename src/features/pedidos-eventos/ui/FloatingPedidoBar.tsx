@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'preact/hooks';
 import { ArrowRight, ShoppingBag } from 'lucide-preact';
 import type { CarroDTO } from '../../../contracts/radar-carros.contract';
 import { formatClp } from '../logic/whatsappFormatter';
@@ -15,7 +16,20 @@ export default function FloatingPedidoBar({
   selectedCarro,
   onOpenResumen,
 }: Props) {
-  if (itemsCount <= 0) return null;
+  const [orderInView, setOrderInView] = useState(false);
+
+  useEffect(() => {
+    const target = document.getElementById('pedido-anticipado');
+    if (!target || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setOrderInView(Boolean(entry?.isIntersecting)),
+      { threshold: 0.12 }
+    );
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
+
+  if (itemsCount <= 0 || orderInView) return null;
 
   return (
     <aside

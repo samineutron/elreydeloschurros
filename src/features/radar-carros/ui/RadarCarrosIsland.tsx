@@ -50,6 +50,10 @@ export default function RadarCarrosIsland({ fallbackCarros }: Props) {
       if (prev && result.carros.some((c) => c.id === prev)) return prev;
       return getDefaultSelectedCarro(result.carros)?.id ?? null;
     });
+    eventBus.emit('carros:listaActualizada', {
+      carros: result.carros,
+      source: result.source,
+    });
     setLoading(false);
     setRefreshing(false);
   };

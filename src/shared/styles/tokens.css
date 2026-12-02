@@ -102,41 +102,43 @@ html {
   color: var(--text-primary);
 }
 
-.nb-card {
-  background-color: var(--bg-surface);
-  color: var(--text-primary);
-  border: var(--border-width) solid var(--section-border);
-  border-radius: var(--surface-radius);
-  box-shadow: var(--shadow-offset) var(--section-shadow);
-}
+@layer components {
+  .nb-card {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: var(--border-width) solid var(--section-border);
+    border-radius: var(--surface-radius);
+    box-shadow: var(--shadow-offset) var(--section-shadow);
+  }
 
-.nb-card-alt {
-  background-color: var(--bg-surface-alt);
-  color: var(--text-primary);
-  border: var(--border-width) solid var(--section-border);
-  border-radius: var(--surface-radius);
-  box-shadow: var(--shadow-offset) var(--section-shadow);
-}
+  .nb-card-alt {
+    background-color: var(--bg-surface-alt);
+    color: var(--text-primary);
+    border: var(--border-width) solid var(--section-border);
+    border-radius: var(--surface-radius);
+    box-shadow: var(--shadow-offset) var(--section-shadow);
+  }
 
-.nb-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0.625rem 1.25rem;
-  font-family: var(--font-display);
-  font-weight: 800;
-  border: var(--border-width) solid var(--border-strong);
-  border-radius: var(--control-radius);
-  box-shadow: var(--shadow-offset) var(--shadow-hard);
-  transition: transform 140ms ease, box-shadow 140ms ease;
-  cursor: pointer;
-}
+  .nb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.625rem 1.25rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    border: var(--border-width) solid var(--border-strong);
+    border-radius: var(--control-radius);
+    box-shadow: var(--shadow-offset) var(--shadow-hard);
+    transition: transform 140ms ease, box-shadow 140ms ease;
+    cursor: pointer;
+  }
 
-.nb-btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--shadow-hard); }
-.nb-btn:active { transform: translate(4px, 4px); box-shadow: 0px 0px 0px var(--shadow-hard); }
+  .nb-btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--shadow-hard); }
+  .nb-btn:active { transform: translate(4px, 4px); box-shadow: 0px 0px 0px var(--shadow-hard); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

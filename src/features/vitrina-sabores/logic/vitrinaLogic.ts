@@ -4,6 +4,9 @@ import type {
   ProductoChurroDTO,
   SaborCategoria,
 } from '../../../contracts/vitrina-sabores.contract';
+import { buildChurroVariant, formatClp } from '../../../shared/formatters';
+
+export { formatClp };
 
 export interface CategoriaOption {
   id: SaborCategoria;
@@ -36,18 +39,6 @@ export const BENTO_SPAN_CLASSES = [
 ] as const;
 
 export type BentoSpanClass = (typeof BENTO_SPAN_CLASSES)[number];
-
-export function formatClp(amount: number): string {
-  const safe = Math.max(0, Math.round(Number.isFinite(amount) ? amount : 0));
-  const digits = String(safe);
-  let grouped = '';
-  for (let i = 0; i < digits.length; i += 1) {
-    const posFromRight = digits.length - i;
-    if (i > 0 && posFromRight % 3 === 0) grouped += '.';
-    grouped += digits[i];
-  }
-  return `$${grouped}`;
-}
 
 export function getCategoriaLabel(categoria: SaborCategoria): string {
   const match = CATEGORIAS_VITRINA.find((item) => item.id === categoria);
@@ -102,11 +93,7 @@ export function buildProductoVariant(
   permiteChispitas: boolean,
   chispitas: OpcionChispitas
 ): { id: string; nombre: string } {
-  if (!permiteChispitas || chispitas === 'sin-chispitas') {
-    return { id, nombre };
-  }
-  const suffix = chispitas === 'colores' ? 'Chispitas de colores' : 'Chispitas de chocolate';
-  return { id: `${id}--${chispitas}`, nombre: `${nombre} · ${suffix}` };
+  return buildChurroVariant(id, nombre, permiteChispitas, chispitas);
 }
 
 export function createProductoAgregadoPayload(

@@ -56,7 +56,7 @@ export default function QuickAddEmptyState({ productosRapidos, onQuickAdd }: Pro
                 <button
                   type="button"
                   onClick={() => onQuickAdd(producto, producto.permiteChispitas ? choice : 'sin-chispitas')}
-                  class="nb-btn shrink-0 bg-accent !px-3 !py-2 text-xs text-on-accent"
+                  class="nb-btn shrink-0 bg-accent px-3 py-2 text-xs text-on-accent"
                 >
                   <Plus size={15} aria-hidden="true" />
                   Sumar

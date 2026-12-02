@@ -105,12 +105,12 @@ export default function ChurroCanvas({
 
   return (
     <div
-      class={`relative flex h-full min-h-[320px] w-full flex-col items-center justify-between overflow-hidden rounded-[var(--surface-radius)] ${className}`}
+      class={`relative flex h-full min-h-[250px] w-full flex-col items-center justify-between overflow-hidden rounded-[var(--surface-radius)] sm:min-h-[320px] ${className}`}
     >
       <div
         ref={stageRef}
         aria-label="Modelo 3D interactivo de churro estriado, arrastra para girar"
-        class="relative h-[260px] w-full cursor-grab active:cursor-grabbing sm:h-[320px]"
+        class="relative h-[205px] w-full cursor-grab active:cursor-grabbing sm:h-[320px]"
       >
         <img
           src={posterSrc}

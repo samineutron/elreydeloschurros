@@ -3,12 +3,8 @@ import { Clock, Loader2, Send } from 'lucide-preact';
 import type { ItemPedidoDTO } from '../../../contracts/pedidos-eventos.contract';
 import type { CarroDTO } from '../../../contracts/radar-carros.contract';
 import type { OpcionChispitas, ProductoChurroDTO } from '../../../contracts/vitrina-sabores.contract';
-import { validatePedidoAnticipado } from '../logic/pedidoCartLogic';
-import {
-  buildPedidoWhatsappMessage,
-  buildWhatsappUrl,
-  formatWhatsappDisplay,
-} from '../logic/whatsappFormatter';
+import { getHorarioWarning, validatePedidoAnticipado } from '../logic/pedidoCartLogic';
+import { buildPedidoWhatsappMessage, buildWhatsappUrl, formatWhatsappDisplay } from '../logic/whatsappFormatter';
 import CarroSelector from './CarroSelector';
 import FormFeedbackBanner from './FormFeedbackBanner';
 import PedidoItemsList from './PedidoItemsList';
@@ -39,6 +35,7 @@ export default function PedidoAnticipadoCard(props: Props) {
   const [sentCarroName, setSentCarroName] = useState<string>('');
 
   const selectedCarro = carros.find((c) => c.id === selectedCarroId) ?? null;
+  const horarioWarning = selectedCarro ? getHorarioWarning(horaRetiro, selectedCarro.horario) : null;
 
   const handleSubmit = (event: Event) => {
     event.preventDefault();
@@ -93,11 +90,7 @@ export default function PedidoAnticipadoCard(props: Props) {
       {items.length === 0 ? (
         <QuickAddEmptyState productosRapidos={props.productosRapidos} onQuickAdd={props.onQuickAdd} />
       ) : (
-        <PedidoItemsList
-          items={items}
-          onAdjustQty={props.onAdjustQty}
-          onRemoveItem={props.onRemoveItem}
-        />
+        <PedidoItemsList items={items} onAdjustQty={props.onAdjustQty} onRemoveItem={props.onRemoveItem} />
       )}
 
       <form onSubmit={handleSubmit} noValidate class="min-w-0 space-y-4">
@@ -127,6 +120,11 @@ export default function PedidoAnticipadoCard(props: Props) {
               onInput={(e) => props.onChangeHora((e.target as HTMLInputElement).value)}
               class="min-h-[44px] w-full rounded-[var(--control-radius)] border-2 border-border-strong bg-primary px-3 font-mono text-sm font-bold text-ink"
             />
+            {selectedCarro && (
+              <span class={`block font-mono text-[11px] ${horarioWarning ? 'rounded bg-accent-secondary/35 px-2 py-1 text-ink' : 'text-ink/75'}`}>
+                {horarioWarning ?? `Horario carro: ${selectedCarro.horario}`}
+              </span>
+            )}
           </label>
         </div>
 

@@ -1,7 +1,4 @@
-import type {
-  ItemPedidoDTO,
-  PedidoAnticipadoDTO,
-} from '../../../contracts/pedidos-eventos.contract';
+import type { ItemPedidoDTO, PedidoAnticipadoDTO } from '../../../contracts/pedidos-eventos.contract';
 import type { CarroDTO } from '../../../contracts/radar-carros.contract';
 import { normalizeChileWhatsapp, sanitizeField } from './whatsappFormatter';
 
@@ -12,6 +9,22 @@ export interface PedidoValidationResult {
 }
 
 const TIME_24H_REGEX = /^([01]\d|2[0-3]):([0-5]\d)$/;
+const HORARIO_RANGE_REGEX = /(\d{1,2}):(\d{2})\s*[-–aA]\s*(\d{1,2}):(\d{2})/;
+const toMinutes = (hours: number, minutes: number): number => hours * 60 + minutes;
+
+export function getHorarioWarning(horaRetiro: string, horario?: string): string | null {
+  const timeMatch = TIME_24H_REGEX.exec(horaRetiro.trim());
+  const rangeMatch = horario ? HORARIO_RANGE_REGEX.exec(horario) : null;
+  if (!timeMatch || !rangeMatch) return null;
+
+  const target = toMinutes(Number(timeMatch[1]), Number(timeMatch[2]));
+  const start = toMinutes(Number(rangeMatch[1]), Number(rangeMatch[2]));
+  const end = toMinutes(Number(rangeMatch[3]), Number(rangeMatch[4]));
+  if (start > 23 * 60 + 59 || end > 23 * 60 + 59) return null;
+
+  const inside = start <= end ? target >= start && target <= end : target >= start || target <= end;
+  return inside ? null : `Fuera del horario del carro (${horario}).`;
+}
 
 export function addOrIncrementItem(
   items: ItemPedidoDTO[],

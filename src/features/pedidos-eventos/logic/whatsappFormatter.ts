@@ -2,6 +2,9 @@ import type {
   CotizacionEventoDTO,
   PedidoAnticipadoDTO,
 } from '../../../contracts/pedidos-eventos.contract';
+import { formatClp } from '../../../shared/formatters';
+
+export { formatClp };
 
 const CHILE_WA_REGEX = /^569\d{8}$/;
 
@@ -25,11 +28,6 @@ export function formatWhatsappDisplay(phone: string): string {
   const normalized = normalizeChileWhatsapp(phone);
   if (!normalized) return phone;
   return `+56 9 ${normalized.slice(3, 7)} ${normalized.slice(7)}`;
-}
-
-export function formatClp(amount: number): string {
-  const safe = Number.isFinite(amount) ? Math.max(0, Math.round(amount)) : 0;
-  return `$${safe.toLocaleString('es-CL')}`;
 }
 
 export function sanitizeField(value: string, maxLen = 100): string {

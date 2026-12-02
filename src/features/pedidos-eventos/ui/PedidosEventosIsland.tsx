@@ -3,6 +3,7 @@ import type { ItemPedidoDTO } from '../../../contracts/pedidos-eventos.contract'
 import type { CarroDTO } from '../../../contracts/radar-carros.contract';
 import type { OpcionChispitas, ProductoChurroDTO } from '../../../contracts/vitrina-sabores.contract';
 import { eventBus } from '../../../shared/event-bus';
+import { buildChurroVariant } from '../../../shared/formatters';
 import { prefersReducedMotion } from '../../../shared/motion/motionPrefs';
 import {
   clearPedidoSession,
@@ -15,9 +16,9 @@ import {
   getPedidoTotalClp,
   getSuggestedPickupTime,
   removeItem,
-  syncCarroFromSelection,
   updateItemQuantity,
 } from '../logic/pedidoCartLogic';
+import { useCarrosLiveSync } from '../logic/useCarrosLiveSync';
 import CotizadorEventosCard from './CotizadorEventosCard';
 import FloatingPedidoBar from './FloatingPedidoBar';
 import PedidoAnticipadoCard from './PedidoAnticipadoCard';
@@ -64,6 +65,8 @@ export default function PedidosEventosIsland({
     savePedidoSession({ items, carroId: selectedCarroId, clienteNombre, horaRetiro });
   }, [items, selectedCarroId, clienteNombre, horaRetiro, hydrated]);
 
+  useCarrosLiveSync(setCarros, setSelectedCarroId);
+
   useEffect(() => {
     const offProducto = eventBus.on('vitrina:productoAgregado', (payload) => {
       setItems((prev) =>
@@ -76,29 +79,25 @@ export default function PedidosEventosIsland({
       );
     });
 
-    const offCarro = eventBus.on('carros:carroSeleccionado', (payload) => {
-      setCarros((prev) => syncCarroFromSelection(prev, payload));
-      setSelectedCarroId(payload.id);
-    });
-
     const offResumen = eventBus.on('pedidos:abrirResumen', () => focusResumen());
 
     return () => {
       offProducto();
-      offCarro();
       offResumen();
       if (highlightTimerRef.current) window.clearTimeout(highlightTimerRef.current);
     };
   }, []);
 
   const handleQuickAdd = (p: ProductoChurroDTO, chispitas: OpcionChispitas = 'sin-chispitas') => {
-    const hasExtra = Boolean(p.permiteChispitas) && chispitas !== 'sin-chispitas';
-    const extraLabel = chispitas === 'colores' ? 'Chispitas de colores' : 'Chispitas de chocolate';
     const baseName = p.nombreCorto?.trim() || p.nombre;
-    const productoId = hasExtra ? `${p.id}--${chispitas}` : p.id;
-    const nombre = hasExtra ? `${baseName} · ${extraLabel}` : baseName;
+    const variant = buildChurroVariant(p.id, baseName, Boolean(p.permiteChispitas), chispitas);
     setItems((prev) =>
-      addOrIncrementItem(prev, { productoId, nombre, precioUnitario: p.precio, cantidad: 1 })
+      addOrIncrementItem(prev, {
+        productoId: variant.id,
+        nombre: variant.nombre,
+        precioUnitario: p.precio,
+        cantidad: 1,
+      })
     );
   };
 

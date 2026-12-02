@@ -30,6 +30,7 @@ async function fetchWithTimeout(url: string, timeoutMs: number): Promise<string>
   try {
     const response = await fetch(url, {
       method: 'GET',
+      cache: 'no-store',
       signal: controller.signal,
       headers: {
         Accept: 'text/csv, application/json, text/plain;q=0.9',
@@ -46,6 +47,7 @@ async function fetchWithTimeout(url: string, timeoutMs: number): Promise<string>
 
 class SheetsCarrosRepository implements ICarrosRepository {
   private cache: CarrosLoadResult | null = null;
+  private inFlight: Promise<CarrosLoadResult> | null = null;
 
   hasRemoteSheetConfigured(): boolean {
     return this.getSheetUrl().length > 0;
@@ -65,7 +67,16 @@ class SheetsCarrosRepository implements ICarrosRepository {
     if (!forceRefresh && this.cache && now - this.cache.updatedAt < CACHE_TTL_MS) {
       return this.cache;
     }
+    if (!forceRefresh && this.inFlight) return this.inFlight;
 
+    const pending = this.fetchCarrosResult(now).finally(() => {
+      if (this.inFlight === pending) this.inFlight = null;
+    });
+    this.inFlight = pending;
+    return pending;
+  }
+
+  private async fetchCarrosResult(now: number): Promise<CarrosLoadResult> {
     const fallback = getFallbackCarros();
     const sheetUrl = this.getSheetUrl();
 

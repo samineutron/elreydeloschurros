@@ -39,15 +39,27 @@ export function normalizeEstado(value: unknown, fallback: EstadoCarro = 'cerrado
   return fallback;
 }
 
+const SPANISH_THOUSANDS_COORD_REGEX = /^-?\d{1,3}(?:\.\d{3})+$/;
+
 function parseCoordinate(value: unknown, min: number, max: number, fallback: number): number {
+  const rawStr = typeof value === 'string' ? value.trim() : '';
   const parsed =
     typeof value === 'number'
       ? value
-      : typeof value === 'string'
-        ? Number.parseFloat(value.replace(',', '.').trim())
+      : rawStr
+        ? Number.parseFloat(rawStr.replace(',', '.'))
         : Number.NaN;
-  if (!Number.isFinite(parsed) || parsed < min || parsed > max) return fallback;
-  return Number(parsed.toFixed(6));
+  if (Number.isFinite(parsed) && parsed >= min && parsed <= max) {
+    return Number(parsed.toFixed(6));
+  }
+  if (rawStr && SPANISH_THOUSANDS_COORD_REGEX.test(rawStr)) {
+    let candidate = Number(rawStr.replace(/\./g, ''));
+    while (Number.isFinite(candidate) && Math.abs(candidate) > max) candidate /= 10;
+    if (Number.isFinite(candidate) && candidate >= min && candidate <= max && Math.abs(candidate) >= 10) {
+      return Number(candidate.toFixed(6));
+    }
+  }
+  return fallback;
 }
 
 function pickField(record: Record<string, unknown>, keys: string[]): unknown {
@@ -80,8 +92,9 @@ export function validateCarroRow(
 
   const rawPhone = pickField(raw, ['whatsappPhone', 'whatsappphone', 'whatsapp_phone', 'whatsapp', 'telefono']);
   const whatsappPhone =
-    normalizeWhatsappPhone(rawPhone) ??
-    (fallback ? normalizeWhatsappPhone(fallback.whatsappPhone) : null);
+    rawPhone !== undefined
+      ? normalizeWhatsappPhone(rawPhone)
+      : (fallback ? normalizeWhatsappPhone(fallback.whatsappPhone) : null);
 
   if (!nombre || !comuna || !direccion || !whatsappPhone || !Number.isFinite(lat) || !Number.isFinite(lng)) {
     return null;
@@ -110,7 +123,7 @@ export function validateCarrosList(
 
   rows.forEach((row, index) => {
     const rawId = sanitizeText(pickField(row, ['id', 'carro_id', 'codigo']), '').toLowerCase();
-    const matchedFallback = (rawId && byId.get(rawId)) || fallbackCarros[index];
+    const matchedFallback = rawId ? byId.get(rawId) : undefined;
     const valid = validateCarroRow(row, matchedFallback, index);
     if (valid) result.push(valid);
   });
