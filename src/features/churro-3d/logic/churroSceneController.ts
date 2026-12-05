@@ -7,27 +7,23 @@ import type {
 } from '../../../contracts/churro-3d.contract';
 import { createChurroGeometries } from './churroGeometry';
 import { createChurroMaterials } from './churroMaterials';
-import { attachSceneInteractions, type DragState } from './churroSceneInput';
-
-function supportsWebGL(): boolean {
-  if (typeof document === 'undefined') return false;
-  try {
-    const probe = document.createElement('canvas');
-    return Boolean(probe.getContext('webgl2') || probe.getContext('webgl'));
-  } catch {
-    return false;
-  }
-}
+import {
+  addStudioLights,
+  attachSceneInteractions,
+  supportsWebGL,
+  type DragState,
+} from './churroSceneInput';
 
 export function createChurroSceneController(
   container: HTMLElement,
   config: ChurroSceneConfig
 ): IChurroSceneController | null {
   if (!supportsWebGL()) return null;
-
   let renderer: THREE.WebGLRenderer;
   try {
-    renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({
+      alpha: true, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance',
+    });
   } catch {
     return null;
   }
@@ -38,28 +34,18 @@ export function createChurroSceneController(
   renderer.setSize(width, height);
   renderer.setClearColor(0x000000, 0);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = 1.15;
   renderer.domElement.className = 'absolute inset-0 block h-full w-full touch-pan-y select-none';
   container.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 100);
   camera.position.set(0, 0.04, 4.75);
-
-  scene.add(new THREE.HemisphereLight(0xfff7e0, 0x3e1f0d, 1.35));
-  const keyLight = new THREE.DirectionalLight(0xffdf9e, 2.25);
-  keyLight.position.set(2.8, 3.6, 3.4);
-  const rimLight = new THREE.DirectionalLight(0xf39815, 1.15);
-  rimLight.position.set(-3.0, -1.4, -2.4);
-  scene.add(keyLight, rimLight);
+  addStudioLights(scene);
 
   const geometries = createChurroGeometries();
   const materials = createChurroMaterials(config.initialTopping);
-  const sprinklesMesh = new THREE.InstancedMesh(
-    geometries.sprinkle,
-    materials.sprinkle,
-    geometries.sprinkleMatrices.length
-  );
+  const sprinklesMesh = new THREE.InstancedMesh(geometries.sprinkle, materials.sprinkle, geometries.sprinkleMatrices.length);
   geometries.sprinkleMatrices.forEach((matrix, idx) => sprinklesMesh.setMatrixAt(idx, matrix));
   sprinklesMesh.instanceMatrix.needsUpdate = true;
 
@@ -72,6 +58,7 @@ export function createChurroSceneController(
   churroGroup.add(
     new THREE.Mesh(geometries.body, materials.dough),
     new THREE.Mesh(geometries.filling, materials.filling),
+    new THREE.Mesh(geometries.fillingCrown, materials.filling),
     new THREE.Points(geometries.sugar, materials.sugar),
     sprinklesMesh
   );
@@ -79,12 +66,15 @@ export function createChurroSceneController(
 
   const drag: DragState = { isDragging: false, dragYaw: 0, dragPitch: 0.18, velYaw: 0 };
   let targetRadialScale = currentTopping === 'azucar-flor' ? 1 : 1.14;
-  let autoYaw = 0, scrollProgress = 0, rafId = 0;
-
+  let autoYaw = 0, scrollProgress = 0, rafId = 0, isInViewport = true, isDisposed = false;
   const detachInput = attachSceneInteractions(container, renderer.domElement, camera, renderer, drag);
 
-  const renderLoop = () => {
-    rafId = requestAnimationFrame(renderLoop);
+  const renderFrame = () => {
+    if (isDisposed || !isInViewport || document.hidden) {
+      rafId = 0;
+      return;
+    }
+    rafId = requestAnimationFrame(renderFrame);
     if (!drag.isDragging) {
       if (config.autoRotate) autoYaw += 0.006;
       drag.dragYaw += drag.velYaw;
@@ -98,7 +88,20 @@ export function createChurroSceneController(
     churroGroup.position.y = Math.sin(autoYaw * 1.5) * 0.05;
     renderer.render(scene, camera);
   };
-  renderLoop();
+
+  const ensureRunning = () => {
+    if (!isDisposed && isInViewport && !document.hidden && rafId === 0) renderFrame();
+  };
+
+  const io = new IntersectionObserver(([entry]) => {
+    isInViewport = Boolean(entry?.isIntersecting);
+    if (isInViewport) { renderer.render(scene, camera); ensureRunning(); }
+  }, { threshold: 0.01 });
+  io.observe(container);
+  const onVisibility = () => { if (!document.hidden) ensureRunning(); };
+  document.addEventListener('visibilitychange', onVisibility);
+  renderer.render(scene, camera);
+  ensureRunning();
 
   return {
     setTopping: (topping: ChurroTopping) => {
@@ -106,14 +109,21 @@ export function createChurroSceneController(
       targetRadialScale = topping === 'azucar-flor' ? 1 : 1.14;
       materials.applyTopping(topping);
       materials.applyChispitas(sprinklesMesh, currentChispitas, currentTopping);
+      renderer.render(scene, camera);
+      ensureRunning();
     },
     setChispitas: (chispitas: ChurroChispitas) => {
       currentChispitas = chispitas;
       materials.applyChispitas(sprinklesMesh, currentChispitas, currentTopping);
+      renderer.render(scene, camera);
+      ensureRunning();
     },
     setScrollProgress: (progress: number) => { scrollProgress = Math.min(1, Math.max(0, progress)); },
     dispose: () => {
+      isDisposed = true;
       cancelAnimationFrame(rafId);
+      io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
       detachInput();
       sprinklesMesh.dispose();
       geometries.dispose();

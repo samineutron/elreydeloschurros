@@ -12,39 +12,36 @@ const fallbackCarros = sheetsCarrosRepository.getFallbackSync();
   id="radar-carros"
   data-band="mostaza"
   aria-labelledby="radar-carros-heading"
-  class="border-b-[2.5px] border-[var(--section-border)] bg-section py-16 text-section-ink sm:py-20"
+  class="border-b-[2.5px] border-[var(--section-border)] bg-section py-18 text-section-ink sm:py-24"
 >
-  <div class="mx-auto max-w-6xl space-y-8 px-4">
+  <div class="mx-auto max-w-6xl space-y-10 px-4">
     <Reveal direction="up">
       <div class="max-w-2xl space-y-3">
-        <span class="inline-flex items-center rounded-full border-2 border-border-strong bg-accent px-3 py-1 font-mono text-xs font-bold uppercase text-on-accent">
-          Radar en vivo · Ubicaciones en Santiago
-        </span>
         <h2
           id="radar-carros-heading"
-          class="font-display text-[clamp(2rem,4.5vw,3.5rem)] leading-none font-extrabold tracking-tight text-section-ink"
+          class="font-display text-[clamp(2.1rem,4.6vw,3.6rem)] leading-[0.98] font-extrabold tracking-tight text-section-ink [text-wrap:balance]"
         >
           Encuentra tu carro más cercano
         </h2>
-        <p class="text-base leading-relaxed font-medium text-section-muted sm:text-lg">
-          Cada carro tiene su propia ubicación, horario y número directo de WhatsApp. Selecciona uno en el mapa o en las tarjetas para dirigir tu pedido anticipado.
+        <p class="max-w-[50ch] text-base leading-relaxed font-medium text-section-muted sm:text-lg">
+          Elige tu carro para ver horario, ruta y WhatsApp directo.
         </p>
       </div>
     </Reveal>
 
-    <RadarCarrosIsland client:visible fallbackCarros={fallbackCarros} />
+    <RadarCarrosIsland client:idle fallbackCarros={fallbackCarros} />
 
     <noscript>
       <div class="grid gap-4 sm:grid-cols-2">
         {fallbackCarros.map((carro) => (
           <SurfaceCard as="article" class="space-y-2">
-            <p class="font-mono text-xs font-bold uppercase">
+            <p class="text-xs font-bold text-ink/80">
               {carro.comuna} · {getEstadoMeta(carro.estado).label}
             </p>
             <h3 class="font-display text-xl font-extrabold">{carro.nombre}</h3>
             <p class="text-sm">{carro.direccion}</p>
-            <p class="font-mono text-xs">{carro.horario}</p>
-            <div class="flex gap-3 pt-1 font-mono text-xs font-bold underline">
+            <p class="font-mono text-xs tabular-nums">{carro.horario}</p>
+            <div class="flex gap-3 pt-1 text-xs font-bold underline">
               <a href={buildGoogleMapsUrl(carro)} target="_blank" rel="noopener noreferrer">
                 Google Maps
               </a>

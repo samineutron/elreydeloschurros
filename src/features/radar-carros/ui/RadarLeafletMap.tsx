@@ -16,12 +16,7 @@ interface Props {
   onSelectCarro: (carro: CarroDTO) => void;
 }
 
-export default function RadarLeafletMap({
-  carros,
-  selectedId,
-  focusTrigger,
-  onSelectCarro,
-}: Props) {
+export default function RadarLeafletMap({ carros, selectedId, focusTrigger, onSelectCarro }: Props) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<LeafletNS.Map | null>(null);
   const leafletRef = useRef<typeof LeafletNS | null>(null);
@@ -29,19 +24,39 @@ export default function RadarLeafletMap({
   const onSelectRef = useRef(onSelectCarro);
   onSelectRef.current = onSelectCarro;
 
+  const [inView, setInView] = useState(false);
   const [mapReady, setMapReady] = useState(false);
   const [mapFailed, setMapFailed] = useState(false);
 
   useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setInView(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '240px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView) return;
     let disposed = false;
     let unmountTiles: (() => void) | null = null;
 
-    async function mountMap() {
+    (async () => {
       if (!containerRef.current) return;
       try {
         const L = await import('leaflet');
         if (disposed || !containerRef.current) return;
-
         leafletRef.current = L;
         const map = L.map(containerRef.current, {
           center: SANTIAGO_CENTER,
@@ -49,19 +64,13 @@ export default function RadarLeafletMap({
           scrollWheelZoom: false,
           zoomControl: true,
         });
-
-        unmountTiles = mountKeylessTileLayer(L, map, () => {
-          if (!disposed) setMapFailed(true);
-        });
-
+        unmountTiles = mountKeylessTileLayer(L, map, () => { if (!disposed) setMapFailed(true); });
         mapRef.current = map;
         setMapReady(true);
       } catch {
         if (!disposed) setMapFailed(true);
       }
-    }
-
-    mountMap();
+    })();
 
     return () => {
       disposed = true;
@@ -71,13 +80,12 @@ export default function RadarLeafletMap({
       mapRef.current?.remove();
       mapRef.current = null;
     };
-  }, []);
+  }, [inView]);
 
   useEffect(() => {
     const map = mapRef.current;
     const L = leafletRef.current;
     if (!map || !L || !mapReady) return;
-
     markersRef.current.forEach((marker) => marker.remove());
     markersRef.current.clear();
 
@@ -103,14 +111,12 @@ export default function RadarLeafletMap({
     const map = mapRef.current;
     const L = leafletRef.current;
     if (!map || !L || !mapReady) return;
-
     carros.forEach((carro) => {
       const marker = markersRef.current.get(carro.id);
       if (!marker) return;
       const isSelected = carro.id === selectedId;
       marker.setIcon(createBrandPinIcon(L, carro, isSelected));
       marker.setZIndexOffset(isSelected ? 500 : 0);
-
       if (isSelected && focusTrigger > 0) {
         const target: [number, number] = [carro.lat, carro.lng];
         if (prefersReducedMotion()) map.setView(target, 15, { animate: false });
@@ -127,7 +133,7 @@ export default function RadarLeafletMap({
       {!mapReady && (
         <div class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-surface p-6 text-center">
           <MapPin size={24} class="text-ink" aria-hidden="true" />
-          <p class="font-mono text-xs font-bold uppercase text-ink">Cargando mapa de carros...</p>
+          <p class="text-xs font-bold text-ink">Cargando mapa de carros...</p>
         </div>
       )}
       <div

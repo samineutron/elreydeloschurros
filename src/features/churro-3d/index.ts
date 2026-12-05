@@ -6,8 +6,9 @@ export {
   CHURRO_TOPPINGS,
   DEFAULT_CHURRO_CONFIG,
   CHURRO_FALLBACK_POSTER,
+  getToppingOption,
 } from './data/toppingsConfig';
-export type { ChispitasOption, ToppingOption } from './data/toppingsConfig';
+export type { ChispitasOptionItem as ChispitasOption, ToppingOption } from './data/toppingsConfig';
 export type {
   ChurroChispitas,
   ChurroTopping,

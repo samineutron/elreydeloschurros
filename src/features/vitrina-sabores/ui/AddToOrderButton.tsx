@@ -1,12 +1,9 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { Ban, Check, Plus } from 'lucide-preact';
+import { Ban, Check, Minus, Plus } from 'lucide-preact';
 import type { OpcionChispitas } from '../../../contracts/vitrina-sabores.contract';
-import { eventBus } from '../../../shared/event-bus';
-import {
-  buildProductoVariant,
-  CHISPITAS_OPCIONES,
-  createProductoAgregadoPayload,
-} from '../logic/vitrinaLogic';
+import { appStore } from '../../../shared/app-store';
+import { useAppStore } from '../../../shared/use-app-store';
+import { buildProductoVariant, CHISPITAS_OPCIONES } from '../logic/vitrinaLogic';
 
 interface Props {
   id: string;
@@ -24,11 +21,14 @@ export default function AddToOrderButton({
   permiteChispitas = false,
 }: Props) {
   const [chispitas, setChispitas] = useState<OpcionChispitas>('sin-chispitas');
-  const [addedCount, setAddedCount] = useState(0);
   const [confirmed, setConfirmed] = useState(false);
   const btnRef = useRef<HTMLButtonElement>(null);
   const confirmTimerRef = useRef<number | null>(null);
   const cardTimerRef = useRef<number | null>(null);
+  const { items } = useAppStore();
+
+  const variant = buildProductoVariant(id, nombrePedido ?? nombre, permiteChispitas, chispitas);
+  const activeQty = items.find((item) => item.productoId === variant.id)?.cantidad ?? 0;
 
   useEffect(() => {
     return () => {
@@ -37,17 +37,10 @@ export default function AddToOrderButton({
     };
   }, []);
 
-  const handleAdd = () => {
-    const variant = buildProductoVariant(id, nombrePedido ?? nombre, permiteChispitas, chispitas);
-    eventBus.emit(
-      'vitrina:productoAgregado',
-      createProductoAgregadoPayload({ id: variant.id, nombre: variant.nombre, precio }, 1)
-    );
-    setAddedCount((prev) => prev + 1);
+  const flashFeedback = () => {
     setConfirmed(true);
-
     if (confirmTimerRef.current !== null) window.clearTimeout(confirmTimerRef.current);
-    confirmTimerRef.current = window.setTimeout(() => setConfirmed(false), 1400);
+    confirmTimerRef.current = window.setTimeout(() => setConfirmed(false), 1200);
 
     const card = btnRef.current?.closest<HTMLElement>('[data-vitrina-card]');
     if (card) {
@@ -55,18 +48,30 @@ export default function AddToOrderButton({
       if (cardTimerRef.current !== null) window.clearTimeout(cardTimerRef.current);
       cardTimerRef.current = window.setTimeout(() => {
         card.dataset.justAdded = 'false';
-      }, 650);
+      }, 500);
     }
   };
 
+  const handleAdd = () => {
+    appStore.addItem({
+      productoId: variant.id,
+      nombre: variant.nombre,
+      precioUnitario: precio,
+      cantidad: 1,
+    });
+    flashFeedback();
+  };
+
+  const handleAdjust = (delta: number) => {
+    appStore.updateItemQty(variant.id, delta);
+  };
+
   return (
-    <div class="space-y-2.5">
+    <div class="space-y-3">
       {permiteChispitas && (
         <div role="group" aria-label={`Chispitas gratis para ${nombre}`} class="space-y-1.5">
-          <p class="font-mono text-[11px] font-bold uppercase text-ink/85">
-            Chispitas incluidas (gratis):
-          </p>
-          <div class="flex flex-wrap gap-1.5">
+          <p class="text-xs font-bold text-ink/85">Chispitas gratis:</p>
+          <div class="flex flex-wrap gap-2">
             {CHISPITAS_OPCIONES.map((opt) => {
               const active = chispitas === opt.id;
               return (
@@ -76,7 +81,7 @@ export default function AddToOrderButton({
                   aria-pressed={active}
                   aria-label={opt.id === 'sin-chispitas' ? 'Sin chispitas' : undefined}
                   onClick={() => setChispitas(opt.id)}
-                  class={`inline-flex min-h-[38px] cursor-pointer items-center gap-1 rounded-[var(--control-radius)] border-2 px-2.5 py-1 font-mono text-[11px] font-bold transition-colors ${
+                  class={`inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-[var(--control-radius)] border-2 px-3 py-1.5 text-xs font-bold transition-colors ${
                     active
                       ? 'border-border-strong bg-accent text-on-accent'
                       : 'border-border-strong bg-surface-alt text-ink hover:bg-accent-secondary'
@@ -96,8 +101,8 @@ export default function AddToOrderButton({
           ref={btnRef}
           type="button"
           onClick={handleAdd}
-          aria-label={`Agregar ${nombre} al pedido`}
-          class={`nb-btn flex-1 text-sm transition-colors ${
+          aria-label={`Agregar ${variant.nombre} al pedido`}
+          class={`nb-btn flex-1 text-sm ${
             confirmed ? 'bg-accent-secondary text-on-secondary' : 'bg-accent text-on-accent'
           }`}
         >
@@ -105,14 +110,36 @@ export default function AddToOrderButton({
           <span>{confirmed ? '¡Agregado!' : 'Agregar al pedido'}</span>
         </button>
 
-        {addedCount > 0 && (
-          <span
-            role="status"
-            aria-live="polite"
-            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--control-radius)] border-[2.5px] border-border-strong bg-surface-alt px-2.5 font-mono text-xs font-bold tabular-nums text-ink shadow-[2px_2px_0px_var(--shadow-hard)]"
+        {activeQty > 0 && (
+          <div
+            role="group"
+            aria-label={`Cantidad de ${variant.nombre} en el pedido`}
+            class="inline-flex h-11 shrink-0 items-center overflow-hidden rounded-[var(--control-radius)] border-[2.5px] border-border-strong bg-primary shadow-[2px_2px_0px_var(--shadow-hard)]"
           >
-            +{addedCount}
-          </span>
+            <button
+              type="button"
+              onClick={() => handleAdjust(-1)}
+              aria-label={`Quitar uno de ${variant.nombre}`}
+              class="flex h-full w-11 cursor-pointer items-center justify-center text-ink transition-colors hover:bg-surface"
+            >
+              <Minus size={15} aria-hidden="true" />
+            </button>
+            <span
+              role="status"
+              aria-live="polite"
+              class="min-w-[2.25rem] border-x-2 border-border-strong px-1.5 text-center font-mono text-xs font-extrabold tabular-nums text-ink"
+            >
+              {activeQty}
+            </span>
+            <button
+              type="button"
+              onClick={() => handleAdjust(1)}
+              aria-label={`Sumar otro de ${variant.nombre}`}
+              class="flex h-full w-11 cursor-pointer items-center justify-center bg-accent text-on-accent transition-opacity hover:opacity-90"
+            >
+              <Plus size={15} aria-hidden="true" />
+            </button>
+          </div>
         )}
       </div>
     </div>

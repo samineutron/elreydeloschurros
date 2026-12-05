@@ -1,4 +1,6 @@
-export type EstadoCarro = 'abierto' | 'preparacion' | 'cerrado';
+import type { EstadoCarro } from './domain.contract';
+
+export type { EstadoCarro };
 
 export interface CarroDTO {
   id: string;

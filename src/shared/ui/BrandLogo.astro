@@ -1,51 +1,41 @@
 ---
 interface Props {
-  variant?: 'auto' | 'mostaza' | 'cafe' | 'crema';
+  variant?: 'mostaza' | 'cafe' | 'crema';
   size?: 'sm' | 'md' | 'lg';
   alt?: string;
+  eager?: boolean;
   class?: string;
 }
 
 const {
-  variant = 'auto',
+  variant = 'mostaza',
   size = 'md',
   alt = 'El Rey de los Churros',
+  eager = false,
   class: className = '',
 } = Astro.props;
 
+const logoSrc = {
+  mostaza: '/logos/logo-mostaza.webp',
+  cafe: '/logos/logo-cafe.webp',
+  crema: '/logos/logo-crema.webp',
+}[variant];
+
 const sizeClasses = {
-  sm: 'h-10 w-auto',
-  md: 'h-13 w-auto',
-  lg: 'h-20 w-auto',
+  sm: 'h-8 w-auto sm:h-10',
+  md: 'h-12 w-auto sm:h-14',
+  lg: 'h-16 w-auto sm:h-20',
 }[size];
 ---
 
 <span class:list={['inline-flex items-center select-none', className]} data-brand-logo={variant}>
-  {(variant === 'auto' || variant === 'mostaza') && (
-    <img
-      src="/logos/logo-mostaza.png"
-      alt={alt}
-      class:list={[sizeClasses, 'object-contain']}
-      style={variant === 'auto' ? 'display: var(--logo-mostaza-display);' : undefined}
-      decoding="async"
-    />
-  )}
-  {(variant === 'auto' || variant === 'cafe') && (
-    <img
-      src="/logos/logo-cafe.png"
-      alt={alt}
-      class:list={[sizeClasses, 'object-contain']}
-      style={variant === 'auto' ? 'display: var(--logo-cafe-display);' : undefined}
-      decoding="async"
-    />
-  )}
-  {(variant === 'auto' || variant === 'crema') && (
-    <img
-      src="/logos/logo-crema.png"
-      alt={alt}
-      class:list={[sizeClasses, 'object-contain']}
-      style={variant === 'auto' ? 'display: var(--logo-crema-display);' : undefined}
-      decoding="async"
-    />
-  )}
+  <img
+    src={logoSrc}
+    alt={alt}
+    width="480"
+    height="252"
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    class:list={[sizeClasses, 'object-contain']}
+  />
 </span>

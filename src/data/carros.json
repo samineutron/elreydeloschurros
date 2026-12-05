@@ -1,6 +1,6 @@
 [
   {
-    "id": "carro-providencia",
+    "id": "carro-maipu",
     "nombre": "Carro esq. Construmart",
     "comuna": "Maipú",
     "direccion": "Cmo. a Melipilla 17150, Maipú, Región Metropolitana",
@@ -12,9 +12,21 @@
     "whatsappPhone": "56973024594"
   },
   {
+    "id": "carro-providencia",
+    "nombre": "Carro Rey Providencia",
+    "comuna": "Providencia",
+    "direccion": "Av. Providencia 1998, salida Metro Pedro de Valdivia",
+    "referencia": "Paseo peatonal frente a plaza",
+    "lat": -33.4258,
+    "lng": -70.6146,
+    "horario": "12:00 - 21:30",
+    "estado": "abierto",
+    "whatsappPhone": "56911112222"
+  },
+  {
     "id": "carro-nunoa",
     "nombre": "Carro Rey Plaza Ñuñoa",
-    "comuna": "Maipú",
+    "comuna": "Ñuñoa",
     "direccion": "Irarrázaval 3550, costado norte Plaza Ñuñoa",
     "referencia": "Frente a boulevard gastronómico",
     "lat": -33.4544,
@@ -26,13 +38,13 @@
   {
     "id": "carro-las-condes",
     "nombre": "Carro Rey Parque Araucano",
-    "comuna": "Maipú",
+    "comuna": "Las Condes",
     "direccion": "Av. Presidente Riesco 5330, acceso Parque Araucano",
     "referencia": "Zona foodtrucks sector juegos",
     "lat": -33.4036,
     "lng": -70.5761,
     "horario": "11:30 - 20:30",
-    "estado": "abierto",
+    "estado": "preparacion",
     "whatsappPhone": "56955556666"
   }
 ]

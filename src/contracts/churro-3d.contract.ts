@@ -1,5 +1,7 @@
+import type { ChispitasOptionId } from './domain.contract';
+
 export type ChurroTopping = 'azucar-flor' | 'manjar' | 'nutella';
-export type ChurroChispitas = 'ninguna' | 'colores' | 'chocolate';
+export type ChurroChispitas = ChispitasOptionId;
 
 export interface ChurroSceneConfig {
   initialTopping: ChurroTopping;

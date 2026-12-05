@@ -33,9 +33,9 @@ export function createBrandPinIcon(
       CROWN_SVG +
       `<span class="${dotClass}"></span>` +
       '</div>',
-    iconSize: [42, 42],
-    iconAnchor: [21, 21],
-    popupAnchor: [0, -22],
+    iconSize: [44, 44],
+    iconAnchor: [22, 22],
+    popupAnchor: [0, -24],
   });
 }
 

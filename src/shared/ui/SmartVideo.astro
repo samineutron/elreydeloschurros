@@ -24,6 +24,8 @@ const {
   <img
     src={poster}
     alt={alt}
+    width="1280"
+    height="720"
     loading={eager ? 'eager' : 'lazy'}
     decoding="async"
     class="h-full w-full object-cover"
@@ -56,6 +58,8 @@ const {
 
 <script>
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  const saveData = Boolean(conn?.saveData);
   const videos = document.querySelectorAll<HTMLVideoElement>('video[data-smart-video]');
 
   const activateVideo = (video: HTMLVideoElement) => {
@@ -69,7 +73,7 @@ const {
     video.play().then(() => video.classList.remove('opacity-0')).catch(() => {});
   };
 
-  if (!reduced && videos.length > 0) {
+  if (!reduced && !saveData && videos.length > 0) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {

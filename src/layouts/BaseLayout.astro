@@ -1,5 +1,6 @@
 ---
 import '../shared/styles/tokens.css';
+import '../shared/styles/base.css';
 import Header from '../shared/ui/Header.astro';
 import Footer from '../shared/ui/Footer.astro';
 import negocio from '../data/negocio.json';
@@ -31,6 +32,9 @@ const schemaOrg = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content="/posters/hero-churros.webp" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -39,9 +43,10 @@ const schemaOrg = {
     />
     <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
   </head>
-  <body class="min-h-screen bg-section text-ink antialiased selection:bg-accent selection:text-on-accent">
+  <body class="min-h-screen bg-section text-ink antialiased selection:bg-accent-secondary selection:text-on-secondary">
+    <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
     <Header />
-    <main>
+    <main id="contenido-principal">
       <slot />
     </main>
     <Footer />

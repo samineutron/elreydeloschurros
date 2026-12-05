@@ -8,36 +8,48 @@ import carros from '../../data/carros.json';
   data-band="cafe"
   class="border-t-[2.5px] border-[var(--section-border)] bg-section text-section-ink"
 >
-  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-3">
-    <div class="space-y-3">
-      <BrandLogo variant="crema" size="md" />
-      <p class="max-w-xs text-sm text-section-muted">{negocio.tagline}</p>
-      <p class="font-mono text-xs text-section-muted">{negocio.marcaRegistrada}</p>
+  <div class="mx-auto grid max-w-6xl items-center gap-8 px-4 pt-12 pb-24 sm:grid-cols-2 sm:pb-12 lg:grid-cols-12">
+    <div class="flex items-center gap-4 lg:col-span-5">
+      <img
+        src="/images/brand/rey-personaje-claro.webp"
+        alt="Ilustración de El Rey de los Churros"
+        width="440"
+        height="627"
+        loading="lazy"
+        decoding="async"
+        class="h-24 w-auto shrink-0 object-contain sm:h-28"
+      />
+      <div class="space-y-2.5">
+        <BrandLogo variant="crema" size="md" />
+        <p class="max-w-xs text-sm leading-relaxed text-section-muted">{negocio.tagline}</p>
+        <p class="font-mono text-xs text-section-muted">{negocio.marcaRegistrada}</p>
+      </div>
     </div>
 
-    <div class="space-y-2.5">
-      <h2 class="font-display text-base font-extrabold uppercase tracking-wide text-accent-secondary">
-        Nuestras Ubicaciones
+    <div class="space-y-2.5 lg:col-span-4">
+      <h2 class="font-display text-base font-extrabold text-accent-secondary">
+        Nuestros Carros
       </h2>
-      <ul id="footer-carros-list" class="space-y-1.5 text-sm text-section-ink">
+      <ul id="footer-carros-list" class="space-y-2 text-sm text-section-ink">
         {carros.map((carro) => (
           <li>
-            <a href="#radar-carros" class="hover:text-accent-secondary hover:underline">
-              {carro.nombre} — <span class="font-mono text-xs text-section-muted">{carro.comuna}</span>
+            <a href="#radar-carros" class="inline-flex flex-wrap items-baseline gap-1.5 hover:text-accent-secondary hover:underline">
+              <span class="font-semibold">{carro.nombre}</span>
+              <span class="font-mono text-xs text-section-muted">({carro.comuna})</span>
             </a>
           </li>
         ))}
       </ul>
     </div>
 
-    <div class="space-y-3">
-      <h2 class="font-display text-base font-extrabold uppercase tracking-wide text-accent-secondary">
+    <div class="space-y-3 lg:col-span-3">
+      <h2 class="font-display text-base font-extrabold text-accent-secondary">
         Eventos y Cumpleaños
       </h2>
-      <p class="text-sm text-section-muted">
-        Llevamos nuestro carro gourmet recién frito a tu celebración en Santiago.
+      <p class="text-sm leading-relaxed text-section-muted">
+        Llevamos nuestro carro a tu celebración en Santiago.
       </p>
-      <a href="#pedidos-eventos" class="nb-btn bg-accent-secondary text-on-secondary text-sm">
+      <a href="#cotizador-eventos" class="nb-btn bg-accent-secondary text-sm text-on-secondary">
         Cotizar evento
       </a>
     </div>
@@ -56,12 +68,14 @@ import carros from '../../data/carros.json';
           const li = document.createElement('li');
           const link = document.createElement('a');
           link.href = '#radar-carros';
-          link.className = 'hover:text-accent-secondary hover:underline';
-          link.append(`${carro.nombre} — `);
-          const span = document.createElement('span');
-          span.className = 'font-mono text-xs text-section-muted';
-          span.textContent = carro.comuna;
-          link.append(span);
+          link.className = 'inline-flex flex-wrap items-baseline gap-1.5 hover:text-accent-secondary hover:underline';
+          const name = document.createElement('span');
+          name.className = 'font-semibold';
+          name.textContent = carro.nombre;
+          const comuna = document.createElement('span');
+          comuna.className = 'font-mono text-xs text-section-muted';
+          comuna.textContent = `(${carro.comuna})`;
+          link.append(name, comuna);
           li.append(link);
           return li;
         })

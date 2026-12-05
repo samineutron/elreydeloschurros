@@ -2,26 +2,47 @@
 import BrandLogo from './BrandLogo.astro';
 ---
 
-<header class="sticky top-3 z-40 mx-auto max-w-6xl px-4">
-  <div class="nb-card flex flex-wrap items-center justify-between gap-3 bg-surface-alt px-4 py-2.5 sm:px-6">
-    <a href="#" class="inline-flex items-center gap-2 focus:outline-none">
-      <BrandLogo variant="mostaza" size="sm" />
-      <span class="hidden font-display text-lg font-extrabold tracking-tight text-ink sm:inline">
+<header class="sticky top-3 z-40 mx-auto max-w-6xl px-3 sm:px-4">
+  <div class="nb-card flex items-center justify-between gap-1.5 bg-surface-alt px-2.5 py-2 sm:gap-4 sm:px-6 sm:py-2.5">
+    <a href="#hero" class="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-[var(--control-radius)]">
+      <BrandLogo variant="mostaza" size="sm" eager={true} />
+      <span class="hidden font-display text-lg font-extrabold tracking-tight text-ink sm:inline md:hidden lg:inline">
         El Rey de los Churros
       </span>
     </a>
 
-    <nav aria-label="Navegación principal" class="hidden items-center gap-6 text-sm font-bold text-ink md:flex">
-      <a href="#ritual" class="hover:underline">El Ritual</a>
-      <a href="#sabores" class="hover:underline">Sabores</a>
-      <a href="#radar-carros" class="hover:underline">Ubicaciones</a>
-      <a href="#pedidos-eventos" class="hover:underline">Eventos</a>
+    <nav aria-label="Navegación principal" class="flex items-center gap-0.5 sm:gap-5 md:gap-6">
+      <a
+        href="#ritual"
+        class="hidden min-h-[44px] items-center rounded-[var(--control-radius)] px-1.5 text-sm font-bold text-ink hover:underline md:inline-flex"
+      >
+        El Ritual
+      </a>
+      <a
+        href="#sabores"
+        class="inline-flex min-h-[44px] items-center rounded-[var(--control-radius)] px-1.5 text-xs font-bold text-ink hover:underline sm:text-sm"
+      >
+        Sabores
+      </a>
+      <a
+        href="#radar-carros"
+        class="inline-flex min-h-[44px] items-center rounded-[var(--control-radius)] px-1.5 text-xs font-bold text-ink hover:underline sm:text-sm"
+      >
+        Ubicaciones
+      </a>
+      <a
+        href="#cotizador-eventos"
+        class="hidden min-h-[44px] items-center rounded-[var(--control-radius)] px-1.5 text-sm font-bold text-ink hover:underline md:inline-flex"
+      >
+        Eventos
+      </a>
     </nav>
 
-    <div class="flex items-center gap-2.5">
-      <a href="#pedidos-eventos" class="nb-btn bg-accent-secondary text-on-secondary text-sm">
-        Pedir ahora
-      </a>
-    </div>
+    <a
+      href="#pedidos-eventos"
+      class="nb-btn shrink-0 bg-accent-secondary px-2.5 py-2 text-xs text-on-secondary sm:px-4 sm:text-sm"
+    >
+      Pedir ahora
+    </a>
   </div>
 </header>

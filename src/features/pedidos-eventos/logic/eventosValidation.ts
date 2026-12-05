@@ -10,9 +10,12 @@ export interface EventoFormDraft {
   contactoTelefono: string;
 }
 
+export type EventoFieldErrors = Partial<Record<keyof EventoFormDraft, string>>;
+
 export interface EventoValidationResult {
   valid: boolean;
   errors: string[];
+  fieldErrors: EventoFieldErrors;
   dto?: CotizacionEventoDTO;
 }
 
@@ -33,10 +36,8 @@ export function getTodayIsoDate(): string {
   return `${y}-${m}-${d}`;
 }
 
-export function validateCotizacionEvento(
-  draft: EventoFormDraft
-): EventoValidationResult {
-  const errors: string[] = [];
+export function validateCotizacionEvento(draft: EventoFormDraft): EventoValidationResult {
+  const fieldErrors: EventoFieldErrors = {};
   const comuna = sanitizeField(draft.comuna, 60);
   const nombre = sanitizeField(draft.contactoNombre, 80);
   const telefono = sanitizeField(draft.contactoTelefono, 25);
@@ -44,39 +45,36 @@ export function validateCotizacionEvento(
   const invitados = Number.parseInt(draft.invitados, 10);
 
   if (!VALID_TYPES.includes(draft.tipoEvento)) {
-    errors.push('Selecciona un tipo de evento válido.');
+    fieldErrors.tipoEvento = 'Selecciona un tipo de evento válido.';
   }
-
   if (!ISO_DATE_REGEX.test(fecha)) {
-    errors.push('Selecciona la fecha estimada de tu evento.');
+    fieldErrors.fecha = 'Selecciona la fecha estimada de tu evento.';
   } else if (fecha < getTodayIsoDate()) {
-    errors.push('La fecha del evento debe ser igual o posterior a hoy.');
+    fieldErrors.fecha = 'La fecha del evento debe ser igual o posterior a hoy.';
   }
-
   if (comuna.length < 2) {
-    errors.push('Ingresa la comuna donde se realizará el evento.');
+    fieldErrors.comuna = 'Ingresa la comuna donde se realizará el evento.';
   }
-
   if (!Number.isInteger(invitados) || invitados < 10 || invitados > 5000) {
-    errors.push('Indica una cantidad estimada entre 10 y 5.000 invitados.');
+    fieldErrors.invitados = 'Indica entre 10 y 5.000 invitados.';
   }
-
   if (nombre.length < 2) {
-    errors.push('Ingresa tu nombre de contacto.');
+    fieldErrors.contactoNombre = 'Ingresa tu nombre de contacto.';
   }
-
   const normalizedPhone = normalizeChileWhatsapp(telefono);
   if (!normalizedPhone) {
-    errors.push('Ingresa un celular chileno válido (ej: +56 9 1234 5678 o 912345678).');
+    fieldErrors.contactoTelefono = 'Ingresa un celular chileno válido (ej: +56 9 1234 5678).';
   }
 
-  if (errors.length > 0) {
-    return { valid: false, errors };
+  const errors = Object.values(fieldErrors).filter((v): v is string => Boolean(v));
+  if (errors.length > 0 || !normalizedPhone) {
+    return { valid: false, errors, fieldErrors };
   }
 
   return {
     valid: true,
     errors: [],
+    fieldErrors: {},
     dto: {
       tipoEvento: draft.tipoEvento,
       fecha,

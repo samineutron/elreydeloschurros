@@ -18,7 +18,7 @@ export default function MapOfflineFallback({ carros }: Props) {
           Abre la ruta directa en tu GPS
         </h3>
         <p class="text-sm text-ink/85">
-          El mapa interactivo no respondió, pero puedes abrir cada carro directamente en Google Maps o Waze.
+          Abre cada carro directo en Google Maps o Waze.
         </p>
       </div>
 

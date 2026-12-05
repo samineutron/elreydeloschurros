@@ -7,6 +7,8 @@ const content = await ritualRepository.getPageContent();
 ---
 
 <div id="hero-slot">
-  <HeroSection heroVideo={content.heroVideo} hero={content.hero} />
+  <HeroSection heroVideo={content.heroVideo} hero={content.hero}>
+    <slot name="churro-3d" slot="churro-3d" />
+  </HeroSection>
   <RitualSection header={content.ritualHeader} chapters={content.chapters} />
 </div>

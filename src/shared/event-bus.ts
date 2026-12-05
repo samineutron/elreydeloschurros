@@ -4,8 +4,10 @@ type EventHandler<K extends keyof AppEvents> = (payload: AppEvents[K]) => void;
 
 class TypedEventBus implements IEventBus {
   private listeners = new Map<keyof AppEvents, Set<Function>>();
+  private lastPayloads = new Map<keyof AppEvents, unknown>();
 
   emit<K extends keyof AppEvents>(event: K, payload: AppEvents[K]): void {
+    this.lastPayloads.set(event, payload);
     const handlers = this.listeners.get(event);
     if (handlers) {
       handlers.forEach((handler) => {
@@ -30,6 +32,10 @@ class TypedEventBus implements IEventBus {
         this.listeners.delete(event);
       }
     };
+  }
+
+  getLast<K extends keyof AppEvents>(event: K): AppEvents[K] | undefined {
+    return this.lastPayloads.get(event) as AppEvents[K] | undefined;
   }
 }
 

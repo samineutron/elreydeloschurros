@@ -1,6 +1,6 @@
 import { AlertTriangle, Radio, RefreshCw, ShoppingBag } from 'lucide-preact';
 import type { CarroDTO } from '../../../contracts/radar-carros.contract';
-import type { CarrosDataSource } from '../data/sheetsCarrosRepository';
+import type { CarrosDataSource } from '../../../contracts/store.contract';
 
 interface Props {
   openCount: number;
@@ -25,14 +25,14 @@ export default function RadarToolbar({
 }: Props) {
   return (
     <div class="space-y-3">
-      <div class="nb-card flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <span class="inline-flex items-center gap-1.5 rounded-full border-2 border-border-strong bg-accent px-3 py-1 font-mono text-xs font-bold uppercase text-on-accent">
+      <div class="nb-card-alt flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 font-mono text-xs font-bold tabular-nums text-on-accent">
             <Radio size={13} aria-hidden="true" />
-            {openCount}/{totalCount} carros abiertos
+            {openCount}/{totalCount} abiertos ahora
           </span>
-          <span class="font-mono text-xs font-bold text-ink/80">
-            Fuente: {source === 'sheets' ? 'Google Sheets en vivo' : 'Respaldo local'}
+          <span class="text-xs font-semibold text-ink/80">
+            {source === 'sheets' ? 'Sincronizado en vivo' : 'Ubicaciones guardadas'}
           </span>
         </div>
 
@@ -41,10 +41,10 @@ export default function RadarToolbar({
             <a
               href="#pedidos-eventos"
               onClick={onGoToOrder}
-              class="nb-btn bg-accent text-on-accent text-xs sm:text-sm"
+              class="nb-btn bg-accent text-xs text-on-accent sm:text-sm"
             >
               <ShoppingBag size={15} aria-hidden="true" />
-              Pedir en {selectedCarro.comuna}
+              Pedir en {selectedCarro.nombre}
             </a>
           )}
           <button
@@ -52,7 +52,7 @@ export default function RadarToolbar({
             onClick={onRefresh}
             disabled={refreshing}
             aria-label="Actualizar ubicaciones de carros"
-            class="nb-btn bg-surface-alt text-ink text-xs"
+            class="nb-btn bg-surface text-xs text-ink"
           >
             <RefreshCw size={14} class={refreshing ? 'animate-spin' : ''} aria-hidden="true" />
             {refreshing ? 'Actualizando' : 'Actualizar'}
@@ -63,7 +63,7 @@ export default function RadarToolbar({
       {notice && (
         <div
           role="status"
-          class="flex flex-wrap items-center gap-2 rounded-[var(--control-radius)] border-2 border-border-strong bg-surface-alt px-4 py-2.5 text-xs font-semibold text-ink shadow-[2px_2px_0px_var(--shadow-hard)]"
+          class="flex flex-wrap items-center gap-2 rounded-[var(--control-radius)] border-2 border-[var(--feedback-warn-border)] bg-[var(--feedback-warn-bg)] px-4 py-2.5 text-xs font-semibold text-ink"
         >
           <AlertTriangle size={16} aria-hidden="true" />
           <span>{notice}</span>

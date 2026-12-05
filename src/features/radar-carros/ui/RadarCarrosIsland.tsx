@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { CarroDTO } from '../../../contracts/radar-carros.contract';
+import { appStore } from '../../../shared/app-store';
 import { eventBus } from '../../../shared/event-bus';
-import { sheetsCarrosRepository, type CarrosDataSource } from '../data/sheetsCarrosRepository';
+import { useAppStore } from '../../../shared/use-app-store';
+import { sheetsCarrosRepository } from '../data/sheetsCarrosRepository';
 import {
   countOpenCarros,
   formatWhatsappDisplay,
-  getDefaultSelectedCarro,
   getEstadoMeta,
 } from '../logic/carrosLinks';
 import CarroCard from './CarroCard';
@@ -19,58 +20,37 @@ interface Props {
 
 export default function RadarCarrosIsland({ fallbackCarros }: Props) {
   const hasSheet = sheetsCarrosRepository.hasRemoteSheetConfigured();
-  const [carros, setCarros] = useState<CarroDTO[]>(fallbackCarros);
-  const [selectedId, setSelectedId] = useState<string | null>(
-    () => getDefaultSelectedCarro(fallbackCarros)?.id ?? null
-  );
+  const store = useAppStore();
+  const carros = store.carros.length > 0 ? store.carros : fallbackCarros;
+  const selectedId = store.selectedCarroId;
   const [focusTrigger, setFocusTrigger] = useState<number>(0);
-  const [source, setSource] = useState<CarrosDataSource>('fallback');
-  const [loading, setLoading] = useState<boolean>(hasSheet);
+  const [loading, setLoading] = useState<boolean>(hasSheet && store.carrosSource !== 'sheets');
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [notice, setNotice] = useState<string | null>(null);
-
-  const emitSelection = (carro: CarroDTO) => {
-    eventBus.emit('carros:carroSeleccionado', {
-      id: carro.id,
-      nombre: carro.nombre,
-      comuna: carro.comuna,
-      whatsappPhone: carro.whatsappPhone,
-    });
-  };
 
   const loadCarros = async (forceRefresh = false) => {
     if (forceRefresh) setRefreshing(true);
     else if (hasSheet) setLoading(true);
 
     const result = await sheetsCarrosRepository.getCarrosWithMeta(forceRefresh);
-    setCarros(result.carros);
-    setSource(result.source);
+    appStore.setCarros(result.carros, result.source);
     setNotice(result.errorMessage ?? null);
-    setSelectedId((prev) => {
-      if (prev && result.carros.some((c) => c.id === prev)) return prev;
-      return getDefaultSelectedCarro(result.carros)?.id ?? null;
-    });
-    eventBus.emit('carros:listaActualizada', {
-      carros: result.carros,
-      source: result.source,
-    });
     setLoading(false);
     setRefreshing(false);
   };
 
   useEffect(() => {
+    appStore.hydrateSession(fallbackCarros);
     loadCarros(false);
   }, []);
 
   const handleSelectCarro = (carro: CarroDTO) => {
-    setSelectedId(carro.id);
     setFocusTrigger((count) => count + 1);
-    emitSelection(carro);
+    appStore.selectCarro(carro.id, true);
   };
 
   const handleGoToOrder = () => {
-    const active = carros.find((c) => c.id === selectedId);
-    if (active) emitSelection(active);
+    if (selectedId) appStore.selectCarro(selectedId, true);
     eventBus.emit('pedidos:abrirResumen', { origen: 'radar' });
   };
 
@@ -83,7 +63,7 @@ export default function RadarCarrosIsland({ fallbackCarros }: Props) {
       <RadarToolbar
         openCount={countOpenCarros(carros)}
         totalCount={carros.length}
-        source={source}
+        source={store.carrosSource}
         selectedCarro={selectedCarro}
         refreshing={refreshing}
         notice={notice}
@@ -100,12 +80,12 @@ export default function RadarCarrosIsland({ fallbackCarros }: Props) {
             onSelectCarro={handleSelectCarro}
           />
           {selectedCarro && (
-            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-[var(--control-radius)] border-2 border-border-strong bg-surface px-4 py-2.5 text-xs text-ink shadow-[3px_3px_0px_var(--shadow-hard)]">
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-[var(--control-radius)] border-2 border-border-strong bg-surface-alt px-4 py-3 text-xs text-ink">
               <span class="font-semibold">
-                Activo: <strong>{selectedCarro.nombre}</strong> ({getEstadoMeta(selectedCarro.estado).shortLabel})
+                Seleccionado: <strong>{selectedCarro.nombre}</strong> ({getEstadoMeta(selectedCarro.estado).shortLabel})
               </span>
               <span class="font-mono font-bold tabular-nums">
-                WhatsApp directo: {formatWhatsappDisplay(selectedCarro.whatsappPhone)}
+                WhatsApp: {formatWhatsappDisplay(selectedCarro.whatsappPhone)}
               </span>
             </div>
           )}

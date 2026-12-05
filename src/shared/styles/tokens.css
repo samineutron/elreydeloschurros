@@ -22,7 +22,7 @@
 }
 
 :root {
-  /* Paleta Maestra Única (edita estos colores para ajustar toda la marca) */
+  /* Paleta Maestra Única */
   --brand-cafe: #2C1508;
   --brand-cafe-soft: #4A2511;
   --brand-mostaza: #F39815;
@@ -37,8 +37,9 @@
   --section-muted: rgba(44, 21, 8, 0.88);
   --section-border: var(--brand-cafe);
   --section-shadow: var(--brand-cafe);
+  --focus-ring: var(--brand-cafe);
 
-  /* Tokens Semánticos de Tarjetas, Inputs y Controles */
+  /* Tokens Semánticos de Superficies y Controles */
   --bg-primary: var(--brand-crema-light);
   --bg-surface: var(--brand-crema);
   --bg-surface-alt: var(--brand-crema-light);
@@ -54,13 +55,22 @@
   --control-radius: 10px;
   --border-width: 2.5px;
   --shadow-offset: 4px 4px 0px;
-  --video-overlay: linear-gradient(180deg, rgba(44, 21, 8, 0.2), rgba(44, 21, 8, 0.65));
+  --video-overlay: linear-gradient(180deg, rgba(44, 21, 8, 0.25), rgba(44, 21, 8, 0.72));
+  --hero-scrim: linear-gradient(108deg, rgba(44, 21, 8, 0.9) 0%, rgba(44, 21, 8, 0.72) 52%, rgba(44, 21, 8, 0.44) 100%);
+  --hero-stage-bg: rgba(44, 21, 8, 0.62);
+
+  /* Estados operativos y feedback accesible */
   --state-open: #15803D;
   --state-prep: #B45309;
   --state-closed: #991B1B;
-  --logo-mostaza-display: block;
-  --logo-cafe-display: none;
-  --logo-crema-display: none;
+  --feedback-error-bg: #FDE8E8;
+  --feedback-error-border: #991B1B;
+  --feedback-error-ink: #7F1D1D;
+  --feedback-warn-bg: #FEF3C7;
+  --feedback-warn-border: #B45309;
+  --feedback-ok-bg: #DCFCE7;
+  --feedback-ok-border: #15803D;
+  --feedback-ok-ink: #14532D;
 }
 
 [data-band="mostaza"] {
@@ -69,6 +79,7 @@
   --section-muted: rgba(44, 21, 8, 0.88);
   --section-border: var(--brand-cafe);
   --section-shadow: var(--brand-cafe);
+  --focus-ring: var(--brand-cafe);
   --bg-surface: var(--brand-crema);
   --bg-surface-alt: var(--brand-crema-light);
 }
@@ -79,72 +90,18 @@
   --section-muted: rgba(255, 248, 231, 0.88);
   --section-border: var(--brand-mostaza-soft);
   --section-shadow: var(--brand-shadow-dark);
+  --focus-ring: var(--brand-mostaza);
   --bg-surface: var(--brand-crema);
   --bg-surface-alt: var(--brand-crema-light);
-  --logo-mostaza-display: none;
-  --logo-crema-display: block;
 }
 
 [data-band="crema"] {
   --section-bg: var(--brand-crema);
   --section-ink: var(--brand-cafe);
-  --section-muted: rgba(44, 21, 8, 0.86);
+  --section-muted: rgba(44, 21, 8, 0.88);
   --section-border: var(--brand-cafe);
   --section-shadow: var(--brand-cafe);
+  --focus-ring: var(--brand-cafe);
   --bg-surface: var(--brand-crema-light);
   --bg-surface-alt: var(--brand-crema);
-}
-
-html {
-  scroll-behavior: smooth;
-  font-family: var(--font-sans);
-  background-color: var(--brand-cafe);
-  color: var(--text-primary);
-}
-
-@layer components {
-  .nb-card {
-    background-color: var(--bg-surface);
-    color: var(--text-primary);
-    border: var(--border-width) solid var(--section-border);
-    border-radius: var(--surface-radius);
-    box-shadow: var(--shadow-offset) var(--section-shadow);
-  }
-
-  .nb-card-alt {
-    background-color: var(--bg-surface-alt);
-    color: var(--text-primary);
-    border: var(--border-width) solid var(--section-border);
-    border-radius: var(--surface-radius);
-    box-shadow: var(--shadow-offset) var(--section-shadow);
-  }
-
-  .nb-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 44px;
-    min-width: 44px;
-    padding: 0.625rem 1.25rem;
-    font-family: var(--font-display);
-    font-weight: 800;
-    border: var(--border-width) solid var(--border-strong);
-    border-radius: var(--control-radius);
-    box-shadow: var(--shadow-offset) var(--shadow-hard);
-    transition: transform 140ms ease, box-shadow 140ms ease;
-    cursor: pointer;
-  }
-
-  .nb-btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--shadow-hard); }
-  .nb-btn:active { transform: translate(4px, 4px); box-shadow: 0px 0px 0px var(--shadow-hard); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
 }

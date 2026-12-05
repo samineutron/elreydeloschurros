@@ -1,9 +1,11 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseSheetsPayload } from '../src/features/radar-carros/logic/carrosParsing.ts';
-import { validateCarrosList } from '../src/features/radar-carros/logic/carrosValidator.ts';
-import { normalizePublicSheetUrl } from '../src/features/radar-carros/logic/sheetsUrlNormalizer.ts';
+import {
+  normalizePublicSheetUrl,
+  parseSheetsPayload,
+  validateCarrosList,
+} from '../src/features/radar-carros/sync.ts';
 
 const ROOT_DIR = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const ENV_PATH = resolve(ROOT_DIR, '.env');

@@ -4,32 +4,18 @@ import type {
   ProductoChurroDTO,
   SaborCategoria,
 } from '../../../contracts/vitrina-sabores.contract';
-import { buildChurroVariant, formatClp } from '../../../shared/formatters';
+import {
+  buildChurroVariant,
+  CHISPITAS_OPTIONS,
+  formatClp,
+} from '../../../shared/domain/churros';
 
-export { formatClp };
+export { CHISPITAS_OPTIONS as CHISPITAS_OPCIONES, formatClp };
 
-export interface CategoriaOption {
-  id: SaborCategoria;
-  label: string;
-}
-
-export interface ChispitasChoice {
-  id: OpcionChispitas;
-  label: string;
-  shortLabel: string;
-}
-
-export const CATEGORIAS_VITRINA: readonly CategoriaOption[] = [
-  { id: 'todos', label: 'Todos' },
-  { id: 'espanoles', label: 'Españoles' },
-  { id: 'rellenos', label: 'Rellenos' },
-];
-
-export const CHISPITAS_OPCIONES: readonly ChispitasChoice[] = [
-  { id: 'sin-chispitas', label: 'Sin chispitas', shortLabel: 'Sin' },
-  { id: 'colores', label: 'Chispitas de colores', shortLabel: 'Colores' },
-  { id: 'chocolate', label: 'Chispitas de chocolate', shortLabel: 'Chocolate' },
-];
+const CATEGORIA_LABELS: Record<Exclude<SaborCategoria, 'todos'>, string> = {
+  espanoles: 'Españoles',
+  rellenos: 'Rellenos',
+};
 
 export const BENTO_SPAN_CLASSES = [
   'lg:col-span-12',
@@ -41,33 +27,13 @@ export const BENTO_SPAN_CLASSES = [
 export type BentoSpanClass = (typeof BENTO_SPAN_CLASSES)[number];
 
 export function getCategoriaLabel(categoria: SaborCategoria): string {
-  const match = CATEGORIAS_VITRINA.find((item) => item.id === categoria);
-  return match ? match.label : 'Españoles';
+  if (categoria === 'todos') return 'Todos';
+  return CATEGORIA_LABELS[categoria] ?? 'Españoles';
 }
 
-export function filterProductosByCategoria(
-  productos: readonly ProductoChurroDTO[],
-  categoria: SaborCategoria
-): ProductoChurroDTO[] {
-  if (categoria === 'todos') return [...productos];
-  return productos.filter((producto) => producto.categoria === categoria);
-}
-
-export function countByCategoria(
-  productos: readonly ProductoChurroDTO[]
-): Record<SaborCategoria, number> {
-  const counts: Record<SaborCategoria, number> = {
-    todos: productos.length,
-    espanoles: 0,
-    rellenos: 0,
-  };
-  for (const item of productos) {
-    counts[item.categoria] += 1;
-  }
-  return counts;
-}
-
-export function hasProductVideo(producto: Pick<ProductoChurroDTO, 'videoWebm' | 'videoMp4'>): boolean {
+export function hasProductVideo(
+  producto: Pick<ProductoChurroDTO, 'videoWebm' | 'videoMp4'>
+): boolean {
   return Boolean(producto.videoWebm?.trim() || producto.videoMp4?.trim());
 }
 

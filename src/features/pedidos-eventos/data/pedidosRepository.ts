@@ -3,7 +3,7 @@ import type { ProductoChurroDTO } from '../../../contracts/vitrina-sabores.contr
 import carrosRaw from '../../../data/carros.json';
 import saboresRaw from '../../../data/sabores.json';
 import negocioRaw from '../../../data/negocio.json';
-import { normalizeChileWhatsapp } from '../logic/whatsappFormatter';
+import { normalizeChileWhatsapp } from '../../../shared/domain/whatsapp';
 
 export interface PedidosBootstrapData {
   carros: CarroDTO[];
@@ -21,9 +21,7 @@ function getValidCarros(): CarroDTO[] {
 
 function getQuickAddProductos(): ProductoChurroDTO[] {
   if (!Array.isArray(saboresRaw)) return [];
-  const all = saboresRaw as ProductoChurroDTO[];
-  const featured = all.filter((item) => item.destacado);
-  return (featured.length > 0 ? featured : all).slice(0, 3);
+  return (saboresRaw as ProductoChurroDTO[]).slice(0, 4);
 }
 
 class JsonPedidosRepository {

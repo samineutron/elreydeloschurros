@@ -1,43 +1,25 @@
-# Astro Starter Kit: Minimal
+# El Rey de los Churros
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Landing inmersiva en **Astro + Preact + Tailwind CSS v4 + Three.js + Leaflet** para **El Rey de los Churros (Chile)**. Exhibe un churro 3D interactivo, el ritual de preparación, la vitrina de sabores en CLP, el radar de carros en vivo vía Google Sheets y los flujos de pedido anticipado (enrutado al WhatsApp individual de cada carro) y cotización de eventos.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Comandos
 
-## 🚀 Project Structure
+| Comando | Descripción |
+| :--- | :--- |
+| `npm run dev` | Inicia el servidor de desarrollo en `localhost:4321` |
+| `npm run build` | Compila el sitio estático de producción en `./dist/` |
+| `npm run preview` | Previsualiza el build de producción |
+| `npm run sync:carros` | Sincroniza manualmente `src/data/carros.json` desde `PUBLIC_CARROS_SHEET_URL` |
+| `npm run check` | Ejecuta validación de tipos TypeScript (`tsc --noEmit`) |
+| `npm run verify:rules` | Verifica límite `<= 150` líneas, tokens semánticos y aislamiento entre módulos |
+| `npm test` | Ejecuta la suite de pruebas unitarias (`tests/*.test.mjs`) |
 
-Inside of your Astro project, you'll see the following folders and files:
+## Arquitectura
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- `src/contracts/`: Contratos TypeScript públicos de eventos, store y módulos.
+- `src/shared/domain/`: Reglas compartidas de dominio (teléfono WhatsApp Chile, variantes/chispitas, estados de carro, CLP).
+- `src/shared/app-store.ts` y `event-bus.ts`: Estado reactivo compartido y bus tipado para islas Astro.
+- `src/shared/styles/`: Tokens semánticos (`tokens.css`) y superficies/accesibilidad base (`base.css`).
+- `src/features/<modulo>/`: Módulos aislados (`churro-3d`, `hero-scrollytelling`, `vitrina-sabores`, `radar-carros`, `pedidos-eventos`) con `ui/`, `logic/`, `data/` e `index.ts`.
+- `src/data/`: Catálogo, textos del ritual, configuración del negocio y respaldo de los 4 carros en JSON.
+- `docs/`: Documentación maestra y micro-PRDs en [docs/00-INDEX.md](docs/00-INDEX.md).

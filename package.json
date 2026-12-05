@@ -7,13 +7,12 @@
   },
   "scripts": {
     "sync:carros": "node --import ./tests/ts-loader.mjs scripts/sync-carros.mjs",
-    "predev": "npm run sync:carros",
     "dev": "astro dev",
-    "prebuild": "npm run sync:carros",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
     "check": "tsc --noEmit",
+    "verify:rules": "node scripts/verify-rules.mjs",
     "test": "node --import ./tests/ts-loader.mjs --test tests/*.test.mjs"
   },
   "dependencies": {

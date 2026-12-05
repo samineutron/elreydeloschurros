@@ -19,7 +19,7 @@ function nextSeed(seed: number): number {
 }
 
 function createDoughTextures(): { colorMap: THREE.CanvasTexture; bumpMap: THREE.CanvasTexture } {
-  const size = 256;
+  const size = 512;
   const colorCanvas = document.createElement('canvas');
   const bumpCanvas = document.createElement('canvas');
   colorCanvas.width = bumpCanvas.width = size;
@@ -28,43 +28,43 @@ function createDoughTextures(): { colorMap: THREE.CanvasTexture; bumpMap: THREE.
   const bCtx = bumpCanvas.getContext('2d')!;
 
   const grad = cCtx.createLinearGradient(0, 0, size, size);
-  grad.addColorStop(0, 'hsl(35, 90%, 47%)');
-  grad.addColorStop(0.5, 'hsl(29, 86%, 39%)');
-  grad.addColorStop(1, 'hsl(34, 88%, 45%)');
+  grad.addColorStop(0, 'hsl(34, 88%, 45%)');
+  grad.addColorStop(0.5, 'hsl(28, 84%, 36%)');
+  grad.addColorStop(1, 'hsl(33, 86%, 43%)');
   cCtx.fillStyle = grad;
   cCtx.fillRect(0, 0, size, size);
-  bCtx.fillStyle = 'hsl(0, 0%, 46%)';
+  bCtx.fillStyle = 'hsl(0, 0%, 48%)';
   bCtx.fillRect(0, 0, size, size);
 
   let seed = 42019;
-  for (let i = 0; i < 650; i++) {
+  for (let i = 0; i < 950; i++) {
     seed = nextSeed(seed);
     const x = (seed % 1000) * 0.001 * size;
     seed = nextSeed(seed);
     const y = (seed % 1000) * 0.001 * size;
     seed = nextSeed(seed);
-    const radius = 1.5 + (seed % 100) * 0.04;
+    const radius = 2 + (seed % 100) * 0.06;
 
-    cCtx.fillStyle = i % 3 === 0 ? 'hsla(22, 82%, 25%, 0.24)' : 'hsla(40, 94%, 58%, 0.2)';
+    cCtx.fillStyle = i % 3 === 0 ? 'hsla(21, 82%, 23%, 0.25)' : 'hsla(39, 94%, 56%, 0.19)';
     cCtx.beginPath();
     cCtx.arc(x, y, radius, 0, Math.PI * 2);
     cCtx.fill();
 
-    bCtx.fillStyle = i % 2 === 0 ? 'hsla(0, 0%, 62%, 0.35)' : 'hsla(0, 0%, 34%, 0.35)';
+    bCtx.fillStyle = i % 2 === 0 ? 'hsla(0, 0%, 66%, 0.34)' : 'hsla(0, 0%, 30%, 0.34)';
     bCtx.beginPath();
     bCtx.arc(x, y, radius, 0, Math.PI * 2);
     bCtx.fill();
   }
 
-  for (let i = 0; i < 420; i++) {
+  for (let i = 0; i < 620; i++) {
     seed = nextSeed(seed);
     const x = (seed % 1000) * 0.001 * size;
     seed = nextSeed(seed);
     const y = (seed % 1000) * 0.001 * size;
     cCtx.fillStyle = 'hsla(45, 100%, 96%, 0.88)';
-    cCtx.fillRect(x, y, 1.8, 1.8);
-    bCtx.fillStyle = 'hsla(0, 0%, 96%, 0.92)';
-    bCtx.fillRect(x, y, 2, 2);
+    cCtx.fillRect(x, y, 2.2, 2.2);
+    bCtx.fillStyle = 'hsla(0, 0%, 96%, 0.9)';
+    bCtx.fillRect(x, y, 2.4, 2.4);
   }
 
   const colorMap = new THREE.CanvasTexture(colorCanvas);
@@ -80,16 +80,16 @@ function createDoughTextures(): { colorMap: THREE.CanvasTexture; bumpMap: THREE.
 export function createChurroMaterials(initialTopping: ChurroTopping): ChurroMaterialBundle {
   const { colorMap, bumpMap } = createDoughTextures();
   const dough = new THREE.MeshStandardMaterial({
-    map: colorMap, bumpMap, bumpScale: 0.032, roughnessMap: bumpMap, roughness: 0.45, metalness: 0.05,
+    map: colorMap, bumpMap, bumpScale: 0.038, roughnessMap: bumpMap, roughness: 0.44, metalness: 0.04,
   });
   const filling = new THREE.MeshStandardMaterial({
-    color: 0xb05a1e, roughness: 0.36, metalness: 0.02,
+    color: 0xa8531b, roughness: 0.24, metalness: 0.06,
   });
   const sugar = new THREE.PointsMaterial({
     color: 0xfffaf0, size: 0.036, transparent: true, opacity: 0.96, sizeAttenuation: true,
   });
   const sprinkle = new THREE.MeshStandardMaterial({
-    color: 0xffffff, roughness: 0.42, metalness: 0.05,
+    color: 0xffffff, roughness: 0.38, metalness: 0.04,
   });
 
   const applyTopping = (topping: ChurroTopping) => {
@@ -102,21 +102,21 @@ export function createChurroMaterials(initialTopping: ChurroTopping): ChurroMate
     }
     filling.visible = true;
     dough.color.setHex(0xfff1d4);
-    sugar.opacity = 0.32;
+    sugar.opacity = 0.3;
     sugar.size = 0.022;
     if (topping === 'manjar') {
-      filling.color.setHex(0xb05a1e);
-      filling.emissive.setHex(0x2a1003);
-      filling.emissiveIntensity = 0.14;
+      filling.color.setHex(0xb45c1e);
+      filling.emissive.setHex(0x2e1204);
+      filling.emissiveIntensity = 0.16;
     } else {
-      filling.color.setHex(0x452211);
-      filling.emissive.setHex(0x180903);
-      filling.emissiveIntensity = 0.12;
+      filling.color.setHex(0x3e1d0d);
+      filling.emissive.setHex(0x160702);
+      filling.emissiveIntensity = 0.14;
     }
   };
 
   const applyChispitas = (mesh: THREE.InstancedMesh, chispitas: ChurroChispitas, topping: ChurroTopping) => {
-    if (topping === 'azucar-flor' || chispitas === 'ninguna') {
+    if (topping === 'azucar-flor' || chispitas === 'sin-chispitas') {
       mesh.visible = false;
       return;
     }

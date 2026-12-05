@@ -16,9 +16,7 @@ const EVENT_TYPES: CotizacionEventoDTO['tipoEvento'][] = [
 export default function EventoTypeSelector({ value, onChange }: Props) {
   return (
     <fieldset class="min-w-0 space-y-2">
-      <legend class="font-mono text-xs font-bold uppercase text-accent">
-        Tipo de evento *
-      </legend>
+      <legend class="text-xs font-bold text-ink">Tipo de evento *</legend>
       <div class="grid grid-cols-2 gap-2">
         {EVENT_TYPES.map((tipo) => {
           const active = value === tipo;
@@ -28,10 +26,10 @@ export default function EventoTypeSelector({ value, onChange }: Props) {
               type="button"
               aria-pressed={active}
               onClick={() => onChange(tipo)}
-              class={`min-h-[44px] rounded-[var(--control-radius)] border-2 border-border-strong px-3 py-2 font-mono text-xs font-bold transition-transform ${
+              class={`min-h-[44px] cursor-pointer rounded-[var(--control-radius)] border-2 border-border-strong px-3 py-2 text-xs font-bold transition-colors ${
                 active
                   ? 'bg-accent text-on-accent shadow-[3px_3px_0px_var(--shadow-hard)]'
-                  : 'bg-primary text-ink hover:-translate-y-0.5'
+                  : 'bg-primary text-ink hover:bg-surface-alt'
               }`}
             >
               {TIPO_EVENTO_LABELS[tipo]}

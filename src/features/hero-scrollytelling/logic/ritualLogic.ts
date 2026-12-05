@@ -11,20 +11,20 @@ export interface ToppingPresentation {
 const TOPPING_MAP: Record<ChurroTopping, ToppingPresentation> = {
   'azucar-flor': {
     topping: 'azucar-flor',
-    label: 'Español · Azúcar flor',
-    sensoryNote: 'Espolvoreado tibio con azúcar flor',
+    label: 'Español con azúcar flor',
+    sensoryNote: 'Espolvoreado tibio recién salido del aceite',
     linkedStep: '02',
   },
   manjar: {
     topping: 'manjar',
     label: 'Relleno Manjar',
-    sensoryNote: 'Churro grande relleno sólo con manjar',
+    sensoryNote: 'Churro grande relleno con manjar chileno',
     linkedStep: '03',
   },
   nutella: {
     topping: 'nutella',
     label: 'Relleno Nutella',
-    sensoryNote: 'Churro grande relleno con Nutella',
+    sensoryNote: 'Churro grande relleno con Nutella cremosa',
     linkedStep: '03',
   },
 };
@@ -46,15 +46,15 @@ export function isPanoramicChapter(index: number, total: number): boolean {
 
 export function getToppingPresentation(
   topping: ChurroTopping,
-  chispitas: ChurroChispitas = 'ninguna'
+  chispitas: ChurroChispitas = 'sin-chispitas'
 ): ToppingPresentation {
   const base = TOPPING_MAP[topping] ?? TOPPING_MAP['azucar-flor'];
-  if (topping === 'azucar-flor' || chispitas === 'ninguna') return base;
-  const extra = chispitas === 'colores' ? 'Chispitas de colores' : 'Chispitas de chocolate';
+  if (topping === 'azucar-flor' || chispitas === 'sin-chispitas') return base;
+  const extra = chispitas === 'colores' ? 'chispitas de colores' : 'chispitas de chocolate';
   return {
     ...base,
-    label: `${base.label} + ${extra}`,
-    sensoryNote: `${base.sensoryNote} con ${extra.toLowerCase()}`,
+    label: `${base.label} con ${extra}`,
+    sensoryNote: `${base.sensoryNote} y ${extra}`,
   };
 }
 

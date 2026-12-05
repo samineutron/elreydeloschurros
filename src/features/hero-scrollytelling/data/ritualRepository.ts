@@ -39,18 +39,18 @@ export interface HeroPageContent {
 const DEFAULT_HERO: HeroCopyDTO = {
   badge: 'El Rey de los Churros ® Chile',
   headline: 'Crujientes por fuera, tibios por dentro.',
-  description: 'Churros españoles recién fritos con azúcar flor y churros grandes rellenos con manjar o Nutella en nuestros carros.',
+  description: 'Churros españoles con azúcar flor y rellenos con manjar o Nutella.',
   primaryCta: { label: 'Ver ubicaciones', href: '#radar-carros' },
-  secondaryCta: { label: 'Cotizar evento', href: '#pedidos-eventos' },
-  scrollHint: 'Desliza y descubre el ritual',
-  stageLabel: 'Churro 3D interactivo · Gira o elige versión',
+  secondaryCta: { label: 'Ver sabores y precios', href: '#sabores' },
+  scrollHint: 'Ver cómo nacen',
+  stageLabel: 'Arrastra para girar',
 };
 
 const DEFAULT_RITUAL_HEADER: RitualHeaderDTO = {
-  eyebrow: 'Scrollytelling en 3 tiempos',
+  eyebrow: '',
   title: 'El Ritual del Churro',
-  subtitle: 'Tres pasos desde la masa recién frita hasta el azúcar flor o relleno con manjar y Nutella.',
-  nextCtaLabel: 'Explorar vitrina de sabores',
+  subtitle: 'Cada tanda se fríe al momento en nuestros carros.',
+  nextCtaLabel: 'Ver sabores',
   nextCtaHref: '#sabores',
 };
 

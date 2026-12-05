@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { ChurroCanvas } from '../features/churro-3d/index';
 import { HeroScrollytelling } from '../features/hero-scrollytelling/index';
 import { VitrinaSabores } from '../features/vitrina-sabores/index';
 import { RadarCarros } from '../features/radar-carros/index';
@@ -7,8 +8,10 @@ import { PedidosEventos } from '../features/pedidos-eventos/index';
 ---
 
 <BaseLayout>
-  <!-- SLOT 1 & 2: hero-scrollytelling + churro-3d -->
-  <HeroScrollytelling />
+  <!-- SLOT 1 & 2: hero-scrollytelling + churro-3d (DIP via slot) -->
+  <HeroScrollytelling>
+    <ChurroCanvas slot="churro-3d" client:visible />
+  </HeroScrollytelling>
 
   <!-- SLOT 3: vitrina-sabores -->
   <VitrinaSabores />

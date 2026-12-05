@@ -20,19 +20,19 @@ export default function PedidoItemsList({ items, onAdjustQty, onRemoveItem }: Pr
           <div
             key={item.productoId}
             role="listitem"
-            class="space-y-2 rounded-[var(--control-radius)] border-2 border-border-strong bg-primary p-3"
+            class="space-y-2.5 rounded-[var(--control-radius)] border-2 border-border-strong bg-primary p-3"
           >
             <div class="flex items-start justify-between gap-2">
-              <p class="min-w-0 flex-1 font-display text-sm leading-snug font-extrabold text-ink">
+              <p class="min-w-0 flex-1 pt-1 font-display text-sm leading-snug font-extrabold text-ink">
                 {item.nombre}
               </p>
               <button
                 type="button"
                 onClick={() => onRemoveItem(item.productoId)}
                 aria-label={`Eliminar ${item.nombre}`}
-                class="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--control-radius)] text-ink/70 transition-colors hover:bg-surface hover:text-ink"
+                class="flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-[var(--control-radius)] text-ink/80 transition-colors hover:bg-surface hover:text-ink"
               >
-                <Trash2 size={15} aria-hidden="true" />
+                <Trash2 size={17} aria-hidden="true" />
               </button>
             </div>
 
@@ -42,31 +42,31 @@ export default function PedidoItemsList({ items, onAdjustQty, onRemoveItem }: Pr
                   {formatClp(subtotal)}
                 </p>
                 {item.cantidad > 1 && (
-                  <p class="font-mono text-[11px] tabular-nums text-ink/75">
+                  <p class="font-mono text-xs tabular-nums text-ink/80">
                     {item.cantidad} × {formatClp(item.precioUnitario)}
                   </p>
                 )}
               </div>
 
-              <div class="inline-flex h-9 shrink-0 items-center overflow-hidden rounded-[var(--control-radius)] border-2 border-border-strong bg-surface shadow-[2px_2px_0px_var(--shadow-hard)]">
+              <div class="inline-flex h-11 shrink-0 items-center overflow-hidden rounded-[var(--control-radius)] border-2 border-border-strong bg-surface shadow-[2px_2px_0px_var(--shadow-hard)]">
                 <button
                   type="button"
                   onClick={() => onAdjustQty(item.productoId, -1)}
                   aria-label={`Restar ${item.nombre}`}
-                  class="flex h-full w-9 cursor-pointer items-center justify-center text-ink transition-colors hover:bg-primary"
+                  class="flex h-11 w-11 cursor-pointer items-center justify-center text-ink transition-colors hover:bg-primary"
                 >
-                  <Minus size={14} aria-hidden="true" />
+                  <Minus size={15} aria-hidden="true" />
                 </button>
-                <span class="min-w-[2rem] border-x-2 border-border-strong bg-primary px-1.5 text-center font-mono text-xs leading-9 font-extrabold tabular-nums text-ink">
+                <span class="min-w-[2.25rem] border-x-2 border-border-strong bg-primary px-1.5 text-center font-mono text-xs leading-[44px] font-extrabold tabular-nums text-ink">
                   {item.cantidad}
                 </span>
                 <button
                   type="button"
                   onClick={() => onAdjustQty(item.productoId, 1)}
                   aria-label={`Sumar ${item.nombre}`}
-                  class="flex h-full w-9 cursor-pointer items-center justify-center bg-accent text-on-accent transition-opacity hover:opacity-90"
+                  class="flex h-11 w-11 cursor-pointer items-center justify-center bg-accent text-on-accent transition-opacity hover:opacity-90"
                 >
-                  <Plus size={14} aria-hidden="true" />
+                  <Plus size={15} aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -75,7 +75,7 @@ export default function PedidoItemsList({ items, onAdjustQty, onRemoveItem }: Pr
       })}
 
       <div class="flex items-center justify-between rounded-[var(--control-radius)] border-2 border-border-strong bg-surface-alt px-4 py-3 text-ink">
-        <span class="font-mono text-xs font-bold uppercase">Total estimado</span>
+        <span class="text-xs font-bold">Total estimado</span>
         <span class="font-mono text-xl font-extrabold tabular-nums">
           {formatClp(totalClp)}
         </span>

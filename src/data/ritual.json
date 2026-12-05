@@ -8,23 +8,23 @@
   "hero": {
     "badge": "El Rey de los Churros ® Chile",
     "headline": "Crujientes por fuera, tibios por dentro.",
-    "description": "Churros españoles recién fritos con azúcar flor (½ docena y docena) y churros grandes rellenos de manjar o Nutella con chispitas en nuestros carros.",
+    "description": "Churros españoles con azúcar flor y rellenos con manjar o Nutella.",
     "primaryCta": {
       "label": "Ver ubicaciones",
       "href": "#radar-carros"
     },
     "secondaryCta": {
-      "label": "Cotizar evento",
-      "href": "#pedidos-eventos"
+      "label": "Ver sabores y precios",
+      "href": "#sabores"
     },
-    "scrollHint": "Desliza y descubre el ritual",
-    "stageLabel": "Churro 3D interactivo · Gira o elige versión"
+    "scrollHint": "Ver cómo nacen",
+    "stageLabel": "Arrastra para girar"
   },
   "ritualHeader": {
-    "eyebrow": "Scrollytelling en 3 tiempos",
+    "eyebrow": "",
     "title": "El Ritual del Churro",
-    "subtitle": "Cada tanda nace al momento: masa fresca recién frita, azúcar flor o churros grandes rellenos de manjar o Nutella.",
-    "nextCtaLabel": "Explorar vitrina de sabores",
+    "subtitle": "Cada tanda se fríe al momento en nuestros carros.",
+    "nextCtaLabel": "Ver sabores",
     "nextCtaHref": "#sabores"
   },
   "chapters": [
@@ -32,7 +32,7 @@
       "id": "masa-recien-frita",
       "step": "01",
       "title": "Masa recién frita",
-      "description": "Preparamos y freímos cada tanda al momento para lograr estrías doradas y crocancia perfecta.",
+      "description": "Estrías doradas y crocancia al instante.",
       "videoWebm": "",
       "videoMp4": "",
       "posterWebp": "/images/ritual/ritual-1.webp"
@@ -41,7 +41,7 @@
       "id": "azucar-flor",
       "step": "02",
       "title": "Lluvia de azúcar flor",
-      "description": "Aún humeantes, nuestros churros españoles (6 o 12 unidades) reciben una lluvia fina de azúcar flor.",
+      "description": "Tibia y fina en 6 o 12 unidades.",
       "videoWebm": "",
       "videoMp4": "",
       "posterWebp": "/images/ritual/ritual-2.webp"
@@ -50,7 +50,7 @@
       "id": "rellenos-y-chispitas",
       "step": "03",
       "title": "Rellenos con manjar o Nutella",
-      "description": "Churros más grandes y gruesos rellenos sólo con manjar o Nutella, con chispitas de colores o de chocolate gratis a elección.",
+      "description": "Churro grande con manjar o Nutella y chispitas gratis.",
       "videoWebm": "",
       "videoMp4": "",
       "posterWebp": "/images/ritual/ritual-3.webp"

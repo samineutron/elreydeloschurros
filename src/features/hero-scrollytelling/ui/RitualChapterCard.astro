@@ -33,13 +33,12 @@ const stepBadge = formatStepLabel(chapter.step, total);
   id={`ritual-${chapter.id}`}
   class:list={[
     spanClass,
-    'data-[chapter-active=true]:-translate-y-1',
+    'transition-transform duration-300 data-[chapter-active=true]:-translate-y-1',
   ]}
 >
-  <Reveal delay={index * 90} class="h-full">
+  <Reveal delay={index * 80} class="h-full">
     <SurfaceCard
       as="div"
-      interactive={true}
       class:list={[
         'h-full overflow-hidden p-4 sm:p-5',
         panoramic ? 'grid items-center gap-5 lg:grid-cols-12' : 'flex flex-col gap-4',
@@ -63,36 +62,29 @@ const stepBadge = formatStepLabel(chapter.step, total);
           />
         ) : (
           <div class="relative flex h-full w-full flex-col items-center justify-center bg-primary p-4 text-center">
-            <div class="relative z-10 flex flex-col items-center gap-2 rounded-[var(--control-radius)] border-2 border-border-strong bg-surface/90 px-4 py-3">
-              <BrandLogo variant="mostaza" size="sm" />
-              <span class="font-mono text-[11px] font-bold uppercase text-ink">
-                Preparación artesanal
-              </span>
-            </div>
+            <BrandLogo variant="mostaza" size="sm" />
+            <span class="mt-2 text-xs font-bold text-ink">Preparación artesanal</span>
           </div>
         )}
 
-        <span class="pointer-events-none absolute top-3 left-3 z-10 rounded-[var(--control-radius)] border-2 border-border-strong bg-accent px-2.5 py-1 font-mono text-xs font-bold text-on-accent shadow-[2px_2px_0px_var(--shadow-hard)]">
+        <span class="pointer-events-none absolute top-3 left-3 z-10 rounded-[var(--control-radius)] border-2 border-border-strong bg-accent px-2.5 py-1 font-mono text-xs font-bold tabular-nums text-on-accent">
           {stepBadge}
         </span>
       </div>
 
       <div class:list={['flex flex-1 flex-col justify-between gap-4', panoramic ? 'lg:col-span-5' : '']}>
-        <div class="space-y-2.5">
-          <p class="font-mono text-xs font-bold uppercase tracking-wider text-ink/75">
-            Paso {chapter.step}
-          </p>
+        <div class="space-y-2">
           <h3 class="font-display text-2xl leading-tight font-extrabold tracking-tight text-ink sm:text-3xl">
             {chapter.title}
           </h3>
-          <p class="text-sm leading-relaxed text-ink/90 sm:text-base">
+          <p class="max-w-[55ch] text-sm leading-relaxed text-ink/90 sm:text-base">
             {chapter.description}
           </p>
         </div>
 
         {panoramic && nextCtaLabel && nextCtaHref && (
           <div class="pt-1">
-            <a href={nextCtaHref} class="nb-btn bg-accent text-on-accent text-sm">
+            <a href={nextCtaHref} class="nb-btn bg-accent text-sm text-on-accent">
               {nextCtaLabel}
             </a>
           </div>

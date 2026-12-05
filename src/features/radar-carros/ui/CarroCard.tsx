@@ -21,25 +21,25 @@ export default function CarroCard({ carro, isSelected, onSelect }: Props) {
   return (
     <article
       role="listitem"
-      class={`${isSelected ? 'nb-card-alt' : 'nb-card'} flex flex-col gap-3 p-4 transition-transform duration-150 ${
-        isSelected ? '-translate-y-0.5' : 'hover:-translate-y-0.5'
-      }`}
+      class={`${
+        isSelected
+          ? 'nb-card-alt ring-2 ring-border-strong'
+          : 'rounded-[var(--surface-radius)] border-2 border-border-strong/75 bg-surface hover:border-border-strong'
+      } flex flex-col gap-3 p-4 transition-colors duration-150`}
       data-carro-id={carro.id}
       data-selected={isSelected ? 'true' : 'false'}
     >
       <div class="flex flex-wrap items-start justify-between gap-2">
-        <div class="space-y-0.5">
-          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-ink/80">
-            {carro.comuna}
-          </span>
+        <div class="min-w-0 space-y-0.5">
           <h3 class="font-display text-lg leading-tight font-extrabold text-ink">
             {carro.nombre}
           </h3>
+          <p class="text-xs font-semibold text-ink/80">{carro.comuna}</p>
         </div>
 
-        <span class="inline-flex items-center gap-1.5 rounded-full border-2 border-border-strong bg-surface-alt px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-ink">
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-border-strong/50 bg-primary px-2.5 py-1 text-xs font-bold text-ink">
           <span
-            class="h-2.5 w-2.5 shrink-0 rounded-full border border-border-strong"
+            class="h-2.5 w-2.5 shrink-0 rounded-full"
             style={{ backgroundColor: estadoMeta.dotVar }}
             aria-hidden="true"
           />
@@ -53,7 +53,7 @@ export default function CarroCard({ carro, isSelected, onSelect }: Props) {
           <span>
             <strong class="font-semibold">{carro.direccion}</strong>
             {carro.referencia && (
-              <span class="block text-xs text-ink/75">{carro.referencia}</span>
+              <span class="block text-xs text-ink/80">{carro.referencia}</span>
             )}
           </span>
         </p>
@@ -76,20 +76,18 @@ export default function CarroCard({ carro, isSelected, onSelect }: Props) {
           onClick={() => onSelect(carro)}
           aria-pressed={isSelected}
           class={`nb-btn flex-1 text-xs sm:text-sm ${
-            isSelected
-              ? 'bg-accent text-on-accent'
-              : 'bg-surface-alt text-ink'
+            isSelected ? 'bg-accent text-on-accent' : 'bg-surface-alt text-ink'
           }`}
         >
           {isSelected ? (
             <>
               <CheckCircle2 size={16} aria-hidden="true" />
-              Carro seleccionado
+              Carro elegido
             </>
           ) : (
             <>
               <Navigation size={15} aria-hidden="true" />
-              Seleccionar carro
+              Elegir este carro
             </>
           )}
         </button>
@@ -99,7 +97,7 @@ export default function CarroCard({ carro, isSelected, onSelect }: Props) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Cómo llegar a ${carro.nombre} en Google Maps`}
-          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-[var(--control-radius)] border-2 border-border-strong bg-surface px-3 font-mono text-xs font-bold text-ink shadow-[2px_2px_0px_var(--shadow-hard)] transition-transform hover:translate-x-0.5 hover:translate-y-0.5"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-[var(--control-radius)] border-2 border-border-strong bg-primary px-3 text-xs font-bold text-ink transition-colors hover:bg-surface-alt"
         >
           Maps
           <ExternalLink size={12} aria-hidden="true" />
@@ -110,7 +108,7 @@ export default function CarroCard({ carro, isSelected, onSelect }: Props) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Cómo llegar a ${carro.nombre} en Waze`}
-          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-[var(--control-radius)] border-2 border-border-strong bg-surface px-3 font-mono text-xs font-bold text-ink shadow-[2px_2px_0px_var(--shadow-hard)] transition-transform hover:translate-x-0.5 hover:translate-y-0.5"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-[var(--control-radius)] border-2 border-border-strong bg-primary px-3 text-xs font-bold text-ink transition-colors hover:bg-surface-alt"
         >
           Waze
           <ExternalLink size={12} aria-hidden="true" />

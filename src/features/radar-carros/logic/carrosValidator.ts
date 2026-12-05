@@ -1,30 +1,8 @@
 import type { CarroDTO, EstadoCarro } from '../../../contracts/radar-carros.contract';
+import { normalizeChileWhatsapp, sanitizeUserText } from '../../../shared/domain/whatsapp';
 
-const CHILE_WA_REGEX = /^569\d{8}$/;
-const CONTROL_CHARS_REGEX = /[\u0000-\u001F\u007F]/g;
-const HTML_TAG_REGEX = /<[^>]*>/g;
-const MULTI_SPACE_REGEX = /\s+/g;
-
-export function sanitizeText(value: unknown, fallback = '', maxLen = 140): string {
-  if (typeof value !== 'string' && typeof value !== 'number') return fallback;
-  const cleaned = String(value)
-    .replace(HTML_TAG_REGEX, ' ')
-    .replace(CONTROL_CHARS_REGEX, ' ')
-    .replace(/[<>]/g, '')
-    .replace(MULTI_SPACE_REGEX, ' ')
-    .trim()
-    .slice(0, maxLen);
-  return cleaned.length > 0 ? cleaned : fallback;
-}
-
-export function normalizeWhatsappPhone(value: unknown): string | null {
-  if (typeof value !== 'string' && typeof value !== 'number') return null;
-  let digits = String(value).replace(/\D/g, '');
-  if (digits.length === 9 && digits.startsWith('9')) {
-    digits = `56${digits}`;
-  }
-  return CHILE_WA_REGEX.test(digits) ? digits : null;
-}
+export const sanitizeText = sanitizeUserText;
+export const normalizeWhatsappPhone = normalizeChileWhatsapp;
 
 export function normalizeEstado(value: unknown, fallback: EstadoCarro = 'cerrado'): EstadoCarro {
   const clean = sanitizeText(value, '')
@@ -64,7 +42,7 @@ function parseCoordinate(value: unknown, min: number, max: number, fallback: num
 
 function pickField(record: Record<string, unknown>, keys: string[]): unknown {
   for (const key of keys) {
-    if (key in record && record[key] !== undefined && record[key] !== null) {
+    if (Object.hasOwn(record, key) && record[key] !== undefined && record[key] !== null) {
       const val = record[key];
       if (typeof val !== 'string' || val.trim().length > 0) return val;
     }

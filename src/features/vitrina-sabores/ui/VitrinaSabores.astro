@@ -17,25 +17,20 @@ const productos = loading ? [] : await saboresRepository.getAll();
   id="sabores"
   data-band="crema"
   aria-labelledby="vitrina-heading"
-  class="border-b-[2.5px] border-[var(--section-border)] bg-section py-16 text-section-ink sm:py-20"
+  class="border-b-[2.5px] border-[var(--section-border)] bg-section py-18 text-section-ink sm:py-24"
 >
-  <div class="mx-auto max-w-6xl space-y-8 px-4">
+  <div class="mx-auto max-w-6xl space-y-10 px-4">
     <Reveal direction="up">
-      <header class="space-y-5">
-        <div class="max-w-2xl space-y-3">
-          <span class="inline-flex items-center rounded-full border-2 border-border-strong bg-surface px-3 py-1 font-mono text-xs font-bold uppercase text-ink shadow-[2px_2px_0px_var(--shadow-hard)]">
-            Carta artesanal · Precios en CLP
-          </span>
-          <h2
-            id="vitrina-heading"
-            class="font-display text-[clamp(2rem,4.5vw,3.5rem)] leading-none font-extrabold tracking-tight text-section-ink"
-          >
-            Vitrina Sensorial de Sabores
-          </h2>
-          <p class="text-base text-section-muted sm:text-lg">
-            Elige tus churros españoles con azúcar flor (½ docena o docena) o nuestros churros grandes rellenos de manjar o Nutella con chispitas gratis a elección para retirar recién fritos en tu carro más cercano.
-          </p>
-        </div>
+      <header class="max-w-2xl space-y-3">
+        <h2
+          id="vitrina-heading"
+          class="font-display text-[clamp(2.1rem,4.6vw,3.6rem)] leading-[0.98] font-extrabold tracking-tight text-section-ink [text-wrap:balance]"
+        >
+          Vitrina de Sabores
+        </h2>
+        <p class="max-w-[50ch] text-base leading-relaxed text-section-muted sm:text-lg">
+          Frescos y crujientes para retirar, recién fritos.
+        </p>
       </header>
     </Reveal>
 
@@ -69,13 +64,11 @@ const productos = loading ? [] : await saboresRepository.getAll();
       const video = card.querySelector<HTMLVideoElement>('video[data-smart-video]');
       const img = card.querySelector<HTMLImageElement>('[data-smart-video-wrap] > img');
       const posterFallback = card.querySelector<HTMLElement>('[data-poster-fallback]');
-      const videoBadge = card.querySelector<HTMLElement>('[data-video-badge]');
 
       const markVideoFallback = () => {
         if (!video) return;
         video.classList.add('opacity-0', 'hidden');
         if (frame) frame.dataset.videoFallback = 'true';
-        if (videoBadge) videoBadge.classList.add('hidden');
       };
 
       if (video) {

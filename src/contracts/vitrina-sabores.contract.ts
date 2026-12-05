@@ -1,5 +1,7 @@
+import type { ChispitasOptionId } from './domain.contract';
+
 export type SaborCategoria = 'todos' | 'espanoles' | 'rellenos';
-export type OpcionChispitas = 'sin-chispitas' | 'colores' | 'chocolate';
+export type OpcionChispitas = ChispitasOptionId;
 
 export interface ProductoChurroDTO {
   id: string;

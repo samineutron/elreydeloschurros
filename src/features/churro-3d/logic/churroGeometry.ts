@@ -4,6 +4,7 @@ import { buildSprinkleMatrices } from './churroSprinkles';
 export interface ChurroGeometryBundle {
   body: THREE.BufferGeometry;
   filling: THREE.BufferGeometry;
+  fillingCrown: THREE.BufferGeometry;
   sugar: THREE.BufferGeometry;
   sprinkle: THREE.BufferGeometry;
   sprinkleMatrices: THREE.Matrix4[];
@@ -114,21 +115,27 @@ export function createChurroGeometries(): ChurroGeometryBundle {
   const curve = createChurroCurve();
   const body = buildSweptStarGeometry(curve, {
     tubularSegments: 96, radialSegments: 64, baseRadius: 0.325,
-    ridgeAmplitude: 0.072, twistTurns: 0.32, endTaper: 0.065,
+    ridgeAmplitude: 0.074, twistTurns: 0.32, endTaper: 0.065,
   });
   const filling = buildSweptStarGeometry(curve, {
-    tubularSegments: 64, radialSegments: 32, baseRadius: 0.19,
-    ridgeAmplitude: 0, twistTurns: 0, endTaper: 0.018,
+    tubularSegments: 64, radialSegments: 32, baseRadius: 0.205,
+    ridgeAmplitude: 0, twistTurns: 0, endTaper: 0.015,
   });
-  const sugar = buildSurfacePoints(curve, 240);
-  const sprinkle = new THREE.CapsuleGeometry(0.014, 0.036, 3, 6);
+  const fillingCrown = new THREE.SphereGeometry(0.28, 28, 22);
+  const topPoint = curve.getPointAt(0.985);
+  fillingCrown.scale(1.06, 0.92, 1.06);
+  fillingCrown.translate(topPoint.x, topPoint.y + 0.04, topPoint.z);
+
+  const sugar = buildSurfacePoints(curve, 260);
+  const sprinkle = new THREE.CapsuleGeometry(0.014, 0.038, 3, 6);
   const sprinkleMatrices = buildSprinkleMatrices(curve, 96);
 
   return {
-    body, filling, sugar, sprinkle, sprinkleMatrices,
+    body, filling, fillingCrown, sugar, sprinkle, sprinkleMatrices,
     dispose: () => {
       body.dispose();
       filling.dispose();
+      fillingCrown.dispose();
       sugar.dispose();
       sprinkle.dispose();
     },

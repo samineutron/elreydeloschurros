@@ -2,11 +2,15 @@ import type {
   CotizacionEventoDTO,
   PedidoAnticipadoDTO,
 } from '../../../contracts/pedidos-eventos.contract';
-import { formatClp } from '../../../shared/formatters';
+import { formatClp } from '../../../shared/domain/churros';
+import {
+  buildWhatsappUrl,
+  formatWhatsappDisplay,
+  normalizeChileWhatsapp,
+  sanitizeUserText,
+} from '../../../shared/domain/whatsapp';
 
-export { formatClp };
-
-const CHILE_WA_REGEX = /^569\d{8}$/;
+export { buildWhatsappUrl, formatClp, formatWhatsappDisplay, normalizeChileWhatsapp };
 
 export const TIPO_EVENTO_LABELS: Record<CotizacionEventoDTO['tipoEvento'], string> = {
   cumpleanos: 'Cumpleaños',
@@ -15,23 +19,8 @@ export const TIPO_EVENTO_LABELS: Record<CotizacionEventoDTO['tipoEvento'], strin
   otro: 'Otro evento',
 };
 
-export function normalizeChileWhatsapp(raw: unknown): string | null {
-  if (typeof raw !== 'string' && typeof raw !== 'number') return null;
-  let digits = String(raw).replace(/\D/g, '');
-  if (digits.length === 9 && digits.startsWith('9')) {
-    digits = `56${digits}`;
-  }
-  return CHILE_WA_REGEX.test(digits) ? digits : null;
-}
-
-export function formatWhatsappDisplay(phone: string): string {
-  const normalized = normalizeChileWhatsapp(phone);
-  if (!normalized) return phone;
-  return `+56 9 ${normalized.slice(3, 7)} ${normalized.slice(7)}`;
-}
-
 export function sanitizeField(value: string, maxLen = 100): string {
-  return value.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, maxLen);
+  return sanitizeUserText(value, '', maxLen);
 }
 
 export function buildPedidoWhatsappMessage(pedido: PedidoAnticipadoDTO): string {
@@ -78,10 +67,4 @@ export function buildEventoWhatsappMessage(cotizacion: CotizacionEventoDTO): str
   ];
 
   return lines.join('\n');
-}
-
-export function buildWhatsappUrl(phone: string, message: string): string | null {
-  const normalized = normalizeChileWhatsapp(phone);
-  if (!normalized) return null;
-  return `https://wa.me/${normalized}?text=${encodeURIComponent(message)}`;
 }
