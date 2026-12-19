@@ -82,9 +82,9 @@ export function createFillingBumpTexture(): THREE.CanvasTexture {
     seed = nextSeed(seed);
     const y = (seed % 1000) * 0.001 * size;
     seed = nextSeed(seed);
-    const rx = 10 + (seed % 100) * 0.24;
-    const ry = rx * (0.4 + ((seed >> 4) % 50) * 0.01);
-    const angle = ((seed >> 8) % 314) * 0.01;
+    const rx = Math.max(1, 10 + (seed % 100) * 0.24);
+    const ry = Math.max(1, rx * (0.4 + ((seed >>> 4) % 50) * 0.01));
+    const angle = ((seed >>> 8) % 314) * 0.01;
     const tone = i % 2 === 0 ? 'hsla(0, 0%, 64%, 0.14)' : 'hsla(0, 0%, 36%, 0.14)';
 
     ctx.save();

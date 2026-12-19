@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { createChurroCurve } from '../src/features/churro-3d/logic/churroGeometry.ts';
 import { createFillingCrownSurface } from '../src/features/churro-3d/logic/churroCrownGeometry.ts';
 import { buildSprinkleMatrices } from '../src/features/churro-3d/logic/churroSprinkles.ts';
+import { createFillingBumpTexture } from '../src/features/churro-3d/logic/churroTextures.ts';
 import { buildChurroVariant, getChispitasShortSuffix } from '../src/shared/domain/churros.ts';
 
 test('createFillingCrownSurface builds organic dome clustered at upper tip with outward normals', () => {
@@ -74,4 +75,41 @@ test('getChispitasShortSuffix and buildChurroVariant map all chispitas options c
     id: 'relleno-nutella--chocolate',
     nombre: 'Relleno Nutella · Chispitas de chocolate',
   });
+});
+
+test('createFillingBumpTexture always passes positive finite radii to ctx.ellipse', () => {
+  const prevDocument = globalThis.document;
+  const radii = [];
+  const ctx = {
+    fillStyle: '',
+    fillRect() {},
+    save() {},
+    translate() {},
+    rotate() {},
+    beginPath() {},
+    ellipse(_x, _y, rx, ry) {
+      radii.push({ rx, ry });
+    },
+    fill() {},
+    restore() {},
+  };
+
+  globalThis.document = {
+    createElement(tag) {
+      assert.equal(tag, 'canvas');
+      return { width: 0, height: 0, getContext: () => ctx };
+    },
+  };
+
+  try {
+    const tex = createFillingBumpTexture();
+    assert.equal(radii.length, 240);
+    for (let i = 0; i < radii.length; i++) {
+      assert.ok(Number.isFinite(radii[i].rx) && radii[i].rx > 0, `Invalid rx at ${i}: ${radii[i].rx}`);
+      assert.ok(Number.isFinite(radii[i].ry) && radii[i].ry > 0, `Invalid ry at ${i}: ${radii[i].ry}`);
+    }
+    tex.dispose();
+  } finally {
+    globalThis.document = prevDocument;
+  }
 });
