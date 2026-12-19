@@ -46,19 +46,28 @@ export function createChurroSceneController(
   const geometries = createChurroGeometries();
   const materials = createChurroMaterials(config.initialTopping);
   const sprinklesMesh = new THREE.InstancedMesh(geometries.sprinkle, materials.sprinkle, geometries.sprinkleMatrices.length);
-  geometries.sprinkleMatrices.forEach((matrix, idx) => sprinklesMesh.setMatrixAt(idx, matrix));
+  const initColor = new THREE.Color(0xffffff);
+  geometries.sprinkleMatrices.forEach((matrix, idx) => {
+    sprinklesMesh.setMatrixAt(idx, matrix);
+    sprinklesMesh.setColorAt(idx, initColor);
+  });
   sprinklesMesh.instanceMatrix.needsUpdate = true;
+  if (sprinklesMesh.instanceColor) sprinklesMesh.instanceColor.needsUpdate = true;
 
   let currentTopping = config.initialTopping;
   let currentChispitas = config.initialChispitas;
   materials.applyChispitas(sprinklesMesh, currentChispitas, currentTopping);
 
+  const fillingMesh = new THREE.Mesh(geometries.filling, materials.filling);
+  const fillingCrownMesh = new THREE.Mesh(geometries.fillingCrown, materials.filling);
+  fillingMesh.visible = fillingCrownMesh.visible = currentTopping !== 'azucar-flor';
+
   const churroGroup = new THREE.Group();
   churroGroup.rotation.set(0.18, 0, -0.26);
   churroGroup.add(
     new THREE.Mesh(geometries.body, materials.dough),
-    new THREE.Mesh(geometries.filling, materials.filling),
-    new THREE.Mesh(geometries.fillingCrown, materials.filling),
+    fillingMesh,
+    fillingCrownMesh,
     new THREE.Points(geometries.sugar, materials.sugar),
     sprinklesMesh
   );
@@ -107,6 +116,7 @@ export function createChurroSceneController(
     setTopping: (topping: ChurroTopping) => {
       currentTopping = topping;
       targetRadialScale = topping === 'azucar-flor' ? 1 : 1.14;
+      fillingMesh.visible = fillingCrownMesh.visible = topping !== 'azucar-flor';
       materials.applyTopping(topping);
       materials.applyChispitas(sprinklesMesh, currentChispitas, currentTopping);
       renderer.render(scene, camera);

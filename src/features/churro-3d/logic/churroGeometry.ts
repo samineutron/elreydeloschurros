@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createFillingCrownSurface } from './churroCrownGeometry';
 import { buildSprinkleMatrices } from './churroSprinkles';
 
 export interface ChurroGeometryBundle {
@@ -121,14 +122,12 @@ export function createChurroGeometries(): ChurroGeometryBundle {
     tubularSegments: 64, radialSegments: 32, baseRadius: 0.205,
     ridgeAmplitude: 0, twistTurns: 0, endTaper: 0.015,
   });
-  const fillingCrown = new THREE.SphereGeometry(0.28, 28, 22);
-  const topPoint = curve.getPointAt(0.985);
-  fillingCrown.scale(1.06, 0.92, 1.06);
-  fillingCrown.translate(topPoint.x, topPoint.y + 0.04, topPoint.z);
+  const crownSurface = createFillingCrownSurface(curve);
+  const fillingCrown = crownSurface.geometry;
 
   const sugar = buildSurfacePoints(curve, 260);
-  const sprinkle = new THREE.CapsuleGeometry(0.014, 0.038, 3, 6);
-  const sprinkleMatrices = buildSprinkleMatrices(curve, 96);
+  const sprinkle = new THREE.CapsuleGeometry(0.015, 0.044, 4, 7);
+  const sprinkleMatrices = buildSprinkleMatrices(crownSurface, 120);
 
   return {
     body, filling, fillingCrown, sugar, sprinkle, sprinkleMatrices,

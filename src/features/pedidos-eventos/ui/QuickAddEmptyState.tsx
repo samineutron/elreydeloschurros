@@ -1,7 +1,8 @@
 import { useState } from 'preact/hooks';
-import { ArrowRight, Ban, Plus } from 'lucide-preact';
+import { ArrowRight, Plus } from 'lucide-preact';
 import type { OpcionChispitas, ProductoChurroDTO } from '../../../contracts/vitrina-sabores.contract';
-import { CHISPITAS_OPTIONS, formatClp } from '../../../shared/domain/churros';
+import { formatClp } from '../../../shared/domain/churros';
+import ChispitasSelector from '../../../shared/ui/ChispitasSelector';
 
 interface Props {
   productosRapidos: ProductoChurroDTO[];
@@ -70,27 +71,12 @@ export default function QuickAddEmptyState({ productosRapidos, error, onQuickAdd
               </div>
 
               {producto.permiteChispitas && (
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-xs font-bold text-ink/85">Chispitas gratis:</span>
-                  {CHISPITAS_OPTIONS.map((opt) => {
-                    const active = choice === opt.id;
-                    return (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        aria-pressed={active}
-                        aria-label={opt.id === 'sin-chispitas' ? 'Sin chispitas' : undefined}
-                        onClick={() => setSelectedMap((prev) => ({ ...prev, [producto.id]: opt.id }))}
-                        class={`inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center gap-1 rounded-[var(--control-radius)] border-2 border-border-strong px-2.5 py-1 text-xs font-bold transition-colors ${
-                          active ? 'bg-accent text-on-accent' : 'bg-primary text-ink hover:bg-surface-alt'
-                        }`}
-                      >
-                        <span>{opt.shortLabel}</span>
-                        {opt.id === 'sin-chispitas' && <Ban size={12} aria-hidden="true" />}
-                      </button>
-                    );
-                  })}
-                </div>
+                <ChispitasSelector
+                  value={choice}
+                  onChange={(next) => setSelectedMap((prev) => ({ ...prev, [producto.id]: next }))}
+                  ariaLabel={`Chispitas gratis para ${displayName}`}
+                  layout="inline"
+                />
               )}
             </div>
           );

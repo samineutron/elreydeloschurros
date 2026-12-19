@@ -18,6 +18,12 @@ export function formatClp(amount: number): string {
   return `$${grouped}`;
 }
 
+export function getChispitasShortSuffix(chispitas: ChispitasOptionId): string | null {
+  if (chispitas === 'colores') return 'Colores';
+  if (chispitas === 'chocolate') return 'Chocolate';
+  return null;
+}
+
 export function buildChurroVariant(
   id: string,
   nombre: string,

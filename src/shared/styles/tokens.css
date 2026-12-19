@@ -14,8 +14,8 @@
   --color-on-secondary: var(--text-on-secondary);
   --color-border-strong: var(--border-strong);
   --color-shadow-hard: var(--shadow-hard);
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Urbanist Variable", "Urbanist", system-ui, sans-serif;
+  --font-sans: "Urbanist Variable", "Urbanist", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --radius-bento: var(--surface-radius);
   --radius-control: var(--control-radius);

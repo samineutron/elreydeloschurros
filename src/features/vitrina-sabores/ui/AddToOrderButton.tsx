@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { Ban, Check, Minus, Plus } from 'lucide-preact';
+import { Check, Minus, Plus } from 'lucide-preact';
 import type { OpcionChispitas } from '../../../contracts/vitrina-sabores.contract';
 import { appStore } from '../../../shared/app-store';
+import { getChispitasShortSuffix } from '../../../shared/domain/churros';
+import ChispitasSelector from '../../../shared/ui/ChispitasSelector';
 import { useAppStore } from '../../../shared/use-app-store';
-import { buildProductoVariant, CHISPITAS_OPCIONES } from '../logic/vitrinaLogic';
+import { buildProductoVariant } from '../logic/vitrinaLogic';
 
 interface Props {
   id: string;
@@ -28,6 +30,8 @@ export default function AddToOrderButton({
   const { items } = useAppStore();
 
   const variant = buildProductoVariant(id, nombrePedido ?? nombre, permiteChispitas, chispitas);
+  const chispitasSuffix = permiteChispitas ? getChispitasShortSuffix(chispitas) : null;
+  const addCtaLabel = chispitasSuffix ? `Agregar · ${chispitasSuffix}` : 'Agregar al pedido';
   const activeQty = items.find((item) => item.productoId === variant.id)?.cantidad ?? 0;
 
   useEffect(() => {
@@ -69,31 +73,12 @@ export default function AddToOrderButton({
   return (
     <div class="space-y-3">
       {permiteChispitas && (
-        <div role="group" aria-label={`Chispitas gratis para ${nombre}`} class="space-y-1.5">
-          <p class="text-xs font-bold text-ink/85">Chispitas gratis:</p>
-          <div class="flex flex-wrap gap-2">
-            {CHISPITAS_OPCIONES.map((opt) => {
-              const active = chispitas === opt.id;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  aria-pressed={active}
-                  aria-label={opt.id === 'sin-chispitas' ? 'Sin chispitas' : undefined}
-                  onClick={() => setChispitas(opt.id)}
-                  class={`inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-[var(--control-radius)] border-2 px-3 py-1.5 text-xs font-bold transition-colors ${
-                    active
-                      ? 'border-border-strong bg-accent text-on-accent'
-                      : 'border-border-strong bg-surface-alt text-ink hover:bg-accent-secondary'
-                  }`}
-                >
-                  <span>{opt.shortLabel}</span>
-                  {opt.id === 'sin-chispitas' && <Ban size={13} aria-hidden="true" />}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <ChispitasSelector
+          value={chispitas}
+          onChange={setChispitas}
+          ariaLabel={`Chispitas gratis para ${nombre}`}
+          layout="stacked"
+        />
       )}
 
       <div class="flex items-center gap-2">
@@ -107,7 +92,7 @@ export default function AddToOrderButton({
           }`}
         >
           {confirmed ? <Check size={16} aria-hidden="true" /> : <Plus size={16} aria-hidden="true" />}
-          <span>{confirmed ? '¡Agregado!' : 'Agregar al pedido'}</span>
+          <span>{confirmed ? '¡Agregado!' : addCtaLabel}</span>
         </button>
 
         {activeQty > 0 && (
